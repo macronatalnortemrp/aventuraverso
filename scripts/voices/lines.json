@@ -397,6 +397,12 @@
  },
  {
   "voice": "narrador",
+  "key": "prometo fidelidade à bíblia, à sua mensagem de um salvador crucificado, ressurreto e prestes a vir, doador de vida e liberdade a todos que nele crêem",
+  "text": "Prometo fidelidade à Bíblia, à sua mensagem de um Salvador crucificado, ressurreto e prestes a vir, doador de vida e liberdade a todos que nEle crêem.",
+  "file": "narrador/14182bbb.mp3"
+ },
+ {
+  "voice": "narrador",
   "key": "e deus os pôs na expansão dos céus para iluminar a terra,",
   "text": "E Deus os pôs na expansão dos céus para iluminar a terra,",
   "file": "narrador/162c4897.mp3"
@@ -412,12 +418,6 @@
   "key": "somos aventureiros alegres",
   "text": "Somos Aventureiros alegres",
   "file": "narrador/18570153.mp3"
- },
- {
-  "voice": "narrador",
-  "key": "prometo fidelidade à bíblia, à sua mensagem de um salvador crucificado, ressurreto e prestes a voltar, doador de vida e liberdade a todos que nele crêem",
-  "text": "Prometo fidelidade à Bíblia, à sua mensagem de um Salvador crucificado, ressurreto e prestes a voltar, doador de vida e liberdade a todos que nEle crêem.",
-  "file": "narrador/19e962da.mp3"
  },
  {
   "voice": "narrador",
