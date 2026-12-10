@@ -61,7 +61,7 @@ Tradução do MVP (decisão de 21/11/2026, no lugar da Revista e Corrigida de 18
 O jogo usa quatro elementos: Voto, Lei, Hino e Voto à Bíblia. Não acrescentar "lema" como quinto ideal. O mapa de perguntas por dia está em `QUIZ_MAP.md`.
 - Voto: "Por amor a Jesus, farei sempre o meu melhor."
 - Lei: "Jesus me ajuda a ser: obediente, puro, reverente, bondoso e colaborador."
-- Voto à Bíblia: "Prometo fidelidade à Bíblia, à sua mensagem de um Salvador crucificado, ressurreto e prestes a voltar, doador de vida e liberdade a todos que nEle crêem."
+- Voto à Bíblia: "Prometo fidelidade à Bíblia, à sua mensagem, de um Salvador crucificado, ressurreto e prestes a vir, doador de vida e liberdade a todos que nEle crêem."
 - Hino: respeitar a versão do material-fonte e confirmar autorização/condições antes de reproduzir letra e gravação.
 
 ## Recompensas e bem-estar
