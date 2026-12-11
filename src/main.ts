@@ -46,6 +46,7 @@ import { setupInstall } from './pwa/install';
 import { buildVale } from './world/vale';
 import { NOE_SPOT, VALE_ARRIVE } from './world/valeLayout';
 import { ArcaMission1 } from './game/arca/mission1';
+import { ArcaMission2 } from './game/arca/mission2';
 
 /* aventuráVerso: Mundo 1, o Acampamento do Livro Aberto, e Mundo 2, o Vale da Arca (docs/MUNDO_2.md). */
 
@@ -228,9 +229,12 @@ let day1: Day01Mission | null = null;
 let day2: Day02Mission | null = null;
 /** Dias 3 a 7 (src/game/days) */
 const later: DayMission[] = [];
-/** Mundo 2, Missão 1 (Vale da Arca) */
+/** Mundo 2 (Vale da Arca): a Missão 1 e as seguintes, uma depois da outra, todas com o mesmo Noé */
 let arca: ArcaMission1 | null = null;
-const missions = () => [day1, day2, ...later, arca].filter((m): m is NonNullable<typeof m> => !!m);
+const arcas: DayMission[] = [];
+/** a próxima missão da arca que a criança pode fazer */
+const nextArca = () => arcas.find((m) => !m.done && m.available) ?? null;
+const missions = () => [day1, day2, ...later, ...arcas].filter((m): m is NonNullable<typeof m> => !!m);
 /** a missão (dia) em andamento, se houver */
 const cur = () => missions().find((m) => m.active) ?? null;
 const progress = () => ({
@@ -252,8 +256,8 @@ function objective(): { x: number; z: number; hint: string } | null {
   const m = cur();
   if (m) return m.objective();
   if (day2?.riding) return null; // passeio livre de barco
-  if (where === 'vale') return arca && !arca.done ? { x: NOE_SPOT.x, z: NOE_SPOT.z, hint: 'Noé está do lado da arca. Vamos falar com ele!' } : null;
-  if (readyDone()) return arca && !arca.done ? { x: WORLD2.x, z: WORLD2.z, hint: 'O portal da Arca de Noé está aberto. Siga a luz!' } : null;
+  if (where === 'vale') return nextArca() ? { x: NOE_SPOT.x, z: NOE_SPOT.z, hint: 'Noé está do lado da arca. Vamos falar com ele!' } : null;
+  if (readyDone()) return nextArca() ? { x: WORLD2.x, z: WORLD2.z, hint: 'O portal da Arca de Noé está aberto. Siga a luz!' } : null;
   return { x: OBJ.x, z: OBJ.z, hint: 'O portal dos sete dias fica na colina. Siga a luz!' };
 }
 
@@ -278,8 +282,8 @@ function interact(o: Interactable) {
   if (cur()?.onInteract(o)) return;
   if (!cur() && day2?.onInteract(o)) return; // Capitã Marina e o passeio de barco fora da missão
   if (!cur() && later.some((m) => m.onInteract(o))) return; // personagens dos Dias 3 a 7 fora da missão
-  if (arca && !cur() && o.npc === 'arca01' && !arca.done) return void startArca(); // conversar com Noé começa a Missão 1
-  if (!cur() && arca?.onInteract(o)) return;
+  if (!cur() && o.npc === 'arca01' && nextArca()) return void startArca(); // conversar com Noé começa a próxima missão da arca
+  if (!cur() && arcas.some((m) => m.onInteract(o))) return;
   const lines = o.lines && o.npc === 'pedrito' && !coinsOpen() ? o.lines.slice(0, 1) : o.lines; // a dica das moedas só depois do Dia 1
   hud.dialog(o.who, o.name, lines || [o.text ?? '']);
 }
@@ -589,8 +593,9 @@ function arcaDeps(): MissionDeps {
   };
 }
 function startArca() {
-  if (!arca || cur()) return;
-  arca.start(false);
+  const m = nextArca();
+  if (!m || cur()) return;
+  m.start(false);
   guideReset(GUIDE);
   clearHelp();
 }
@@ -625,7 +630,7 @@ async function travel(to: 'camp' | 'vale') {
   traveling = false;
   if (to === 'vale') {
     sfx('yay');
-    if (arca && !arca.done) startArca();
+    if (nextArca()) startArca();
     else hud.say(arca?.done ? 'Bem-vindo de volta ao Vale da Arca!' : 'Bem-vindo ao Vale da Arca!', 5000);
   } else hud.say('De volta ao acampamento!', 4000);
 }
@@ -649,8 +654,11 @@ const missionReady = Promise.all([loadDay01(), loadDay02().catch(() => null)])
     });
     if (SAVE.data.day07?.step === 'done') dressPedrito();
     return loadDay('arca01')
-      .then((c) => {
+      .then(async (c) => {
         arca = new ArcaMission1(arcaDeps(), c, r.bible, r.club, vale);
+        arcas.push(arca);
+        const c2 = await loadDay('arca02').catch(() => null);
+        if (c2) arcas.push(new ArcaMission2(arcaDeps(), c2, r.bible, r.club, vale, arca.noe));
       })
       .catch((e) => console.error('arca', e)); // sem a missão, o vale continua aberto para passear
   })
@@ -796,7 +804,7 @@ function draw(dt: number, t: number) {
   day2?.update(dt, t);
   for (const m of later) m.update(dt, t);
   if (where === 'vale') {
-    arca?.update(dt, t);
+    for (const m of arcas) m.update(dt, t);
     vale.update(dt, t);
   }
   if (day2) day2.away = !!later.find((m) => m.n === 5)?.active; // no Dia 5, a Capitã Marina espera na praia do recife
@@ -1125,5 +1133,6 @@ if (import.meta.env?.DEV || new URLSearchParams(location.search).has('debug')) {
   Object.defineProperty(window, 'days', { get: () => later });
   Object.defineProperty(window, 'intro', { get: () => intro });
   Object.defineProperty(window, 'arca', { get: () => arca });
+  Object.defineProperty(window, 'arcas', { get: () => arcas });
   Object.defineProperty(window, 'where', { get: () => where });
 }

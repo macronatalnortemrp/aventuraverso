@@ -78,7 +78,7 @@ export abstract class DayMission {
     return H(this.globeAt.x, this.globeAt.z) + 3.6;
   }
 
-  /** id do personagem do dia nas interações (o Dia 7 usa a Diretora Cecília, que já está no acampamento) */
+  /** id do personagem do dia nas interações (o Dia 7 usa a Diretora Cecília, que já está no acampamento; as missões da arca usam o Noé da Missão 1) */
   protected npcId: string;
   private sharedNpc: boolean;
   /** o que a criança carrega acima da cabeça (semente, regador, bandeirinha...) */
@@ -91,7 +91,7 @@ export abstract class DayMission {
     protected content: DayContent,
     protected bible: Bible,
     protected club: ClubTexts,
-    npc: (() => Rig) | { rig: Rig; id: string },
+    npc: (() => Rig) | { rig: Rig; id: string; inter?: Interactable },
     protected npcSpot: Spot,
   ) {
     this.state = (d.save.data[key] as DayState | null) ?? newDay();
@@ -110,7 +110,7 @@ export abstract class DayMission {
       this.sharedNpc = true;
       this.npcId = npc.id;
       this.npc = npc.rig;
-      this.npcInter = d.camp.inter.byId(npc.id + '-npc')!;
+      this.npcInter = npc.inter ?? d.camp.inter.byId(npc.id + '-npc')!;
     }
   }
 
@@ -141,6 +141,11 @@ export abstract class DayMission {
   }
   cameraOverride(_dt: number) {
     return false;
+  }
+
+  /** pode começar agora (o anterior já terminou) */
+  get available() {
+    return this.unlocked;
   }
 
   /** o dia só aparece depois do anterior */
