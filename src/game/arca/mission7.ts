@@ -248,9 +248,8 @@ export class ArcaMission7 extends ArcaInsideMission {
     this.ring.visible = false;
     for (const o of [this.doorIt, this.stonesIt, this.altarIt]) o.off = true;
     for (const b of this.beasts) if (b.mode !== 2) b.root.visible = false;
-    // antes de abrir a porta, a criança ainda está na arca (dilúvio): volta ao acampamento
-    const flood = !this.outside;
-    this.goOut(flood);
+    // antes de abrir a porta (dilúvio) e no fim do Mundo 2, a criança volta ao acampamento
+    this.goOut(!this.outside || this.done);
     if (this.done || this.state.got.includes(2)) this.noeAt(NOE_ALTAR);
   }
 
