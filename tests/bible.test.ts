@@ -8,7 +8,7 @@ const verses: Record<string, string> = bible.verses;
 describe('texto bíblico (ACF 2007)', () => {
   test('tem os 34 versículos de Gn 1:1 a 2:3 e os de Gn 6 do Mundo 2, com a fonte registrada', () => {
     const eden = [...Array.from({ length: 31 }, (_, i) => `Gn 1:${i + 1}`), 'Gn 2:1', 'Gn 2:2', 'Gn 2:3'];
-    const arca = ['Gn 6:14', 'Gn 6:15', 'Gn 6:16', 'Gn 6:18', 'Gn 6:20', 'Gn 6:21', 'Gn 6:22', 'Gn 7:1', 'Gn 7:7', 'Gn 7:9', 'Gn 7:16', 'Gn 7:17'];
+    const arca = ['Gn 6:14', 'Gn 6:15', 'Gn 6:16', 'Gn 6:18', 'Gn 6:20', 'Gn 6:21', 'Gn 6:22', 'Gn 7:1', 'Gn 7:7', 'Gn 7:9', 'Gn 7:16', 'Gn 7:17', 'Gn 8:1', 'Gn 8:2', 'Gn 8:4', 'Gn 8:5'];
     const keys = [...eden, ...arca];
     expect(Object.keys(verses)).toEqual(keys);
     expect(bible.status).toMatch(/Gn 6:14, 6:15, 6:16, 6:18, 6:20, 6:21, 6:22, 7:1, 7:7, 7:9, 7:16 e 7:17/); // conferidos pelo responsável em 11/12/2026

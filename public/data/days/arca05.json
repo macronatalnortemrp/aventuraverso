@@ -1,0 +1,170 @@
+{
+  "id": "arca05",
+  "title": "Mundo 2, Missão 5: Deus se lembra de Noé",
+  "_fontes": "Plano do Mundo 2 aprovado pelo responsável em 11/12/2026. Leituras na ACF (Gn 8:2 e Gn 8:4-5); a Voz é um trecho exato de Gn 8:1. Palavra da Lei da missão: colaborador. A criança continua dentro da arca (decisão do responsável, 11/12/2026). Em 11/12/2026 o responsável dispensou a conferência dos versículos das Missões 5 a 7. Falas são sugestões a revisar com a liderança.",
+  "start": {
+    "who": "Tico",
+    "lines": [
+      "Escute... a chuva está parando!",
+      "Mas a tempestade bagunçou a arca. Vamos falar com Noé."
+    ],
+    "go": "Noé está aqui no andar de cima. Vamos falar com ele!"
+  },
+  "npc": {
+    "who": "Noé",
+    "name": "Noé",
+    "_revisar": "Gn 8:1-5 contados para 6 a 9 anos. Palavra da Lei: colaborador (ajudar a arrumar sem ninguém mandar).",
+    "hello": [
+      "Que bom que você está aqui! A chuva está parando.",
+      "Com o balanço da arca, muita coisa caiu no chão.",
+      "Você me ajuda a arrumar? Tem coisas caídas nos três andares."
+    ],
+    "again": [
+      "Procure o que caiu no chão, em cada andar, e ponha no lugar."
+    ],
+    "after": [
+      "Obrigado! Você é um ótimo colaborador."
+    ],
+    "wait": [
+      "Olá! Deus está cuidando de nós aqui dentro."
+    ]
+  },
+  "goals": {
+    "start": "Fale com Noé, no andar de cima",
+    "skill": "Arrume a arca",
+    "pedrito": "Ajude o Pedrito no andar de cima",
+    "globe": "Fale com Noé, no andar de cima"
+  },
+  "skill": {
+    "intro": [
+      "Vamos arrumar a arca!"
+    ],
+    "controls": "Ande até o que caiu e toque em Arrumar.",
+    "inside": "Comece por aqui, no andar de cima. Depois desça a escada.",
+    "one": "Arrumado! Falta mais uma coisa neste andar.",
+    "left": [
+      "Falta só um andar!",
+      "Muito bem! Este andar está arrumado. Vamos para outro andar!"
+    ],
+    "done": [
+      "A arca está toda arrumada. Que ajuda boa!"
+    ],
+    "hint": "Siga a luz. Para mudar de andar, use a escada."
+  },
+  "readings": {
+    "r1": {
+      "ref": "Gênesis 8:2",
+      "keys": [
+        "Gn 8:2"
+      ]
+    },
+    "r2": {
+      "ref": "Gênesis 8:4-5",
+      "keys": [
+        "Gn 8:4",
+        "Gn 8:5"
+      ],
+      "at": "pedrito"
+    }
+  },
+  "questions": {
+    "q1": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "O que aconteceu com a chuva?",
+      "options": [
+        "Parou",
+        "Ficou mais forte",
+        "Virou neve"
+      ],
+      "answer": 0,
+      "hint": "Leia de novo o fim do versículo.",
+      "explain": "As janelas dos céus se fecharam, e a chuva parou."
+    },
+    "q2": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "Onde a arca repousou?",
+      "options": [
+        "Sobre os montes",
+        "Numa praia",
+        "Numa ilha"
+      ],
+      "answer": 0,
+      "hint": "O nome dos montes é Ararate.",
+      "explain": "A arca repousou sobre os montes de Ararate."
+    }
+  },
+  "pedrito": {
+    "call": [
+      "Olhe pela janela! A água ainda cobre tudo.",
+      "Vamos ler juntos o que a Bíblia conta."
+    ],
+    "after": [
+      "Os montes apareceram! Vamos contar para Noé."
+    ],
+    "hint": "O Pedrito chama você no andar de cima!",
+    "title": "O vento",
+    "wind": {
+      "start": "Deus mandou um vento. Arraste o dedo na tela ou toque em Soprar!",
+      "blow": "A água está baixando!",
+      "more": "Apareceu um cume! Toque nele para marcar.",
+      "peak": "Um cume! Sopre mais para achar os outros.",
+      "rest": "Todos os cumes! A arca vai repousar no monte.",
+      "button": "Soprar"
+    },
+    "lit": "Deus não esqueceu Noé nem os animais. Ele também não esquece você!"
+  },
+  "globe": {
+    "go": "Fale com Noé, no andar de cima!",
+    "voice": "E lembrou-se Deus de Noé, e de todos os seres viventes",
+    "after": [
+      "Deus se lembrou de Noé e de todos os animais da arca!"
+    ],
+    "sun": [
+      "Olhe a janela! O sol voltou a brilhar.",
+      "Noé e a família obedeceram, e Deus cuidou deles o tempo todo."
+    ]
+  },
+  "rewards": {
+    "badge": "Ajudante da Arca",
+    "badgeNote": "Distintivo do Acampamento (não é uma especialidade oficial).",
+    "lantern": "A água baixa e os montes aparecem.",
+    "stars": 3
+  },
+  "realMission": {
+    "text": "Ajude a arrumar uma parte da casa sem ninguém pedir.",
+    "adult": "Um adulto confirma que a missão foi feita"
+  },
+  "creation": {
+    "_revisar": "Resumo do fim da missão, em linguagem infantil. Revisar com a liderança.",
+    "recap": {
+      "title": "Deus se lembra de Noé",
+      "intro": "O que você fez hoje está em Gênesis 8.",
+      "items": [
+        {
+          "icon": "cloud",
+          "game": "Você viu a chuva parar",
+          "creation": "As janelas dos céus se fecharam, e a chuva parou."
+        },
+        {
+          "icon": "check",
+          "game": "Você arrumou a arca nos três andares",
+          "creation": "Jesus me ajuda a ser colaborador."
+        },
+        {
+          "icon": "wave",
+          "game": "Você soprou o vento e achou os cumes",
+          "creation": "Deus fez passar um vento, e as águas baixaram."
+        },
+        {
+          "icon": "heart",
+          "game": "Você ouviu a Voz",
+          "creation": "Deus se lembrou de Noé e de todos os animais."
+        }
+      ],
+      "close": "Na próxima missão, Noé abre a janela e solta uma pomba."
+    }
+  },
+  "doneMsg": "Parabéns! A água está baixando. Para a próxima missão, entre de novo no portal da Arca de Noé."
+}

@@ -49,6 +49,7 @@ import { ArcaMission1 } from './game/arca/mission1';
 import { ArcaMission2 } from './game/arca/mission2';
 import { ArcaMission3 } from './game/arca/mission3';
 import { ArcaMission4 } from './game/arca/mission4';
+import { ArcaMission5 } from './game/arca/mission5';
 import { buildArkInside } from './world/arkInside';
 
 /* aventuráVerso: Mundo 1, o Acampamento do Livro Aberto, e Mundo 2, o Vale da Arca (docs/MUNDO_2.md). */
@@ -583,6 +584,7 @@ function missionDeps(day: number): MissionDeps {
 function arcaDeps(): MissionDeps {
   return {
     ...missionDeps(8),
+    goCamp: (msg) => void travel('camp', msg),
     onExit(done, _wantsNext, msg) {
       ped.root.position.set(PED_HOME.x, PED_HOME.y, PED_HOME.z);
       ped.root.rotation.y = PED_HOME.ry;
@@ -607,7 +609,7 @@ function startArca() {
 
 /** Troca de mundo pelos portais: o acampamento e o Vale da Arca ficam na mesma cena, um escondido do outro. */
 let traveling = false;
-async function travel(to: 'camp' | 'vale') {
+async function travel(to: 'camp' | 'vale', msg?: string) {
   if (traveling || where === to) return;
   traveling = true;
   const m = cur();
@@ -637,7 +639,7 @@ async function travel(to: 'camp' | 'vale') {
     sfx('yay');
     if (nextArca()) startArca();
     else hud.say(arca?.done ? 'Bem-vindo de volta ao Vale da Arca!' : 'Bem-vindo ao Vale da Arca!', 5000);
-  } else hud.say('De volta ao acampamento!', 4000);
+  } else hud.say(msg ?? 'De volta ao acampamento!', msg ? 7000 : 4000);
 }
 
 const missionReady = Promise.all([loadDay01(), loadDay02().catch(() => null)])
@@ -668,6 +670,8 @@ const missionReady = Promise.all([loadDay01(), loadDay02().catch(() => null)])
         if (c3) arcas.push(new ArcaMission3(arcaDeps(), c3, r.bible, r.club, vale, arca.noe));
         const c4 = c3 && (await loadDay('arca04').catch(() => null));
         if (c4) arcas.push(new ArcaMission4(arcaDeps(), c4, r.bible, r.club, vale, arkInside, arca.noe));
+        const c5 = c4 && (await loadDay('arca05').catch(() => null));
+        if (c5) arcas.push(new ArcaMission5(arcaDeps(), c5, r.bible, r.club, vale, arkInside, arca.noe));
       })
       .catch((e) => console.error('arca', e)); // sem a missão, o vale continua aberto para passear
   })

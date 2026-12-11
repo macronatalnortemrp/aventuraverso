@@ -22,6 +22,26 @@ const text = <K extends keyof HTMLElementTagNameMap>(tag: K, cls: string, t: str
   return e;
 };
 
+/** um minijogo de canvas (ver Task.canvas) */
+export interface CanvasGame {
+  /** tamanho lógico do desenho */
+  size: [number, number];
+  /** texto do botão grande (opcional) e o que ele faz */
+  button?: string;
+  press?(): void;
+  release?(): void;
+  down?(x: number, y: number): void;
+  move?(x: number, y: number): void;
+  up?(): void;
+  step(dt: number): void;
+  draw(g: CanvasRenderingContext2D, w: number, h: number): void;
+  msg(): string;
+  good?(): boolean;
+  done(): boolean;
+  /** estado para os testes no navegador (window.__cg) */
+  peek?(): Record<string, number | boolean>;
+}
+
 export class Task {
   open = false;
   /** a leitura em voz só funciona com o som ligado */
@@ -215,10 +235,10 @@ export class Task {
   }
 
   /** Montar o versículo tocando nos blocos na ordem certa (palavras iguais valem as duas). */
-  words(title: string, phrase: string[], distractors: string[], what = 'no versículo'): Promise<void> {
+  words(title: string, phrase: string[], distractors: string[], what = 'no versículo', cls = ''): Promise<void> {
     return new Promise((done) => {
       const p = this.panel();
-      p.className = 'panel words';
+      p.className = 'panel words' + (cls ? ' ' + cls : '');
       this.header(p, 'Tico', title, `${title} Toque nas palavras na ordem certa.`, 'Voltar a montar');
       p.append(text('p', 'sub', 'Toque nas palavras na ordem certa.'));
       const slots = el('div', 'slots');
@@ -264,6 +284,161 @@ export class Task {
         pool.append(b);
       });
       p.append(slots, pool, msg);
+    });
+  }
+
+  /**
+   * Minijogo desenhado num canvas (o vento de Deus, o voo da pomba). Sem tempo limite e sem perder:
+   * o jogo só termina quando a criança consegue. Um botão grande faz a mesma ação do toque.
+   */
+  canvas(who: string, title: string, prompt: string, game: CanvasGame): Promise<void> {
+    return new Promise((done) => {
+      const p = this.panel();
+      p.className = 'panel cgame';
+      this.header(p, who, title, prompt);
+      p.append(text('p', 'sub', prompt));
+      const cv = el('canvas', 'cgcanvas') as HTMLCanvasElement;
+      const [W, H] = game.size;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = W * dpr;
+      cv.height = H * dpr;
+      cv.style.aspectRatio = `${W} / ${H}`;
+      cv.setAttribute('role', 'img');
+      cv.setAttribute('aria-label', title);
+      const g = cv.getContext('2d')!;
+      (window as unknown as { __cg?: CanvasGame }).__cg = game;
+      const msg = el('p', 'msg');
+      msg.setAttribute('role', 'status');
+      const row = el('div', 'row');
+      let btn: HTMLButtonElement | null = null;
+      if (game.button) {
+        btn = this.button(game.button);
+        btn.onpointerdown = (e) => {
+          e.preventDefault();
+          game.press?.();
+        };
+        btn.onpointerup = () => game.release?.();
+        btn.onpointerleave = () => game.release?.();
+        btn.onkeydown = (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            game.press?.();
+          }
+        };
+        btn.onkeyup = () => game.release?.();
+        row.append(btn);
+      }
+      p.append(cv, msg, row);
+      const pt = (e: PointerEvent) => {
+        const r = cv.getBoundingClientRect();
+        return [((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * H] as const;
+      };
+      let down = false;
+      cv.onpointerdown = (e) => {
+        e.preventDefault();
+        down = true;
+        cv.setPointerCapture?.(e.pointerId);
+        game.down?.(...pt(e));
+      };
+      cv.onpointermove = (e) => down && game.move?.(...pt(e));
+      cv.onpointerup = cv.onpointercancel = () => {
+        down = false;
+        game.up?.();
+      };
+      let last = performance.now(),
+        lastMsg = '',
+        finished = false;
+      const frame = (now: number) => {
+        if (!this.open || finished) return;
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        game.step(dt);
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        game.draw(g, W, H);
+        const m = game.msg();
+        if (m !== lastMsg) {
+          lastMsg = m;
+          msg.className = 'msg' + (game.good?.() ? ' good' : '');
+          msg.textContent = m;
+        }
+        if (game.done()) {
+          finished = true;
+          if (btn) btn.disabled = true;
+          setTimeout(() => {
+            this.close();
+            done();
+          }, 1400);
+          return;
+        }
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+      setTimeout(() => (btn ?? cv).focus?.({ preventScroll: true }), 60);
+    });
+  }
+
+  /** Cores do arco-íris: a criança toca nas cores de fora para dentro e o arco vai se pintando. */
+  rainbow(who: string, title: string, prompt: string, colors: { name: string; hex: string }[]): Promise<void> {
+    return new Promise((done) => {
+      const p = this.panel();
+      p.className = 'panel rainbow';
+      this.header(p, who, title, prompt);
+      p.append(text('p', 'sub', prompt));
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 300 160');
+      svg.setAttribute('class', 'rbow');
+      svg.setAttribute('aria-hidden', 'true');
+      const bands = colors.map((c, i) => {
+        const r = 140 - i * 14,
+          path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', `M ${150 - r} 155 A ${r} ${r} 0 0 1 ${150 + r} 155`);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke-width', '13');
+        path.setAttribute('stroke', '#e3e9f0');
+        path.setAttribute('stroke-dasharray', '4 3');
+        svg.append(path);
+        return { path, hex: c.hex };
+      });
+      const pool = el('div', 'pool cpool');
+      const msg = el('p', 'msg');
+      msg.setAttribute('role', 'status');
+      let pos = 0;
+      for (const c of shuffled({ options: colors, answer: 0 }).options) {
+        const b = el('button', 'word cword');
+        b.style.background = c.hex;
+        b.append(text('span', '', c.name));
+        b.onclick = () => {
+          if (colors[pos].name === c.name) {
+            sfx('coin');
+            const band = bands[pos];
+            band.path.setAttribute('stroke', band.hex);
+            band.path.removeAttribute('stroke-dasharray');
+            b.disabled = true;
+            b.classList.add('used');
+            pos++;
+            msg.className = 'msg';
+            msg.textContent = '';
+            if (pos === colors.length) {
+              msg.className = 'msg good';
+              msg.textContent = 'Que lindo arco-íris!';
+              setTimeout(() => {
+                this.close();
+                done();
+              }, 1300);
+            }
+          } else {
+            sfx('ui');
+            b.classList.remove('shake');
+            void b.offsetWidth;
+            b.classList.add('shake');
+            msg.className = 'msg';
+            msg.textContent = pos === 0 ? 'A primeira cor, lá fora no arco, é o vermelho!' : `Depois do ${colors[pos - 1].name} vem outra cor. Tente de novo!`;
+          }
+        };
+        pool.append(b);
+      }
+      p.append(svg, pool, msg);
     });
   }
 

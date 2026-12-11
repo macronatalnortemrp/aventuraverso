@@ -151,3 +151,29 @@ export const STALLS: { id: 'elephant' | 'giraffe' | 'cow' | 'sheep' | 'goat' | '
 export const NOE_INSIDE: Spot = { x: INSIDE.x - 4, z: INSIDE.z - 2.4, ry: 0.4 };
 export const PED4_SPOT: Spot = { x: INSIDE.x + 8, z: INSIDE.z - 1.5 };
 export const FAMILY_INSIDE: Spot[] = [-18, -15.5, -13, -10.5, -8, -20, -21].map((dx, i) => ({ x: INSIDE.x + dx, z: INSIDE.z + (i % 2 ? 3.4 : 2.2), ry: Math.PI * 0.9 }));
+
+/* ---------- Missões 5 a 7: depois da chuva, a pomba e a saída da arca (Gn 8 e 9) ---------- */
+
+/** chegada no andar de cima, perto de Noé (Missões 5 a 7 começam dentro da arca) */
+export const INSIDE_TOP_ARRIVE: Spot = { x: INSIDE.x + 2, z: INSIDE.z + 1.2, ry: Math.PI };
+/** Missão 5: o que caiu na tempestade, dois por andar (onde caiu e para onde volta) */
+export const FALLEN: { deck: number; kind: 'sack' | 'jar' | 'basket'; x: number; z: number; tx: number; tz: number }[] = [
+  { deck: 0, kind: 'sack', x: INSIDE.x - 8, z: INSIDE.z - 0.5, tx: INSIDE.x - 9, tz: INSIDE.z - 4.9 },
+  { deck: 0, kind: 'jar', x: INSIDE.x + 10, z: INSIDE.z + 0.8, tx: INSIDE.x + 12, tz: INSIDE.z - 4.9 },
+  { deck: 1, kind: 'basket', x: INSIDE.x - 2, z: INSIDE.z + 0.2, tx: INSIDE.x - 3, tz: INSIDE.z - 4.9 },
+  { deck: 1, kind: 'sack', x: INSIDE.x + 12, z: INSIDE.z - 1, tx: INSIDE.x + 9, tz: INSIDE.z - 4.9 },
+  { deck: 2, kind: 'jar', x: INSIDE.x + 16, z: INSIDE.z + 2.6, tx: INSIDE.x + 20, tz: INSIDE.z + 4.9 },
+  { deck: 2, kind: 'basket', x: INSIDE.x - 2, z: INSIDE.z + 3.4, tx: INSIDE.x + 1, tz: INSIDE.z + 4.9 },
+];
+/** Missão 6: a janela que Noé abre (Gn 8:6), na parede norte do andar de cima, e o poleiro da pomba */
+export const WINDOW: Spot = { x: INSIDE.x + 16, z: INSIDE.z - INSIDE.wid / 2 + 1.2 };
+export const PERCH: Spot = { x: INSIDE.x + 11, z: INSIDE.z - INSIDE.wid / 2 + 1.4 };
+/** Missão 7: a porta, vista de dentro (andar de baixo, parede sul) */
+export const DOOR_IN: Spot = { x: INSIDE.x + 18, z: INSIDE.z + INSIDE.wid / 2 - 1.2 };
+/** Missão 7: o altar de pedras (Gn 8:20), o monte de pedras e onde cada casal vai pastar */
+export const ALTAR: Spot = { x: ARK.x - 14, z: ARK.z + 26 };
+export const STONES: Spot = { x: ARK.x - 40, z: ARK.z + 16 };
+export const ALTAR_STONES = 3;
+export const PASTURE_R = 4.5;
+export const NOE_ALTAR: Spot = { x: ALTAR.x + 3, z: ALTAR.z - 2.4, ry: -0.9 };
+export const PED7_SPOT: Spot = { x: ARK.x + 4, z: ARK.z + 30 };

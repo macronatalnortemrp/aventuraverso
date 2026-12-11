@@ -100,6 +100,8 @@ export interface MissionDeps {
   place(x: number, z: number, face: number, y?: number): void;
   /** volta ao acampamento normal (fim ou saída da missão) */
   onExit(done: boolean, wantsNext: boolean, msg?: string): void;
+  /** Mundo 2: volta ao acampamento pelo portal (durante o dilúvio a criança não fica no vale) */
+  goCamp?(msg: string): void;
   /** fim do Dia 7: o Pedrito recebe o lenço e a farda */
   dressPedrito(): void;
   camera: THREE.PerspectiveCamera;
