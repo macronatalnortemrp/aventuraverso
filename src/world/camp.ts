@@ -23,6 +23,8 @@ export interface Portal {
   z: number;
   open: boolean;
   sp: Sparkles;
+  /** abre ou tranca o portal (o do Mundo 2 abre com os sete dias do Éden) */
+  setOpen(open: boolean): void;
 }
 
 export interface Stump {
@@ -734,8 +736,9 @@ vec3 c=mix(a,b,s*(1.-r));c+=pow(1.-r,3.)*.7;float al=(1.-smoothstep(.85,1.,r))*(
     g.add(disc);
     plate(title, 4.2, 0.62, open ? '#172D49' : '#6b5a3c', '#ffe9b0', 0, 5.6, 0.47, 0, { parent: g, border: '#D7A64D' });
     const sp = fx.sparkles(x, y + 2.4, z, open ? 0xfff1b0 : 0xe8c98a, open ? 40 : 16, 2.2);
+    let lock: THREE.Group | null = null;
     if (!open) {
-      const lock = new THREE.Group();
+      lock = new THREE.Group();
       lock.position.set(0, 2.4, 0.6);
       g.add(lock);
       const lm = new THREE.MeshStandardMaterial({ color: 0xd7a64d, metalness: 0.6, roughness: 0.35 });
@@ -744,25 +747,34 @@ vec3 c=mix(a,b,s*(1.-r));c+=pow(1.-r,3.)*.7;float al=(1.-smoothstep(.85,1.,r))*(
       shackle.position.y = 0.38;
       lock.add(shackle);
     }
-    return { x, z, y, open, sp };
+    const p: Portal = {
+      x,
+      z,
+      y,
+      open,
+      sp,
+      setOpen(o) {
+        if (o === p.open) return;
+        p.open = o;
+        if (lock) lock.visible = !o;
+        m.uniforms.op.value = o ? 1 : 0.45;
+      },
+    };
+    return p;
   };
-  const portals = [portal(-9, -19, 0x7fd4ff, 0xfff1a8, 'Jornada do Éden', true), portal(10, -19, 0xf2c46d, 0xc98a3c, 'Mundo 2', false)];
+  const portals = [portal(-9, -19, 0x7fd4ff, 0xfff1a8, 'Jornada do Éden', true), portal(10, -19, 0x9fe08a, 0xf2c46d, 'Arca de Noé', false)];
   {
-    // miniatura do próximo mundo: pirâmide e palmeira
-    const x = 14.2,
+    // miniatura do próximo mundo: a arca de Noé
+    const x = 14.6,
       z = -17.2,
       y = H(x, z);
-    for (let i = 0; i < 4; i++) B.box(2.4 - i * 0.6, 0.5, 2.4 - i * 0.6, 0xe3c27a, x, y + 0.25 + i * 0.5, z, { r: 0.04 });
-    col.solid(x, z, 2.4, 2.4, y + 1);
-    const px = 6,
-      pz = -17,
-      py = H(px, pz);
-    for (let i = 0; i < 5; i++) B.box(0.32, 0.6, 0.32, 0xa77a48, px + i * 0.05, py + 0.3 + i * 0.58, pz, { r: 0.06 });
-    for (let i = 0; i < 5; i++) {
-      const a = (i / 5) * Math.PI * 2;
-      B.box(1.6, 0.12, 0.5, 0x5aa34c, px + 0.2 + Math.cos(a) * 0.75, py + 3, pz + Math.sin(a) * 0.75, { ry: -a, rz: -0.35, r: 0.04 });
-    }
-    col.circle(px, pz, 0.3, py + 3);
+    B.box(3.4, 0.5, 1.3, 0x7a5232, x, y + 0.35, z, { r: 0.08 });
+    B.box(4, 0.6, 1.5, 0xa8743f, x, y + 0.85, z, { r: 0.08 });
+    for (const e of [-1, 1]) B.box(0.5, 0.6, 1.1, 0xa8743f, x + e * 2.15, y + 1.05, z, { r: 0.08 });
+    B.box(3.2, 0.7, 1.2, 0xb98549, x, y + 1.5, z, { r: 0.06 });
+    B.box(3.4, 0.16, 1.5, 0x6b4426, x, y + 1.93, z, { r: 0.04 });
+    B.box(0.5, 0.4, 0.06, 0x5e3d22, x - 0.6, y + 1.5, z + 0.62);
+    col.solid(x, z, 4.4, 1.6, y + 2);
   }
 
   /* Lago: cais, barco, vitórias-régias, juncos e plantas no fundo */

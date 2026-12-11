@@ -5,7 +5,7 @@
  * Cada fala é quebrada em frases; cada frase vira um áudio por voz. Assim, textos montados
  * em tempo de execução (pergunta + alternativas embaralhadas) ainda encontram seus áudios.
  */
-export type VoiceId = 'narrador' | 'sol' | 'pedrito' | 'tico' | 'acampante' | 'marina' | 'flora' | 'estrelino' | 'ze';
+export type VoiceId = 'narrador' | 'sol' | 'pedrito' | 'tico' | 'acampante' | 'marina' | 'flora' | 'estrelino' | 'ze' | 'noe' | 'filhos' | 'esposas';
 
 /** quem fala (como aparece na interface) -> perfil de voz em scripts/voices/voices.json */
 export const SPEAKERS: Record<string, VoiceId> = {
@@ -17,6 +17,15 @@ export const SPEAKERS: Record<string, VoiceId> = {
   'Dona Flora': 'flora',
   'Seu Estrelino': 'estrelino',
   'Tio Zé Bichos': 'ze',
+  /* Mundo 2: Noé e a família (as esposas não têm nome na Bíblia) */
+  Noé: 'noe',
+  Sem: 'filhos',
+  Cam: 'filhos',
+  Jafé: 'filhos',
+  'Esposa de Noé': 'esposas',
+  'Esposa de Sem': 'esposas',
+  'Esposa de Cam': 'esposas',
+  'Esposa de Jafé': 'esposas',
   'A Voz': 'narrador',
   'Clube de Aventureiros': 'narrador',
   'Pergaminho da Palavra': 'narrador',

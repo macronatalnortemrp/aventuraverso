@@ -4,6 +4,7 @@ import { Look, Rig, makeKid, makeTico } from '../world/builders/kid';
 import { coinGeometry, coinMaterial } from '../world/coins';
 import { makeMarina } from '../world/builders/marina';
 import { makeEstrelino, makeFlora, makeZe } from '../world/builders/npcs';
+import { FAMILIA_NOE } from '../world/builders/arca';
 
 /**
  * Ícones renderizados com os mesmos modelos 3D do jogo (como os jogos de plataforma fazem):
@@ -21,6 +22,8 @@ export interface Portraits {
   ze: string;
   /** Pedrito com a farda (depois do Dia 7) */
   pedritoUniform: string;
+  /** Noé e a família (Mundo 2), pelo nome que aparece no balão */
+  family: Record<string, string>;
 }
 
 /** farda oficial dos Aventureiros (camisa branca, calça azul, lenço e plaqueta), como a dos outros personagens do Clube */
@@ -78,6 +81,7 @@ export function renderPortraits(looks: { sol: Look; pedrito: Look; camper: Look 
     estrelino: headShot(r, s, makeEstrelino(), 0.15, 3.7),
     ze: headShot(r, s, makeZe(), 0.2, 3.8),
     pedritoUniform: headShot(r, s, makeKid(uniform(looks.pedrito)), 0.1, 3.0),
+    family: Object.fromEntries(FAMILIA_NOE.map((f) => [f.nome, headShot(r, s, f.make(), 0.15, 3.8)])),
   };
   room.dispose();
   pm.dispose();
