@@ -27,6 +27,6 @@ Entra depois da aprovação do piloto, com validação de privacidade e autoriza
 - Cadastro por apelido e código do clube; nome do clube na bandeira.
 - Ranking só por clube, pontos médios por participante ativo, reinício semanal; metas por distrito, região e Macro.
 - Painel do diretor.
-- Mundo 2 (Arca de Noé) e seguintes; Mundo Aventureiro com classes e especialidades reais.
+- Mundo 2 (Arca de Noé): começou antes do piloto, por decisão do responsável (11/12/2026); ver `MUNDO_2.md`. Mundos seguintes; Mundo Aventureiro com classes e especialidades reais.
 - Versão para Desbravadores (lenço e personagens diferentes).
 - Vozes gravadas.

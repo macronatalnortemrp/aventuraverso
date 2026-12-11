@@ -1,0 +1,38 @@
+# MUNDO_2.md — A Arca de Noé
+
+Plano aprovado pelo responsável em 11/12/2026 (Claude Doc "Plano do Mundo 2: A Arca de Noé"): sete missões de
+Gênesis 6 a 9, no mesmo molde dos Dias 3 a 7, com **pouca leitura e muita ação** (pedido explícito: o jogo precisa
+ser divertido). O acampamento é o centro e terá os portais de todos os mundos; o portal "Arca de Noé" abre com os
+sete dias do Éden concluídos.
+
+## Decisões
+- Falas da Missão 1 e os versículos Gn 6:14, 6:15, 6:18 e 6:22 aprovados pelo responsável em 11/12/2026. Noé explica que Deus deu chances às pessoas e elas não quiseram mudar; a família de Noé foi salva porque obedeceu.
+- Noé, a esposa, Sem, Cam, Jafé e as três esposas dos filhos aparecem como bonecos (`src/world/builders/arca.ts`).
+  A Bíblia não dá o nome das esposas: o jogo diz "esposa de Noé", "esposa de Sem"...
+- O filho do meio se chama **Cam** no jogo, embora a ACF escreva "Cão" (decisão do responsável, 11/12/2026).
+  Evitar leituras que tragam o nome sem perguntar antes.
+- O dilúvio é contado de forma suave, sem distorcer a Bíblia. Nenhuma cena mostra pessoas se afogando.
+- Deus não é representado: só a Voz e a luz.
+- Cada missão destaca uma palavra da Lei (Missão 1: obediente).
+
+## O Vale da Arca
+Fica na mesma cena do acampamento, longe a leste (`VALE` em `src/world/terrain.ts`); só se chega pelo portal, e o
+lugar onde a criança não está fica escondido. A arca segue Gn 6:15 (300 x 50 x 30 côvados) na escala de 0,3 m por
+côvado: 90 x 15 x 9 (`src/world/valeLayout.ts`). Zonas: obra da arca no pátio, bosque a oeste, riacho raso ao
+norte (atravessa andando), pedreira a leste (sobe pulando nas pedras), casa da família a sudeste e o portal de
+volta ao sul.
+
+## Missão 1: Deus avisa Noé (Gn 6) — pronta
+`src/game/arca/mission1.ts`, textos em `public/data/days/arca01.json`.
+
+| Etapa | O que a criança faz |
+|---|---|
+| Chegada | Tico apresenta o vale; Noé conta, de forma suave, por que Deus pediu a arca |
+| Tábuas | busca três tábuas (bosque, do outro lado do riacho e no alto da pedreira) e entrega na marca amarela; cada uma sobe uma fileira do casco. Leitura curta Gn 6:14 e pergunta |
+| Pedrito | ele duvida do tamanho: correm com a corda de ponta a ponta (comprimento), na popa (largura) e sobem o andaime pulando (altura). Leitura Gn 6:15 e pergunta |
+| A Voz | perto de Noé, luz sobre a arca e a Voz: "Contigo estabelecerei a minha aliança; e entrarás na arca." (Gn 6:18) |
+| Fim | resumo, Distintivo "Construtor Obediente" (não oficial), missão real e feedback |
+
+## Pendências
+- Falas marcadas com `_revisar` aguardam a liderança.
+- Missões 2 a 7: uma por vez, como no Mundo 1.

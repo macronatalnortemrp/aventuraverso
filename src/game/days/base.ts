@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { Spot } from './layout';
-import { DayKey, DayState, Step, complete, foundPiece, newDay, pedPart, stepIndex } from './state';
+import { DayKey, DayState, MissionKey, Step, complete, foundPiece, newDay, pedPart, stepIndex } from './state';
 import type { MissionDeps } from '../day01/mission';
 import { Question } from '../quiz';
 import { GLOBE } from '../../world/camp';
@@ -51,7 +51,7 @@ export interface ClubTexts {
 }
 
 const url = (p: string) => new URL(p, document.baseURI).toString();
-export const loadDay = (key: DayKey) => fetch(url(`data/days/${key}.json`)).then((r) => r.json() as Promise<DayContent>);
+export const loadDay = (key: MissionKey) => fetch(url(`data/days/${key}.json`)).then((r) => r.json() as Promise<DayContent>);
 
 export type { Spot } from './layout';
 
@@ -70,6 +70,13 @@ export abstract class DayMission {
   protected pedStarted = false;
   protected pedFollow = { x: 0, z: 0, y: 0 };
   protected globeOverride = false;
+  /** onde a Voz fala (o Globo, no Mundo 1) e o id do objeto que a criança toca lá */
+  protected globeAt: { x: number; z: number } = GLOBE;
+  protected globeId = 'globe';
+  /** altura do ponto para onde os pedaços de luz voam na Voz */
+  protected globeY() {
+    return H(this.globeAt.x, this.globeAt.z) + 3.6;
+  }
 
   /** id do personagem do dia nas interações (o Dia 7 usa a Diretora Cecília, que já está no acampamento) */
   protected npcId: string;
@@ -79,7 +86,7 @@ export abstract class DayMission {
 
   constructor(
     protected d: MissionDeps,
-    readonly key: DayKey,
+    readonly key: MissionKey,
     readonly n: number,
     protected content: DayContent,
     protected bible: Bible,
@@ -383,7 +390,7 @@ export abstract class DayMission {
         return { x: o.x, z: o.z, hint: this.content.pedrito.hint };
       }
       case 'globe':
-        return { x: GLOBE.x, z: GLOBE.z + 4, hint: this.content.globe.go };
+        return { x: this.globeAt.x, z: this.globeAt.z + 4, hint: this.content.globe.go };
       default:
         return null;
     }
@@ -417,7 +424,7 @@ export abstract class DayMission {
       }
       if (this.pedStarted && this.pedritoInteract(o)) return true;
     }
-    if (o.id === 'globe' && s.step === 'globe') {
+    if (o.id === this.globeId && s.step === 'globe') {
       void this.globeStep();
       return true;
     }
@@ -494,16 +501,17 @@ export abstract class DayMission {
     this.busy = true;
     this.globeOverride = true;
     this.d.hud.hideTico();
-    const { orbit, player: p } = this.d;
-    p.face = Math.atan2(GLOBE.x - p.x, GLOBE.z - p.z);
-    orbit.want = Math.atan2(p.x - GLOBE.x, p.z - GLOBE.z) + 0.3;
+    const { orbit, player: p } = this.d,
+      G = this.globeAt;
+    p.face = Math.atan2(G.x - p.x, G.z - p.z);
+    orbit.want = Math.atan2(p.x - G.x, p.z - G.z) + 0.3;
     orbit.setZoom(17);
-    const gy = H(GLOBE.x, GLOBE.z) + 3.6;
+    const gy = this.globeY();
     const from = this.pieceMeshes.map((m) => m.position.clone());
     this.pieceMeshes.forEach((m) => (m.visible = true));
     await this.animate(1.6, (k) => {
       const e = k * k * (3 - 2 * k);
-      this.pieceMeshes.forEach((m, i) => m.position.set(lerp(from[i].x, GLOBE.x, e), lerp(from[i].y, gy, e) + Math.sin(e * Math.PI) * 2, lerp(from[i].z, GLOBE.z, e)));
+      this.pieceMeshes.forEach((m, i) => m.position.set(lerp(from[i].x, G.x, e), lerp(from[i].y, gy, e) + Math.sin(e * Math.PI) * 2, lerp(from[i].z, G.z, e)));
     });
     this.pieceMeshes.forEach((m) => (m.visible = false));
     const v = $('voice');
@@ -515,7 +523,7 @@ export abstract class DayMission {
     sfx('yay');
     this.d.sting('vitoria');
     await this.animate(2.6, (k) => this.restore(k));
-    this.d.fx.puff(GLOBE.x, gy, GLOBE.z, { n: 40, tex: sparkTex, color: 0xfff1b0, add: true, sp: 6, up: 4, s: 0.7, life: 1.4 });
+    this.d.fx.puff(G.x, gy, G.z, { n: 40, tex: sparkTex, color: 0xfff1b0, add: true, sp: 6, up: 4, s: 0.7, life: 1.4 });
     await this.wait(1.2);
     await this.talk('Tico', this.content.globe.after);
     await this.afterGlobe();

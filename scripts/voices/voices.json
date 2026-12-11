@@ -8,5 +8,8 @@
   "marina": { "voice": "pf_dora", "speed": 0.98, "pitch": 1.05, "quem": "Capitã Marina: mulher adulta do cais, calma e animada (Dia 2)" },
   "flora": { "voice": "pf_dora", "speed": 0.96, "pitch": 1.12, "quem": "Dona Flora: jardineira, voz feminina adulta e carinhosa (Dia 3)" },
   "estrelino": { "voice": "pm_santa", "speed": 0.94, "pitch": 1.08, "quem": "Seu Estrelino: astrônomo idoso, voz masculina calma e curiosa (Dia 4)" },
-  "ze": { "voice": "pm_alex", "speed": 1.0, "pitch": 0.98, "quem": "Tio Zé Bichos: cuidador dos animais, voz masculina adulta e alegre (Dia 6)" }
+  "ze": { "voice": "pm_alex", "speed": 1.0, "pitch": 0.98, "quem": "Tio Zé Bichos: cuidador dos animais, voz masculina adulta e alegre (Dia 6)" },
+  "noe": { "voice": "pm_santa", "speed": 0.9, "pitch": 0.94, "quem": "Noé: homem idoso, voz grave, calma e acolhedora (Mundo 2)" },
+  "filhos": { "voice": "pm_alex", "speed": 1.0, "pitch": 1.02, "quem": "Sem, Cam e Jafé: homens adultos jovens, voz animada (Mundo 2)" },
+  "esposas": { "voice": "pf_dora", "speed": 0.98, "pitch": 1.06, "quem": "Esposa de Noé e esposas dos filhos: voz feminina adulta e carinhosa (Mundo 2)" }
 }

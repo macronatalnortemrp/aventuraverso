@@ -30,6 +30,22 @@ export const REEF = { x: -50, z: 20, r: 8 };
 /** paredão da cachoeira, na margem oeste */
 export const FALLS = { x: -112, z: 2 };
 
+/*
+ * Mundo 2, o Vale da Arca (docs/MUNDO_2.md): fica na mesma cena, longe a leste, e só se chega pelo portal.
+ * A neblina e a visibilidade escondem um lugar do outro.
+ */
+export const VALE = { x: 400, z: 0 };
+/** área de jogo do vale */
+export const VALE_E: Ell = { x: VALE.x, z: VALE.z, rx: 74, rz: 58 };
+/** pátio plano da arca (centro e meias medidas) */
+export const ARK_YARD = { x: VALE.x, z: VALE.z - 4, hx: 58, hz: 16 };
+/** platô da pedreira, a leste (as tábuas mais altas) */
+export const LEDGE = { x: VALE.x + 46, z: VALE.z - 26, r: 8, h: 4.6 };
+/** riacho raso que corta o norte do vale: z do leito em cada x */
+export const creekZ = (x: number) => VALE.z - 34 + 5 * Math.sin((x - VALE.x) * 0.045);
+/** o vale começa depois desta coordenada x */
+const VALE_X0 = 250;
+
 /** distância aproximada (m) até a borda da elipse: negativa dentro */
 export function ellD(x: number, z: number, e: Ell) {
   return (Math.hypot((x - e.x) / e.rx, (z - e.z) / e.rz) - 1) * Math.min(e.rx, e.rz);
@@ -37,7 +53,24 @@ export function ellD(x: number, z: number, e: Ell) {
 
 /** distância (m) para fora da área de jogo (acampamento + margem do Lago Grande): negativa dentro */
 export function worldOut(x: number, z: number) {
+  if (x > VALE_X0) return ellD(x, z, VALE_E);
   return Math.min(Math.hypot(x, z) - EDGE, ellD(x, z, SHORE));
+}
+
+/** Altura do Vale da Arca: campo ondulado, pátio plano da arca, riacho raso, platô da pedreira e morros na borda. */
+function valeH(x: number, z: number) {
+  // campo sempre acima da água (só o riacho fica molhado)
+  let h =
+    0.5 + 0.4 * Math.sin(x * 0.13 + 0.7) * Math.cos(z * 0.11) + 0.25 * Math.sin(x * 0.05 - z * 0.08) + 0.1 * Math.sin(x * 0.47 + z * 0.39);
+  const yard = Math.max(Math.abs(x - ARK_YARD.x) - ARK_YARD.hx, Math.abs(z - ARK_YARD.z) - ARK_YARD.hz);
+  h *= sm(-4, 6, yard);
+  // riacho: leito raso (dá para atravessar andando, sem nadar)
+  const dc = Math.abs(z - creekZ(x));
+  h = lerp(h, -0.95, 1 - sm(1.6, 3.6, dc));
+  // platô da pedreira, com paredão
+  const dl = Math.hypot(x - LEDGE.x, z - LEDGE.z);
+  if (dl < LEDGE.r + 0.6) h = Math.max(h, LEDGE.h * (1 - sm(LEDGE.r - 0.6, LEDGE.r + 0.6, dl)));
+  return h + sm(-3, 12, ellD(x, z, VALE_E)) * 8;
 }
 
 /** Trilhas de terra: [x1, z1, x2, z2] */
@@ -66,6 +99,7 @@ export function pathD(x: number, z: number) {
 
 /** Altura do terreno: ondulação suave, clareira plana, colina, bacia do lago e borda elevada. */
 export function H(x: number, z: number) {
+  if (x > VALE_X0) return valeH(x, z);
   let n =
     0.32 * Math.sin(x * 0.21 + 1.3) * Math.cos(z * 0.17) +
     0.22 * Math.sin(x * 0.07 - z * 0.11 + 0.5) +

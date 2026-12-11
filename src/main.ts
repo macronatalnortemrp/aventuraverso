@@ -43,8 +43,11 @@ import { FOCUS } from './world/bigLake';
 import { Music } from './engine/music';
 import { cueFor } from './game/musicCue';
 import { setupInstall } from './pwa/install';
+import { buildVale } from './world/vale';
+import { NOE_SPOT, VALE_ARRIVE } from './world/valeLayout';
+import { ArcaMission1 } from './game/arca/mission1';
 
-/* aventuráVerso: Mundo 1, o Acampamento do Livro Aberto. */
+/* aventuráVerso: Mundo 1, o Acampamento do Livro Aberto, e Mundo 2, o Vale da Arca (docs/MUNDO_2.md). */
 
 try {
   await Promise.race([Promise.all([document.fonts.load('40px "Lilita One"'), document.fonts.load('800 20px Nunito')]), new Promise((r) => setTimeout(r, 2000))]);
@@ -71,11 +74,13 @@ ROOT.o = scene;
 const fx = new Fx(scene);
 const beforeCamp = new Set(scene.children);
 const camp = buildCamp(scene, fx);
-/* peças soltas do cenário, para a montagem da abertura */
-const assembly = new Assembly(
-  scene.children.filter((o) => !beforeCamp.has(o)),
-  landmarks(),
-);
+/* peças soltas do cenário, para a montagem da abertura (e para esconder o acampamento no Vale da Arca) */
+const campParts = scene.children.filter((o) => !beforeCamp.has(o));
+const assembly = new Assembly(campParts, landmarks());
+/* Mundo 2: o Vale da Arca fica na mesma cena, longe a leste; só aparece quando a criança está lá */
+const vale = buildVale(scene, fx, camp.col);
+vale.group.visible = false;
+let where: 'camp' | 'vale' = 'camp';
 const music = new Music();
 let musicCtx: 'normal' | 'speech' | 'reading' = 'normal';
 /* aba escondida: a trilha pausa junto com o jogo */
@@ -170,6 +175,7 @@ try {
     'Dona Flora': pics.flora,
     'Seu Estrelino': pics.estrelino,
     'Tio Zé Bichos': pics.ze,
+    ...pics.family,
   };
   pedritoUniformPic = pics.pedritoUniform;
   portraitMap = map;
@@ -216,11 +222,15 @@ let clock = 0;
 let saved = [...SAVE.data.coins];
 const GUIDE = newGuide();
 const OBJ = portals[0];
+/** portal do Mundo 2, ao lado do portal dos sete dias */
+const WORLD2 = portals[1];
 let day1: Day01Mission | null = null;
 let day2: Day02Mission | null = null;
 /** Dias 3 a 7 (src/game/days) */
 const later: DayMission[] = [];
-const missions = () => [day1, day2, ...later].filter((m): m is NonNullable<typeof m> => !!m);
+/** Mundo 2, Missão 1 (Vale da Arca) */
+let arca: ArcaMission1 | null = null;
+const missions = () => [day1, day2, ...later, arca].filter((m): m is NonNullable<typeof m> => !!m);
 /** a missão (dia) em andamento, se houver */
 const cur = () => missions().find((m) => m.active) ?? null;
 const progress = () => ({
@@ -242,7 +252,8 @@ function objective(): { x: number; z: number; hint: string } | null {
   const m = cur();
   if (m) return m.objective();
   if (day2?.riding) return null; // passeio livre de barco
-  if (readyDone()) return null;
+  if (where === 'vale') return arca && !arca.done ? { x: NOE_SPOT.x, z: NOE_SPOT.z, hint: 'Noé está do lado da arca. Vamos falar com ele!' } : null;
+  if (readyDone()) return arca && !arca.done ? { x: WORLD2.x, z: WORLD2.z, hint: 'O portal da Arca de Noé está aberto. Siga a luz!' } : null;
   return { x: OBJ.x, z: OBJ.z, hint: 'O portal dos sete dias fica na colina. Siga a luz!' };
 }
 
@@ -267,6 +278,8 @@ function interact(o: Interactable) {
   if (cur()?.onInteract(o)) return;
   if (!cur() && day2?.onInteract(o)) return; // Capitã Marina e o passeio de barco fora da missão
   if (!cur() && later.some((m) => m.onInteract(o))) return; // personagens dos Dias 3 a 7 fora da missão
+  if (arca && !cur() && o.npc === 'arca01' && !arca.done) return void startArca(); // conversar com Noé começa a Missão 1
+  if (!cur() && arca?.onInteract(o)) return;
   const lines = o.lines && o.npc === 'pedrito' && !coinsOpen() ? o.lines.slice(0, 1) : o.lines; // a dica das moedas só depois do Dia 1
   hud.dialog(o.who, o.name, lines || [o.text ?? '']);
 }
@@ -296,7 +309,7 @@ function tap(cx: number, cy: number) {
     }
     return;
   }
-  const g = ray.intersectObjects([camp.terrain, camp.water], false)[0];
+  const g = ray.intersectObjects(where === 'vale' ? [vale.terrain, vale.water] : [camp.terrain, camp.water], false)[0];
   if (g) {
     pendingInter = null;
     target = { x: g.point.x, z: g.point.z };
@@ -372,7 +385,7 @@ function helpLevel(l: number) {
   nudge(false);
   const o = objective();
   if (!o) return hud.say('Você já concluiu a missão! Explore o acampamento à vontade.', 5000);
-  const inMission = !!cur();
+  const inMission = !!cur() || where === 'vale';
   if (!inMission) OBJ.sp.boost = 3;
   if (l === 1) hud.say(`${o.hint} Siga a trilha de faíscas!`, 6500);
   if (l === 2) {
@@ -557,6 +570,66 @@ function missionDeps(day: number): MissionDeps {
     },
   };
 }
+/** O que a Missão 1 do Mundo 2 usa: o mesmo das missões do Éden, mas o fim fica no Vale da Arca. */
+function arcaDeps(): MissionDeps {
+  return {
+    ...missionDeps(8),
+    onExit(done, _wantsNext, msg) {
+      ped.root.position.set(PED_HOME.x, PED_HOME.y, PED_HOME.z);
+      ped.root.rotation.y = PED_HOME.ry;
+      const pi = inter.byId('pedrito-npc');
+      if (pi) {
+        Object.assign(pi, { x: PED_HOME.x, z: PED_HOME.z, y: PED_HOME.y, off: false });
+        pi.mesh?.position.set(PED_HOME.x, PED_HOME.y + 1.7, PED_HOME.z);
+      }
+      guideReset(GUIDE);
+      clearHelp();
+      hud.say(done ? (msg ?? 'Parabéns!') : 'Tudo bem! Seu progresso ficou salvo. Fale com Noé quando quiser continuar.', 7000);
+    },
+  };
+}
+function startArca() {
+  if (!arca || cur()) return;
+  arca.start(false);
+  guideReset(GUIDE);
+  clearHelp();
+}
+
+/** Troca de mundo pelos portais: o acampamento e o Vale da Arca ficam na mesma cena, um escondido do outro. */
+let traveling = false;
+async function travel(to: 'camp' | 'vale') {
+  if (traveling || where === to) return;
+  traveling = true;
+  const m = cur();
+  if (m && to === 'camp') m.exit(); // o progresso fica salvo; Noé continua de onde parou
+  input.clearMove();
+  hud.fade(true);
+  await new Promise((r) => setTimeout(r, REDUCED_MOTION ? 0 : 480));
+  where = to;
+  for (const o of campParts) o.visible = to === 'camp';
+  vale.group.visible = to === 'vale';
+  coins.im.visible = to === 'camp' && coinsOpen();
+  hud.show('coins', to === 'camp' && coinsOpen()); // as moedas são do acampamento
+  const spot = to === 'vale' ? { x: VALE_ARRIVE.x, z: VALE_ARRIVE.z, face: VALE_ARRIVE.ry ?? Math.PI } : { x: WORLD2.x, z: WORLD2.z + 3.4, face: 0 };
+  Object.assign(P, { x: spot.x, z: spot.z, vx: 0, vz: 0, vy: 0, st: 'ground', boost: null, face: spot.face });
+  P.y = col.groundAt(P.x, P.z, 99);
+  Object.assign(TICO, { x: P.x + 1.2, z: P.z + 1, y: P.y });
+  target = null;
+  mark.visible = false;
+  orbit.yaw = spot.face + Math.PI;
+  orbit.snap(P.x, P.y, P.z);
+  daylight.set(0, 0);
+  guideReset(GUIDE);
+  clearHelp();
+  hud.fade(false);
+  traveling = false;
+  if (to === 'vale') {
+    sfx('yay');
+    if (arca && !arca.done) startArca();
+    else hud.say(arca?.done ? 'Bem-vindo de volta ao Vale da Arca!' : 'Bem-vindo ao Vale da Arca!', 5000);
+  } else hud.say('De volta ao acampamento!', 4000);
+}
+
 const missionReady = Promise.all([loadDay01(), loadDay02().catch(() => null)])
   .then(([{ content, bible }, d2]) => {
     day1 = new Day01Mission(missionDeps(1), content, bible);
@@ -575,6 +648,11 @@ const missionReady = Promise.all([loadDay01(), loadDay02().catch(() => null)])
       }
     });
     if (SAVE.data.day07?.step === 'done') dressPedrito();
+    return loadDay('arca01')
+      .then((c) => {
+        arca = new ArcaMission1(arcaDeps(), c, r.bible, r.club, vale);
+      })
+      .catch((e) => console.error('arca', e)); // sem a missão, o vale continua aberto para passear
   })
   .catch(() => {
     /* sem a missão, o acampamento continua jogável */
@@ -617,12 +695,20 @@ function step(dt: number) {
   }
   if (coinsOpen()) coins.step(dt, col, P.x, P.y, P.z, onCollect);
 
-  for (const p of portals) {
+  WORLD2.setOpen(worldProgress(progress()).nextWorldOpen);
+  if (where === 'vale' && !paused() && dist(vale.portal) < 1.8 && Math.abs(P.y - vale.portal.y) < 2) {
+    P.z = vale.portal.z - 3.2;
+    P.vx = P.vz = 0;
+    target = null;
+    void travel('camp');
+  }
+  for (const p of where === 'camp' ? portals : []) {
     if (paused() || dist(p) >= 1.8 || Math.abs(P.y - p.y) >= 2) continue;
     P.z = p.z + 3.2;
     P.vx = P.vz = 0;
     target = null;
-    if (p.open) void enterPortal();
+    if (p === WORLD2 && p.open) void travel('vale');
+    else if (p.open) void enterPortal();
     else {
       const w = worldProgress(progress());
       if (w.nextWorldOpen) hud.dialog('Tico', 'Portal do Mundo 2', ['Você completou os sete dias do Éden!', 'O próximo mundo ainda está sendo preparado. Volte em breve!']);
@@ -709,6 +795,10 @@ function draw(dt: number, t: number) {
   day1?.update(dt, t);
   day2?.update(dt, t);
   for (const m of later) m.update(dt, t);
+  if (where === 'vale') {
+    arca?.update(dt, t);
+    vale.update(dt, t);
+  }
   if (day2) day2.away = !!later.find((m) => m.n === 5)?.active; // no Dia 5, a Capitã Marina espera na praia do recife
   daylight.update(dt, P.x, P.y, P.z, P.face);
   ambient.enabled = sound;
@@ -718,7 +808,7 @@ function draw(dt: number, t: number) {
   FOCUS.x = P.x;
   FOCUS.z = P.z;
   camp.update(dt, t);
-  const open = coinsOpen();
+  const open = coinsOpen() && where === 'camp';
   coins.im.visible = open;
   for (const s of stumps) s.ring.visible = open && !s.used;
   if (open) coins.draw(t);
@@ -1014,6 +1104,8 @@ if (import.meta.env?.DEV || new URLSearchParams(location.search).has('debug')) {
     P,
     CAM: orbit,
     PORT: portals,
+    vale,
+    travel,
     COINS: coins.list,
     STUMPS: stumps,
     GUIDE,
@@ -1032,4 +1124,6 @@ if (import.meta.env?.DEV || new URLSearchParams(location.search).has('debug')) {
   Object.defineProperty(window, 'day2', { get: () => day2 });
   Object.defineProperty(window, 'days', { get: () => later });
   Object.defineProperty(window, 'intro', { get: () => intro });
+  Object.defineProperty(window, 'arca', { get: () => arca });
+  Object.defineProperty(window, 'where', { get: () => where });
 }

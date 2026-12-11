@@ -1,0 +1,216 @@
+{
+  "id": "arca01",
+  "title": "Mundo 2, Missão 1: Deus avisa Noé",
+  "_fontes": "Plano do Mundo 2 aprovado pelo responsável em 11/12/2026. Leituras na ACF (Gn 6:14 e 6:15); a Voz é um trecho exato de Gn 6:18. O filho do meio se chama Cam no jogo (a ACF escreve Cão), decisão do responsável em 11/12/2026. Falas são sugestões a revisar com a liderança.",
+  "start": {
+    "who": "Tico",
+    "lines": [
+      "Que lugar enorme! Este é o Vale da Arca.",
+      "Olhe aquele senhor de barba branca. É Noé!"
+    ],
+    "go": "Noé está do lado da arca. Vamos falar com ele!"
+  },
+  "npc": {
+    "who": "Noé",
+    "name": "Noé",
+    "_revisar": "O motivo do dilúvio (Gn 6:11-13, 17), contado de forma suave para 6 a 9 anos. 11/12/2026: o responsável pediu que fique claro que Deus deu chances às pessoas e elas não quiseram mudar, e que a família de Noé foi salva porque obedeceu.",
+    "hello": [
+      "Olá! Eu sou Noé. Que bom que você veio!",
+      "As pessoas esqueceram de Deus e faziam mal umas às outras.",
+      "Deus deu muitas chances para elas mudarem, mas elas não quiseram.",
+      "Agora vem um dilúvio, muita água sobre a terra. Deus me pediu uma arca para salvar a minha família, que obedece a Ele, e os animais.",
+      "Você me ajuda a buscar tábuas?"
+    ],
+    "again": [
+      "Busque as tábuas nas três pilhas: no bosque, depois do riacho e no alto da pedreira!"
+    ],
+    "after": [
+      "Obrigado pela ajuda! Deus cuida de quem confia nEle."
+    ],
+    "wait": [
+      "Olá! Logo, logo vamos trabalhar na arca."
+    ]
+  },
+  "goals": {
+    "start": "Fale com Noé, do lado da arca",
+    "skill": "Leve as tábuas até a arca",
+    "pedrito": "Meça a arca com o Pedrito",
+    "globe": "Volte até Noé, na arca"
+  },
+  "skill": {
+    "intro": [
+      "Pegue uma tábua numa pilha e leve até a marca amarela, do lado da arca!"
+    ],
+    "controls": "Chegue perto da pilha e toque no botão de ação.",
+    "gotPlank": "Você pegou uma tábua! Leve até a marca amarela, na arca.",
+    "needPlank": "Primeiro pegue uma tábua numa pilha.",
+    "hasPlank": "Você já está carregando uma tábua!",
+    "delivered": "Toc, toc, toc! A arca cresceu uma fileira!",
+    "left": [
+      "Falta só uma tábua!",
+      "Muito bem! Agora busque mais 2 tábuas, sozinho."
+    ],
+    "done": [
+      "Três fileiras! O casco da arca está pronto."
+    ],
+    "hint": "Siga a luz até a próxima pilha de tábuas."
+  },
+  "readings": {
+    "r1": {
+      "ref": "Gênesis 6:14",
+      "keys": [
+        "Gn 6:14"
+      ]
+    },
+    "r2": {
+      "ref": "Gênesis 6:15",
+      "keys": [
+        "Gn 6:15"
+      ],
+      "at": "pedrito"
+    }
+  },
+  "questions": {
+    "q1": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "Do que Deus mandou fazer a arca?",
+      "options": [
+        "De madeira",
+        "De pedra",
+        "De ouro"
+      ],
+      "answer": 0,
+      "hint": "Lembre da tábua que você carregou!",
+      "explain": "Deus disse a Noé: Faze para ti uma arca da madeira de gofer."
+    },
+    "q2": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "Quantos côvados a arca tinha de comprimento?",
+      "options": [
+        "Trezentos",
+        "Trinta",
+        "Dez"
+      ],
+      "answer": 0,
+      "hint": "Leia de novo o começo do versículo.",
+      "explain": "A arca tinha trezentos côvados de comprimento, cinquenta de largura e trinta de altura."
+    }
+  },
+  "pedrito": {
+    "call": [
+      "Essa arca não pode ser tão grande assim!",
+      "Vamos medir?"
+    ],
+    "after": [
+      "Uau! Ela é mais comprida que um campo de futebol!"
+    ],
+    "hint": "O Pedrito chama você na ponta da arca, perto do andaime!"
+  },
+  "measure": {
+    "start": "Pegue a corda na estaca da ponta da arca e corra até a outra ponta!",
+    "take": "Você pegou a corda! Corra até a outra estaca.",
+    "needRope": "Primeiro pegue a corda na outra estaca.",
+    "climb": "Suba o andaime pulando até a bandeira, lá no alto!",
+    "len": "Trezentos côvados de comprimento! Agora a largura.",
+    "wid": "Cinquenta côvados de largura! Agora suba o andaime pulando até a bandeira.",
+    "hgt": "Trinta côvados de altura! A arca é enorme!"
+  },
+  "family": {
+    "esposaNoe": {
+      "who": "Esposa de Noé",
+      "lines": [
+        "Olá! Estou preparando comida para a família.",
+        "Quando a arca ficar pronta, vamos levar comida para todos."
+      ]
+    },
+    "sem": {
+      "who": "Sem",
+      "lines": [
+        "Eu sou Sem. Estou pregando as tábuas.",
+        "Toc, toc! Cada tábua deixa a arca mais forte."
+      ]
+    },
+    "esposaSem": {
+      "who": "Esposa de Sem",
+      "lines": [
+        "Oi! Juntei frutas para a viagem."
+      ]
+    },
+    "cam": {
+      "who": "Cam",
+      "lines": [
+        "Eu sou Cam. Corto as tábuas aqui no bosque.",
+        "Tem mais tábuas em outros lugares do vale!"
+      ]
+    },
+    "esposaCam": {
+      "who": "Esposa de Cam",
+      "lines": [
+        "Olá! Estou juntando feno para os animais."
+      ]
+    },
+    "jafe": {
+      "who": "Jafé",
+      "lines": [
+        "Eu sou Jafé. Cuido das cordas e das medidas.",
+        "Deus deu a Noé as medidas certinhas da arca!"
+      ]
+    },
+    "esposaJafe": {
+      "who": "Esposa de Jafé",
+      "lines": [
+        "Oi! Esta lamparina vai iluminar a arca por dentro."
+      ]
+    }
+  },
+  "globe": {
+    "go": "Volte até Noé, do lado da arca!",
+    "voice": "Contigo estabelecerei a minha aliança; e entrarás na arca.",
+    "after": [
+      "Deus fez uma promessa a Noé: ele e a família iam entrar na arca, e Deus ia cuidar deles!"
+    ]
+  },
+  "rewards": {
+    "badge": "Construtor Obediente",
+    "badgeNote": "Distintivo do Acampamento (não é uma especialidade oficial).",
+    "lantern": "O casco da arca fica pronto no Vale da Arca!",
+    "stars": 3
+  },
+  "realMission": {
+    "text": "Quando um adulto pedir ajuda em casa, ajude logo na primeira vez, como Noé fez tudo o que Deus mandou.",
+    "adult": "Um adulto confirma que a missão foi feita"
+  },
+  "creation": {
+    "_revisar": "Resumo do fim da missão, em linguagem infantil. Revisar com a liderança.",
+    "recap": {
+      "title": "Noé constrói a arca",
+      "intro": "O que você fez hoje conta o começo da história de Noé (Gênesis 6).",
+      "items": [
+        {
+          "icon": "bible",
+          "game": "Você carregou as tábuas",
+          "creation": "Deus disse a Noé: Faze para ti uma arca da madeira de gofer."
+        },
+        {
+          "icon": "boat",
+          "game": "Você mediu a arca com o Pedrito",
+          "creation": "Deus deu as medidas da arca: trezentos côvados de comprimento."
+        },
+        {
+          "icon": "heart",
+          "game": "Você ouviu a Voz",
+          "creation": "Deus deu chances a todos, mas não quiseram mudar. Noé e a família obedeceram, e Deus prometeu salvá-los na arca."
+        },
+        {
+          "icon": "check",
+          "game": "Noé fez tudo como Deus mandou",
+          "creation": "Jesus me ajuda a ser obediente, como Noé."
+        }
+      ],
+      "close": "A arca ainda precisa de porta e janela. Até a próxima missão!"
+    }
+  },
+  "doneMsg": "Parabéns! O casco da arca está pronto. O portal para o acampamento fica no sul do vale."
+}

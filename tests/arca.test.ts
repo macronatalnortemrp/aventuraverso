@@ -1,0 +1,84 @@
+import { describe, expect, test } from 'vitest';
+import { ARK, ARK_ROWS, COVADO, CREEK_STONES, DELIVERY, LEDGE_STEPS, NOE_SPOT, PED_SPOT, SCAFFOLD, STACKS, STAKES, VALE_ARRIVE, VALE_PORTAL, hullTop } from '../src/world/valeLayout';
+import { H, LEDGE, SURF, VALE_E, WY, creekZ, ellD, isDeep, worldOut } from '../src/world/terrain';
+import { MOVE } from '../src/game/player';
+import { COUNTS, newDay, complete, foundPiece } from '../src/game/days/state';
+import { migrate } from '../src/persistence/save';
+import { SPEAKERS } from '../src/engine/voiceText';
+import { FAMILIA_NOE } from '../src/world/builders/arca';
+import a1 from '../public/data/days/arca01.json';
+import bibleData from '../public/data/content/bible-acf2007.json';
+
+const bible: { verses: Record<string, string> } = bibleData;
+/** altura que um pulo alcança (v² / 2g) */
+const reach = (v: number) => (v * v) / (2 * MOVE.gravityUp);
+const norm = (s: string) => s.toLowerCase().replace(/[.\s]+$/, '');
+
+describe('Mundo 2: Vale da Arca', () => {
+  test('a arca tem as medidas de Gn 6:15 (300 x 50 x 30 côvados)', () => {
+    expect([ARK.len, ARK.wid, ARK.hgt].map((v) => Math.round(v / COVADO))).toEqual([300, 50, 30]);
+    expect(hullTop(0)).toBeLessThan(hullTop(1));
+    expect(hullTop(ARK_ROWS)).toBeCloseTo(ARK.hgt);
+  });
+  test('o vale fica longe do acampamento e tudo o que importa está dentro dele, em terra firme', () => {
+    expect(worldOut(0, 0)).toBeLessThan(0);
+    for (const s of [VALE_ARRIVE, VALE_PORTAL, NOE_SPOT, DELIVERY, PED_SPOT, ...STACKS, ...STAKES.len, ...STAKES.wid]) {
+      expect(ellD(s.x, s.z, VALE_E)).toBeLessThan(-4);
+      expect(H(s.x, s.z)).toBeGreaterThan(WY);
+    }
+    // o pátio da arca é plano
+    for (const dx of [-ARK.len / 2, 0, ARK.len / 2]) expect(Math.abs(H(ARK.x + dx, ARK.z))).toBeLessThan(0.05);
+  });
+  test('o riacho é raso: atravessa andando, sem nadar', () => {
+    for (let x = VALE_E.x - 60; x < VALE_E.x + 30; x += 5) expect(isDeep(x, creekZ(x))).toBe(false);
+    expect(H(STACKS[1].x, creekZ(STACKS[1].x))).toBeLessThan(WY);
+    expect(H(STACKS[1].x, creekZ(STACKS[1].x))).toBeGreaterThan(SURF);
+    expect(CREEK_STONES).toHaveLength(3);
+  });
+  test('a pedreira e o andaime se sobem com pulos normais', () => {
+    const jump = reach(MOVE.jump);
+    let from = H(LEDGE_STEPS[0].x, LEDGE_STEPS[0].z);
+    for (const s of LEDGE_STEPS) {
+      expect(s.top - from).toBeLessThan(jump - 0.3);
+      from = s.top;
+    }
+    expect(LEDGE.h - from).toBeLessThan(jump - 0.3);
+    expect(H(STACKS[2].x, STACKS[2].z)).toBeCloseTo(LEDGE.h, 1);
+    from = 0;
+    for (const s of SCAFFOLD) {
+      expect(s.top - from).toBeLessThan(jump - 0.3);
+      from = s.top;
+    }
+    expect(from).toBeGreaterThanOrEqual(ARK.hgt);
+  });
+});
+
+describe('Mundo 2, Missão 1: Deus avisa Noé', () => {
+  test('mesmo molde de etapas, com 3 tábuas e 3 medidas', () => {
+    expect(COUNTS.arca01).toEqual({ pieces: 3, ped: 3 });
+    let d = complete(newDay(), 'start');
+    for (const i of [2, 0, 1]) d = foundPiece(d, i, 3);
+    expect(d.step).toBe('pedrito');
+  });
+  test('leituras curtas, do arquivo conferido, e a Voz é um trecho exato de Gn 6:18', () => {
+    for (const r of Object.values(a1.readings)) {
+      expect(r.keys.length).toBeLessThanOrEqual(2); // pouca leitura (pedido de 11/12/2026)
+      for (const k of r.keys) expect(bible.verses[k]).toBeTruthy();
+    }
+    expect(norm(bible.verses['Gn 6:18'])).toContain(norm(a1.globe.voice));
+    for (const q of Object.values(a1.questions)) expect(q.answer).toBeLessThan(q.options.length);
+  });
+  test('a família toda tem fala com voz própria e o filho do meio se chama Cam', () => {
+    const fam = a1.family as Record<string, { who: string; lines: string[] }>;
+    for (const f of FAMILIA_NOE) {
+      expect(SPEAKERS[f.nome]).toBeTruthy();
+      if (f.id !== 'noe') expect(fam[f.id].who).toBe(f.nome);
+    }
+    expect(SPEAKERS[a1.npc.who]).toBe('noe');
+    expect(JSON.stringify(a1, (k, v) => (k.startsWith('_') ? undefined : v))).not.toMatch(/\bCão\b/);
+  });
+  test('o save guarda a missão e aceita saves antigos', () => {
+    expect(migrate({ v: 6 }).arca01).toBeNull();
+    expect(migrate({ v: 7, arca01: { step: 'pedrito', got: [], ped: [1, 9] } }).arca01).toMatchObject({ step: 'pedrito', got: [0, 1, 2], ped: [1] });
+  });
+});

@@ -42,3 +42,6 @@ Narração da criação. Nunca representada com rosto, corpo ou boneco. Só voz,
 
 ## Animações necessárias (todas por código)
 Parado (respirar), andar, falar (cabeça e boca/olhos), acenar, comemorar, pensar/curioso, apontar, entregar, e para Pedrito, medo (encolher, olhos arregalados).
+
+## Mundo 2: Noé e a família
+Noé (idoso, barba branca, cajado), a esposa de Noé, Sem, Cam, Jafé e as três esposas dos filhos, com túnicas longas, sandálias e véus, sem lenço (`src/world/builders/arca.ts`, aprovados em 11/12/2026). As esposas não têm nome inventado. Vozes: `noe`, `filhos` e `esposas` em `scripts/voices/voices.json`. Detalhes em `MUNDO_2.md`.
