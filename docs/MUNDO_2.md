@@ -33,6 +33,23 @@ volta ao sul.
 | A Voz | perto de Noé, luz sobre a arca e a Voz: "Contigo estabelecerei a minha aliança; e entrarás na arca." (Gn 6:18) |
 | Fim | resumo, Distintivo "Construtor Obediente" (não oficial), missão real e feedback |
 
+## Missão 2: a arca fica pronta (Gn 6:14-16, 21) — construída, aguarda a conferência de Gn 6:16 e 6:21
+`src/game/arca/mission2.ts`, textos em `public/data/days/arca02.json`. Noé é o mesmo boneco da Missão 1
+(`ArcaMission1.noe`); conversar com ele começa a próxima missão da arca que estiver aberta. Palavra da Lei: colaborador.
+
+| Etapa | O que a criança faz |
+|---|---|
+| Chegada | Tico lembra que o casco está pronto; Noé pede betume, porta e janela, e diz que ali todo mundo ajuda |
+| Betume (mecânica nova) | pega o balde na panela perto da proa e anda encostada no lado sul da arca: cada faixa fica preta. Leitura Gn 6:14 e pergunta |
+| Porta | pega a porta na oficina e leva até a marca amarela, "ao seu lado" (Gn 6:16) |
+| Telhado | sobe o andaime pulando e põe o telhado; entre a parede e o telhado fica a janela, com luz por dentro |
+| Pedrito | pergunta o que todos vão comer: a criança pega feno (esposa de Cam), frutas (esposa de Sem) e pães (esposa de Noé) e leva até a porta. Leitura Gn 6:21 e pergunta |
+| A Voz | perto de Noé: "Farás na arca uma janela, e de um côvado a acabarás em cima; e a porta da arca porás ao seu lado." (Gn 6:16) |
+| Fim | resumo, Distintivo "Ajudante Colaborador" (não oficial), missão real e feedback |
+
+O plano previa a Diretora Cecília pedindo ajuda; no vale quem pede é Noé, para a criança não precisar voltar ao acampamento.
+
 ## Pendências
+- Gn 6:16 e 6:21 estão no campo `pending` do `bible-acf2007.json` até a conferência do responsável.
 - Falas marcadas com `_revisar` aguardam a liderança.
-- Missões 2 a 7: uma por vez, como no Mundo 1.
+- Missões 3 a 7: uma por vez, como no Mundo 1.
