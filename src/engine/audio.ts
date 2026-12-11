@@ -1,6 +1,6 @@
 /** Efeitos sintetizados com Web Audio. Opcionais: o jogo nunca depende de som. */
 import { sharedAudio } from './audioContext';
-export type Sfx = 'coin' | 'jump' | 'jump2' | 'dive' | 'pound' | 'splash' | 'ui' | 'yay' | 'plim' | 'page' | 'horn' | 'thunder';
+export type Sfx = 'coin' | 'jump' | 'jump2' | 'dive' | 'pound' | 'splash' | 'ui' | 'yay' | 'plim' | 'page' | 'horn' | 'thunder' | 'whoosh';
 
 let enabled = true;
 
@@ -50,7 +50,26 @@ export function sfx(k: Sfx) {
     else if (k === 'plim') tone('sine', 1320, 1980, 0.16, 0.09);
     else if (k === 'page') tone('triangle', 520, 1560, 0.5, 0.07);
     else if (k === 'horn') tone('square', 233, 220, 0.45, 0.05); // buzina do barco
-    else if (k === 'thunder') {
+    else if (k === 'whoosh') {
+      // sopro curto (vento, bater de asas): ruído filtrado que passa
+      const n = Math.floor(ctx.sampleRate * 0.45),
+        buf = ctx.createBuffer(1, n, ctx.sampleRate),
+        d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource(),
+        bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(500, t);
+      bp.frequency.exponentialRampToValueAtTime(1400, t + 0.4);
+      src.buffer = buf;
+      src.connect(bp);
+      bp.connect(g);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.08, t + 0.08);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+      src.start(t);
+      src.stop(t + 0.45);
+    } else if (k === 'thunder') {
       // trovão ao longe: ruído grave que cresce e some devagar (baixinho, para não assustar)
       const n = Math.floor(ctx.sampleRate * 2.4),
         buf = ctx.createBuffer(1, n, ctx.sampleRate),
