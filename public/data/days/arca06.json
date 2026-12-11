@@ -1,0 +1,184 @@
+{
+  "id": "arca06",
+  "title": "Mundo 2, Missão 6: O corvo e a pomba",
+  "_fontes": "Plano do Mundo 2 aprovado pelo responsável em 11/12/2026. Leituras na ACF (Gn 8:9 e 8:12); a Voz é um trecho exato de Gn 8:11. Noé abre a janela e solta o corvo (Gn 8:6-7), contados nas falas. Palavra da Lei da missão: puro. Em 11/12/2026 o responsável dispensou a conferência dos versículos das Missões 5 a 7. Falas são sugestões a revisar com a liderança.",
+  "start": {
+    "who": "Tico",
+    "lines": [
+      "O sol está brilhando lá fora!",
+      "Será que a terra já secou? Vamos falar com Noé."
+    ],
+    "go": "Noé está aqui no andar de cima. Vamos falar com ele!"
+  },
+  "npc": {
+    "who": "Noé",
+    "name": "Noé",
+    "_revisar": "Gn 8:6-12 contados para 6 a 9 anos. Palavra da Lei: puro (a pomba branca lembra um coração limpo).",
+    "hello": [
+      "Já passaram muitos dias. Vou abrir a janela da arca.",
+      "Primeiro vou soltar um corvo. Depois, a pomba vai ver se a água baixou.",
+      "Você me ajuda? Leve a pomba do poleiro até a janela."
+    ],
+    "again": [
+      "Pegue a pomba no poleiro e leve até a janela."
+    ],
+    "after": [
+      "A pomba nos mostrou que a terra está secando. Deus é fiel!"
+    ],
+    "wait": [
+      "Olá! Logo vamos ver se a terra secou."
+    ]
+  },
+  "goals": {
+    "start": "Fale com Noé, no andar de cima",
+    "skill": "Solte a pomba pela janela",
+    "pedrito": "Ajude o Pedrito no andar de cima",
+    "globe": "Fale com Noé, no andar de cima"
+  },
+  "skill": {
+    "intro": [
+      "Olhe! O corvo saiu voando pela janela."
+    ],
+    "controls": "Pegue a pomba no poleiro e leve até a janela.",
+    "inside": "A pomba está no poleiro, perto da janela.",
+    "got": "Leve a pomba até a janela, com cuidado.",
+    "flightTitle1": "Voe com a pomba",
+    "flightTitle2": "A pomba sai de novo",
+    "flight1": {
+      "start": "Toque ou segure para bater as asas. Procure um lugar seco!",
+      "splash": "Opa, molhou! Bata as asas para subir.",
+      "breeze": "Uma brisa! Que voo bonito.",
+      "end": "Só tem água. A pomba volta para a arca.",
+      "button": "Bater as asas"
+    },
+    "flight2": {
+      "start": "Sete dias depois, a pomba sai de novo. Voe até a oliveira!",
+      "splash": "Opa, molhou! Bata as asas para subir.",
+      "breeze": "Uma brisa! Que voo bonito.",
+      "leaf": "Pegue a folha da oliveira com o bico!",
+      "end": "Uma folha de oliveira! A pomba volta para a arca.",
+      "button": "Bater as asas"
+    },
+    "left": [
+      "Mais uma vez! Pegue a pomba e leve até a janela.",
+      "Noé esperou mais sete dias. Vamos soltar a pomba de novo!"
+    ],
+    "done": [
+      "A pomba não voltou mais. Ela achou um lugar seco para morar!"
+    ],
+    "hint": "Siga a luz até a pomba e depois até a janela."
+  },
+  "readings": {
+    "r1": {
+      "ref": "Gênesis 8:9",
+      "keys": [
+        "Gn 8:9"
+      ]
+    },
+    "r2": {
+      "ref": "Gênesis 8:12",
+      "keys": [
+        "Gn 8:12"
+      ],
+      "at": "pedrito"
+    }
+  },
+  "questions": {
+    "q1": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "Por que a pomba voltou para a arca?",
+      "options": [
+        "Não achou onde pousar",
+        "Estava com fome",
+        "Estava com sono"
+      ],
+      "answer": 0,
+      "hint": "Leia de novo o começo do versículo.",
+      "explain": "A pomba não achou repouso para o pé, porque as águas cobriam a terra."
+    },
+    "q2": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "O que a pomba fez na terceira vez?",
+      "options": [
+        "Não voltou mais",
+        "Trouxe uma flor",
+        "Ficou na janela"
+      ],
+      "answer": 0,
+      "hint": "Leia de novo o fim do versículo.",
+      "explain": "A pomba não tornou mais a Noé: a terra estava secando."
+    }
+  },
+  "pedrito": {
+    "call": [
+      "Que história bonita! Será que eu lembro tudo?",
+      "Vamos ler juntos o que a Bíblia conta."
+    ],
+    "after": [
+      "Agora eu lembro tudo! Vamos falar com Noé."
+    ],
+    "hint": "O Pedrito chama você no andar de cima!",
+    "title": "Em que ordem aconteceu?",
+    "order": [
+      "O corvo saiu",
+      "A pomba voltou",
+      "A pomba trouxe a folha",
+      "A pomba não voltou"
+    ],
+    "lit": "A pomba é branquinha. Jesus me ajuda a ter um coração puro."
+  },
+  "globe": {
+    "go": "Fale com Noé, no andar de cima!",
+    "voice": "e eis, arrancada, uma folha de oliveira no seu bico",
+    "after": [
+      "A folha de oliveira mostrou que as plantas estão crescendo de novo!"
+    ],
+    "dry": [
+      "A água baixou. Logo a terra vai estar seca.",
+      "Deus cumpriu o que prometeu: cuidou de Noé e da família, que obedeceram."
+    ]
+  },
+  "rewards": {
+    "badge": "Amigo da Pomba",
+    "badgeNote": "Distintivo do Acampamento (não é uma especialidade oficial).",
+    "lantern": "A pomba traz a folha de oliveira.",
+    "stars": 3
+  },
+  "realMission": {
+    "text": "Observe um passarinho com um adulto e agradeça a Deus pelas aves.",
+    "adult": "Um adulto confirma que a missão foi feita"
+  },
+  "creation": {
+    "_revisar": "Resumo do fim da missão, em linguagem infantil. Revisar com a liderança.",
+    "recap": {
+      "title": "O corvo e a pomba",
+      "intro": "O que você fez hoje está em Gênesis 8.",
+      "items": [
+        {
+          "icon": "bird",
+          "game": "Você viu o corvo sair pela janela",
+          "creation": "Noé abriu a janela da arca e soltou um corvo."
+        },
+        {
+          "icon": "wave",
+          "game": "Você voou com a pomba sobre as águas",
+          "creation": "A pomba não achou onde pousar e voltou para a arca."
+        },
+        {
+          "icon": "sunflower",
+          "game": "A pomba trouxe a folha de oliveira",
+          "creation": "Noé soube que as águas tinham baixado."
+        },
+        {
+          "icon": "heart",
+          "game": "A pomba branquinha",
+          "creation": "Jesus me ajuda a ser puro."
+        }
+      ],
+      "close": "Na próxima missão, todos saem da arca e Deus faz uma promessa."
+    }
+  },
+  "doneMsg": "Parabéns! A terra está secando. Para a próxima missão, entre de novo no portal da Arca de Noé."
+}
