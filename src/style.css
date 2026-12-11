@@ -200,6 +200,19 @@ body.ready #title .credit { animation: t-up 0.6s ease 0.35s both; }
 .word.used { visibility: hidden; }
 .shake { animation: shake 0.35s; }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 6px 0 10px; }
+.mcard { aspect-ratio: 1; border: 4px solid var(--ink); border-radius: 16px; background: linear-gradient(#ffd56a, #f2a93b); box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.45), 0 4px 0 var(--ink); padding: 0; position: relative; overflow: hidden; }
+.mcard::after { content: '?'; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 34px; color: #fff; -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; }
+.mcard .mface { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; background: #fff; }
+.mcard .mface img { width: 78%; height: 72%; object-fit: contain; }
+.mcard .mname { font-size: 13px; font-weight: 900; color: var(--ink); }
+.mcard.up::after { content: none; }
+.mcard.up .mface { display: flex; }
+.mcard.pair { border-color: #3c9a4a; box-shadow: 0 4px 0 #3c9a4a; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .mgrid { grid-template-columns: repeat(6, 1fr); gap: 6px; max-width: 480px; margin: 4px auto 6px; }
+  .mcard .mname { font-size: 11px; }
+}
 .tray { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 6px 0 12px; }
 .thing { border: 4px solid #d6e0ea; background: #fff; border-radius: 16px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 14px; font-weight: 900; color: var(--ink); box-shadow: 0 4px 0 #d6e0ea; }
 .thing svg { width: 52px; height: 52px; }

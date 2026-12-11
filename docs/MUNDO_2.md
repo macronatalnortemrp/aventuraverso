@@ -49,7 +49,22 @@ volta ao sul.
 
 O plano previa a Diretora Cecília pedindo ajuda; no vale quem pede é Noé, para a criança não precisar voltar ao acampamento.
 
+## Missão 3: os animais chegam (Gn 6:20, 7:9) — pronta
+`src/game/arca/mission3.ts`, textos em `public/data/days/arca03.json`. Palavra da Lei: bondoso.
+
+| Etapa | O que a criança faz |
+|---|---|
+| Chegada | Noé abre a porta, que deita no chão como rampa, e pede que a criança traga os casais com calma |
+| Casais (mecânica nova: pastoreio) | ovelhas, girafas e elefantes pastam no campo ao sul e se afastam de quem chega perto; a criança fica atrás do casal e anda devagar até a porta. Com os dois na marca, eles entram. Leitura Gn 6:20 e pergunta |
+| Pedrito | jogo da memória com 12 cartas (6 pares de animais do jogo, desenhados com os mesmos modelos 3D). Leitura Gn 7:9 e pergunta |
+| A Voz | perto de Noé: "Entra tu e toda a tua casa na arca, porque tenho visto que és justo diante de mim nesta geração." (Gn 7:1) |
+| Fim | resumo, Distintivo "Amigo dos Animais" (não oficial), missão real e feedback |
+
+Os animais limpos (sete casais, Gn 7:2) ficam de fora desta missão, para não confundir as crianças pequenas.
+Os animais de blocos agora ficam em `src/world/builders/animals.ts` (o Dia 6 usa os mesmos).
+
 ## Pendências
+- Gn 6:20, 7:1 e 7:9 conferidos pelo responsável em 11/12/2026.
 - Gn 6:16 e 6:21 conferidos pelo responsável em 11/12/2026.
 - Falas marcadas com `_revisar` aguardam a liderança.
-- Missões 3 a 7: uma por vez, como no Mundo 1.
+- Missões 4 a 7: uma por vez, como no Mundo 1. Na Missão 4 a criança entra na arca.

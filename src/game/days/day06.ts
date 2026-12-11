@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { AnimalId, AnimalRig, makeAnimal } from '../../world/builders/animals';
 import { DayMission, DayContent, Bible, ClubTexts } from './base';
 import { ANIMALS, PEN_R, Spot, TABLE, ZE_SPOT } from './layout';
 import type { MissionDeps } from '../day01/mission';
@@ -21,75 +22,7 @@ import { angLerp } from '../../engine/math';
  * No Globo, só a Voz e a luz (as pessoas não aparecem dentro do Globo).
  */
 
-type Rigish = { root: THREE.Group; legs: THREE.Object3D[]; head: THREE.Object3D };
-
-/** animal de blocos: corpo, cabeça e quatro pernas (as pernas balançam ao andar) */
-function makeAnimal(id: string): Rigish {
-  const root = new THREE.Group();
-  const M = (c: number) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 });
-  const look: Record<string, { body: number; head: number; leg: number; w: number; h: number; l: number }> = {
-    sheep: { body: 0xf6f2ea, head: 0x3a2a22, leg: 0x3a2a22, w: 0.8, h: 0.7, l: 1.1 },
-    cow: { body: 0xf4efe6, head: 0xf4efe6, leg: 0x6b4426, w: 0.95, h: 0.85, l: 1.6 },
-    goat: { body: 0xd9c09a, head: 0xd9c09a, leg: 0x8a6a4a, w: 0.6, h: 0.6, l: 0.95 },
-  };
-  const o = look[id];
-  const body = new THREE.Mesh(new THREE.BoxGeometry(o.w, o.h, o.l), M(o.body));
-  body.position.y = 0.55 + o.h / 2;
-  body.castShadow = true;
-  root.add(body);
-  const head = new THREE.Group();
-  head.position.set(0, 0.75 + o.h * 0.6, o.l / 2 + 0.15);
-  const hm = new THREE.Mesh(new THREE.BoxGeometry(o.w * 0.6, o.h * 0.6, 0.5), M(o.head));
-  head.add(hm);
-  for (const s of [-1, 1]) {
-    const eye = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.09, 0.03), M(0x111111));
-    eye.position.set(s * o.w * 0.18, 0.06, 0.26);
-    head.add(eye);
-  }
-  if (id === 'cow') {
-    for (const [x, y, z, w, d] of [[0.2, 0.2, -0.3, 0.5, 0.5], [-0.3, 0.1, 0.35, 0.4, 0.4]]) {
-      const spot = new THREE.Mesh(new THREE.BoxGeometry(0.02 + o.w, w * 0.6, d), M(0x5a3820));
-      spot.position.set(0, body.position.y + y, z + x * 0);
-      root.add(spot);
-    }
-    const nose = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.25, 0.12), M(0xf0a8a8));
-    nose.position.set(0, -0.1, 0.28);
-    head.add(nose);
-    for (const s of [-1, 1]) {
-      const horn = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 0.08), M(0xf2e6c8));
-      horn.position.set(s * 0.22, 0.3, 0);
-      head.add(horn);
-    }
-  }
-  if (id === 'goat') {
-    const beard = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.18, 0.08), M(0xf2ead8));
-    beard.position.set(0, -0.26, 0.2);
-    head.add(beard);
-    for (const s of [-1, 1]) {
-      const horn = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.24, 0.07), M(0x8a7a6a));
-      horn.position.set(s * 0.1, 0.28, -0.08);
-      horn.rotation.x = -0.4;
-      head.add(horn);
-    }
-  }
-  if (id === 'sheep') {
-    const wool = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.18, 0.3), M(0xf6f2ea));
-    wool.position.set(0, 0.24, -0.06);
-    head.add(wool);
-  }
-  root.add(head);
-  const legs: THREE.Object3D[] = [];
-  for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-    const g = new THREE.Group();
-    g.position.set((x * o.w) / 2.8, 0.58, (z * o.l) / 2.8);
-    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.58, 0.16), M(o.leg));
-    leg.position.y = -0.29;
-    g.add(leg);
-    root.add(g);
-    legs.push(g);
-  }
-  return { root, legs, head };
-}
+type Rigish = AnimalRig;
 
 export class Day06Mission extends DayMission {
   readonly pieces = 3;
@@ -123,7 +56,7 @@ export class Day06Mission extends DayMission {
       B.box(1.3, 0.1, 1.3, 0xd9c08a, x, H(x, z) + 0.05, z); // palha
       B.box(0.9, 0.35, 0.5, 0x6b4426, x + 0.9, H(x, z) + 0.2, z - 1, { r: 0.05 }); // cocho
       if (names[i]) plate(names[i], 1.4, 0.36, '#8a5a34', '#fff6dc', x + Math.cos(0.8) * (PEN_R + 0.5), H(x, z) + 1.25, z + Math.sin(0.8) * (PEN_R + 0.5), 0.8 + Math.PI / 2, { border: '#D7A64D' });
-      const r = makeAnimal(a.id);
+      const r = makeAnimal(a.id as AnimalId);
       r.root.visible = false;
       scene.add(r.root);
       this.animals.push({ ...r, x: a.home.x, z: a.home.z, ph: 0, wander: 0, tx: a.home.x, tz: a.home.z });

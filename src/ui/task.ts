@@ -267,6 +267,71 @@ export class Task {
     });
   }
 
+  /** Jogo da memória: cartas viradas para baixo; a criança vira duas e os pares iguais ficam abertos. */
+  memory(title: string, prompt: string, cards: { id: string; name: string; img: string }[]): Promise<void> {
+    return new Promise((done) => {
+      const p = this.panel();
+      p.className = 'panel memory';
+      this.header(p, 'Pedrito', title, prompt);
+      p.append(text('p', 'sub', prompt));
+      const grid = el('div', 'mgrid');
+      const msg = el('p', 'msg');
+      msg.setAttribute('role', 'status');
+      let open: { id: string; b: HTMLButtonElement }[] = [],
+        left = cards.length,
+        lock = false;
+      const deck = shuffled({ options: [...cards, ...cards], answer: 0 }).options;
+      for (const c of deck) {
+        const b = el('button', 'mcard');
+        b.setAttribute('aria-label', 'Carta virada');
+        const face = el('span', 'mface');
+        const img = el('img') as HTMLImageElement;
+        img.src = c.img;
+        img.alt = '';
+        face.append(img, text('span', 'mname', c.name));
+        b.append(face);
+        b.onclick = () => {
+          if (lock || b.classList.contains('up')) return;
+          sfx('ui');
+          b.classList.add('up');
+          b.setAttribute('aria-label', c.name);
+          open.push({ id: c.id, b });
+          if (open.length < 2) return;
+          const [x, y] = open;
+          open = [];
+          if (x.id === y.id) {
+            sfx('coin');
+            x.b.classList.add('pair');
+            y.b.classList.add('pair');
+            msg.className = 'msg good';
+            msg.textContent = `Achou o par: ${c.name}!`;
+            left -= 1;
+            if (left === 0) {
+              msg.textContent = 'Todos os pares!';
+              setTimeout(() => {
+                this.close();
+                done();
+              }, 1100);
+            }
+          } else {
+            lock = true;
+            msg.className = 'msg';
+            msg.textContent = 'Não é o par. Tente de novo!';
+            setTimeout(() => {
+              for (const o of [x, y]) {
+                o.b.classList.remove('up');
+                o.b.setAttribute('aria-label', 'Carta virada');
+              }
+              lock = false;
+            }, 900);
+          }
+        };
+        grid.append(b);
+      }
+      p.append(grid, msg);
+    });
+  }
+
   /** Separar objetos em dia e noite: toque no objeto e depois no lado certo. */
   sort(
     prompt: string,

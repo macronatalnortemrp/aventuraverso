@@ -94,3 +94,20 @@ export const ROOF_EAVE = ARK.hgt + COVADO;
 export const PED2_SPOT: Spot = { x: ARK.x + 22, z: ARK.z + ARK.wid / 2 + 4.5 };
 /** quem dá cada comida (Gn 6:21): feno, frutas e pão */
 export const FOOD_FROM = ['esposaCam', 'esposaSem', 'esposaNoe'] as const;
+
+/* ---------- Missão 3: os animais chegam (Gn 6:20, 7:9) ---------- */
+
+/** com a porta aberta e deitada no chão, os animais entram por ela */
+export const RAMP: Spot = { x: DOOR.x, z: ARK.z + ARK.wid / 2 + 3 };
+/** o casal entra quando os dois estão perto da porta aberta */
+export const RAMP_R = 4;
+/** casais que a criança traz devagar até a porta: espécie e onde pastam (no campo ao sul) */
+export const PAIRS: { id: 'sheep' | 'elephant' | 'giraffe'; x: number; z: number }[] = [
+  { id: 'sheep', x: ARK.x - 28, z: ARK.z + 32 },
+  { id: 'giraffe', x: ARK.x + 6, z: ARK.z + 40 },
+  { id: 'elephant', x: ARK.x + 44, z: ARK.z + 22 },
+];
+/** a criança espanta os animais devagar: dentro deste raio eles se afastam dela */
+export const SHOO_R = 5.5;
+/** Pedrito espera no campo, perto dos animais */
+export const PED3_SPOT: Spot = { x: ARK.x - 10, z: ARK.z + ARK.wid / 2 + 9 };

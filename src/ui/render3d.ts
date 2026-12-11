@@ -5,6 +5,7 @@ import { coinGeometry, coinMaterial } from '../world/coins';
 import { makeMarina } from '../world/builders/marina';
 import { makeEstrelino, makeFlora, makeZe } from '../world/builders/npcs';
 import { FAMILIA_NOE } from '../world/builders/arca';
+import { AnimalId, makeAnimal } from '../world/builders/animals';
 
 /**
  * Ícones renderizados com os mesmos modelos 3D do jogo (como os jogos de plataforma fazem):
@@ -88,4 +89,37 @@ export function renderPortraits(looks: { sol: Look; pedrito: Look; camper: Look 
   r.dispose();
   r.forceContextLoss(); // libera o contexto já (o Safari tem limite de contextos abertos)
   return out;
+}
+
+/** Cartas do jogo da memória (Mundo 2, Missão 3): cada animal de corpo inteiro, de lado, gerado uma vez. */
+const animalCache: Partial<Record<AnimalId, string>> = {};
+export function renderAnimals(ids: AnimalId[]): Record<AnimalId, string> {
+  const need = ids.filter((id) => !animalCache[id]);
+  if (need.length) {
+    const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    r.setSize(160, 160);
+    r.toneMapping = THREE.NeutralToneMapping;
+    const s = new THREE.Scene();
+    s.add(new THREE.HemisphereLight(0xffffff, 0xc9b48a, 2.2));
+    const d = new THREE.DirectionalLight(0xfff1d6, 2.4);
+    d.position.set(3, 5, 6);
+    s.add(d);
+    for (const id of need) {
+      const a = makeAnimal(id);
+      a.root.rotation.y = -0.9;
+      s.add(a.root);
+      const box = new THREE.Box3().setFromObject(a.root),
+        c = box.getCenter(new THREE.Vector3()),
+        size = box.getSize(new THREE.Vector3()).length();
+      const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 50);
+      cam.position.set(c.x + size * 0.35, c.y + size * 0.35, c.z + size * 1.75);
+      cam.lookAt(c);
+      r.render(s, cam);
+      animalCache[id] = r.domElement.toDataURL();
+      s.remove(a.root);
+    }
+    r.dispose();
+    r.forceContextLoss();
+  }
+  return animalCache as Record<AnimalId, string>;
 }
