@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { Batch, staticMaterial } from './batch';
 import { Box, Colliders } from './colliders';
-import { BARREL, HAY, INSIDE, LANTERNS, MANGER, STAIR_RUN, STAIR_STEPS, STAIR_W, STALLS, TROUGH, deckY, stair } from './valeLayout';
+import { BARREL, DOOR_IN, HAY, INSIDE, LANTERNS, MANGER, STAIR_RUN, STAIR_STEPS, STAIR_W, STALLS, TROUGH, WINDOW, deckY, stair } from './valeLayout';
 import { AnimalRig, makeAnimal } from './builders/animals';
 
 /*
@@ -27,6 +27,12 @@ export interface ArkInside {
   setRain(k: number): void;
   /** clarão do relâmpago na janela (0 a 1) */
   flash(k: number): void;
+  /** 0 = céu nublado; 1 = céu azul de sol (depois da chuva, Missão 5 em diante) */
+  setSun(k: number): void;
+  /** janela grande de Noé (Gn 8:6): 0 fechada, 1 aberta */
+  setWindow(k: number): void;
+  /** porta da arca vista de dentro (Missão 7): 0 fechada, 1 aberta, com a luz de fora */
+  setDoorIn(k: number): void;
   animals: AnimalRig[];
   /** os três andares (para pôr gente e coisas no andar certo) */
   decks: THREE.Group[];
@@ -225,6 +231,41 @@ export function buildArkInside(scene: THREE.Scene, col: Colliders): ArkInside {
   for (let i = 0; i < 4; i++) FB.box(0.6, 0.5, 0.6, 0xa8743f, cx - 6 + i * 0.8, y2 + 0.25, z1 - 0.8, { r: 0.2 });
   FB.mesh(group, staticMaterial());
 
+  // janela de Noé (Missão 6): uma abertura na parede norte do andar de cima, com a portinhola
+  const outMat = new THREE.MeshBasicMaterial({ color: 0x8a97a6, fog: false });
+  const winOut = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.8), outMat);
+  winOut.position.set(WINDOW.x, y2 + 2.3, z0 + 0.02);
+  decks[2].add(winOut);
+  FB.box(3, 0.2, 0.3, BEAM, WINDOW.x, y2 + 1.3, z0 + 0.15);
+  FB.box(3, 0.2, 0.3, BEAM, WINDOW.x, y2 + 3.3, z0 + 0.15);
+  for (const e of [-1, 1]) FB.box(0.2, 2.2, 0.3, BEAM, WINDOW.x + e * 1.4, y2 + 2.3, z0 + 0.15);
+  const shutter = new THREE.Group();
+  shutter.position.set(WINDOW.x - 1.3, y2 + 2.3, z0 + 0.1);
+  {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.8, 0.1), new THREE.MeshStandardMaterial({ color: 0x7a5232, roughness: 0.85 }));
+    m.position.x = 1.3;
+    shutter.add(m);
+  }
+  decks[2].add(shutter);
+  // porta da arca por dentro (Missão 7): na parede sul do andar de baixo
+  const doorOut = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.4), new THREE.MeshBasicMaterial({ color: 0xfff4d0, fog: false }));
+  doorOut.position.set(DOOR_IN.x, y0 + 1.7, z1 - 0.02);
+  doorOut.rotation.y = Math.PI;
+  decks[0].add(doorOut);
+  const doorIn = new THREE.Group();
+  doorIn.position.set(DOOR_IN.x, y0, z1 - 0.1);
+  {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.4, 0.14), new THREE.MeshStandardMaterial({ color: 0x6b4426, roughness: 0.85 }));
+    m.position.y = 1.7;
+    doorIn.add(m);
+    for (const yy of [0.8, 2.6]) {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.18, 0.2), new THREE.MeshStandardMaterial({ color: 0x4a301b }));
+      b.position.set(0, yy, -0.1);
+      doorIn.add(b);
+    }
+  }
+  decks[0].add(doorIn);
+
   // o que a criança carrega
   const bucket = new THREE.Group();
   {
@@ -247,11 +288,16 @@ export function buildArkInside(scene: THREE.Scene, col: Colliders): ArkInside {
 
   let on = false,
     rain = 0,
+    sun = 0,
     flashK = 0;
   const sky0 = new THREE.Color(0x8a97a6),
     sky1 = new THREE.Color(0x4a5566),
+    skySun = new THREE.Color(0x8fd0ff),
     white = new THREE.Color(0xf4f6ff);
-  const paintSky = () => skyMat.color.copy(sky0).lerp(sky1, rain).lerp(white, flashK * 0.8);
+  const paintSky = () => {
+    skyMat.color.copy(sky0).lerp(sky1, rain).lerp(skySun, sun).lerp(white, flashK * 0.8);
+    outMat.color.copy(skyMat.color);
+  };
   return {
     group,
     floors,
@@ -288,6 +334,17 @@ export function buildArkInside(scene: THREE.Scene, col: Colliders): ArkInside {
     flash(k) {
       flashK = k;
       paintSky();
+    },
+    setSun(k) {
+      sun = k;
+      paintSky();
+    },
+    setWindow(k) {
+      shutter.rotation.y = -k * 1.9;
+    },
+    setDoorIn(k) {
+      // a porta desce para fora, como a rampa do vale
+      doorIn.rotation.x = k * 1.45;
     },
     update(dt, t) {
       if (rain > 0) rainTex.offset.y = (rainTex.offset.y + dt * 3.2) % 1;
