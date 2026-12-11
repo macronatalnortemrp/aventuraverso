@@ -11,7 +11,7 @@ describe('texto bíblico (ACF 2007)', () => {
     const arca = ['Gn 6:14', 'Gn 6:15', 'Gn 6:16', 'Gn 6:18', 'Gn 6:20', 'Gn 6:21', 'Gn 6:22', 'Gn 7:1', 'Gn 7:9'];
     const keys = [...eden, ...arca];
     expect(Object.keys(verses)).toEqual(keys);
-    expect(bible.status).toMatch(/Gn 6:14, 6:15, 6:16, 6:18, 6:21 e 6:22/); // conferidos pelo responsável em 11/12/2026
+    expect(bible.status).toMatch(/Gn 6:14, 6:15, 6:16, 6:18, 6:20, 6:21, 6:22, 7:1 e 7:9/); // conferidos pelo responsável em 11/12/2026
     for (const k of keys) expect(verses[k].trim().length).toBeGreaterThan(10);
     expect(bible.translation).toMatch(/Corrigida Fiel/);
     expect(bible.source).toMatch(/sha256 [0-9a-f]{64}/);

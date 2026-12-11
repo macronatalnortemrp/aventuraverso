@@ -49,7 +49,7 @@ volta ao sul.
 
 O plano previa a Diretora Cecília pedindo ajuda; no vale quem pede é Noé, para a criança não precisar voltar ao acampamento.
 
-## Missão 3: os animais chegam (Gn 6:20, 7:9) — construída, aguarda a conferência de Gn 6:20, 7:1 e 7:9
+## Missão 3: os animais chegam (Gn 6:20, 7:9) — pronta
 `src/game/arca/mission3.ts`, textos em `public/data/days/arca03.json`. Palavra da Lei: bondoso.
 
 | Etapa | O que a criança faz |
@@ -64,7 +64,7 @@ Os animais limpos (sete casais, Gn 7:2) ficam de fora desta missão, para não c
 Os animais de blocos agora ficam em `src/world/builders/animals.ts` (o Dia 6 usa os mesmos).
 
 ## Pendências
-- Gn 6:20, 7:1 e 7:9 estão no campo `pending` do `bible-acf2007.json` até a conferência do responsável.
+- Gn 6:20, 7:1 e 7:9 conferidos pelo responsável em 11/12/2026.
 - Gn 6:16 e 6:21 conferidos pelo responsável em 11/12/2026.
 - Falas marcadas com `_revisar` aguardam a liderança.
 - Missões 4 a 7: uma por vez, como no Mundo 1. Na Missão 4 a criança entra na arca.
