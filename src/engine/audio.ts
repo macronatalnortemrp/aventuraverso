@@ -1,6 +1,6 @@
 /** Efeitos sintetizados com Web Audio. Opcionais: o jogo nunca depende de som. */
 import { sharedAudio } from './audioContext';
-export type Sfx = 'coin' | 'jump' | 'jump2' | 'dive' | 'pound' | 'splash' | 'ui' | 'yay' | 'plim' | 'page' | 'horn';
+export type Sfx = 'coin' | 'jump' | 'jump2' | 'dive' | 'pound' | 'splash' | 'ui' | 'yay' | 'plim' | 'page' | 'horn' | 'thunder';
 
 let enabled = true;
 
@@ -50,6 +50,29 @@ export function sfx(k: Sfx) {
     else if (k === 'plim') tone('sine', 1320, 1980, 0.16, 0.09);
     else if (k === 'page') tone('triangle', 520, 1560, 0.5, 0.07);
     else if (k === 'horn') tone('square', 233, 220, 0.45, 0.05); // buzina do barco
+    else if (k === 'thunder') {
+      // trovão ao longe: ruído grave que cresce e some devagar (baixinho, para não assustar)
+      const n = Math.floor(ctx.sampleRate * 2.4),
+        buf = ctx.createBuffer(1, n, ctx.sampleRate),
+        d = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < n; i++) {
+        last = last * 0.985 + (Math.random() * 2 - 1) * 0.015;
+        d[i] = last * 6;
+      }
+      const src = ctx.createBufferSource(),
+        lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 220;
+      src.buffer = buf;
+      src.connect(lp);
+      lp.connect(g);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.32, t + 0.25);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 2.3);
+      src.start(t);
+      src.stop(t + 2.4);
+    }
   } catch {
     /* áudio indisponível */
   }
