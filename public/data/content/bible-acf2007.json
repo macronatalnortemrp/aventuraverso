@@ -4,6 +4,15 @@
   "rights": "Texto da Sociedade Bíblica Trinitariana do Brasil (SBTB). Uso no jogo validado com a SBTB pelo responsável do projeto (21/11/2026).",
   "source": "https://github.com/ameisehaufen/BibleMarkdown, arquivo original/bible-acf2007.csv (commit a59ab8f), sha256 28d3e85255236c566fb8b7b6840abfad6308a5afd7337102803cbb889bed95f9",
   "checkedBy": "Responsável do projeto (Macro Natal Norte 02), 21/11/2026",
+  "pending": {
+    "keys": [
+      "Gn 6:14",
+      "Gn 6:15",
+      "Gn 6:18",
+      "Gn 6:22"
+    ],
+    "note": "Mundo 2, Missão 1 (11/12/2026): copiados sem alteração da mesma fonte e do mesmo arquivo (mesmo sha256); aguardam a conferência do responsável."
+  },
   "verses": {
     "Gn 1:1": "No princípio criou Deus os céus e a terra.",
     "Gn 1:2": "E a terra era sem forma e vazia; e havia trevas sobre a face do abismo; e o Espírito de Deus se movia sobre a face das águas.",
@@ -38,6 +47,10 @@
     "Gn 1:31": "E viu Deus tudo quanto tinha feito, e eis que era muito bom; e foi a tarde e a manhã, o dia sexto.",
     "Gn 2:1": "ASSIM os céus, a terra e todo o seu exército foram acabados.",
     "Gn 2:2": "E havendo Deus acabado no dia sétimo a obra que fizera, descansou no sétimo dia de toda a sua obra, que tinha feito.",
-    "Gn 2:3": "E abençoou Deus o dia sétimo, e o santificou; porque nele descansou de toda a sua obra que Deus criara e fizera."
+    "Gn 2:3": "E abençoou Deus o dia sétimo, e o santificou; porque nele descansou de toda a sua obra que Deus criara e fizera.",
+    "Gn 6:14": "Faze para ti uma arca da madeira de gofer; farás compartimentos na arca e a betumarás por dentro e por fora com betume.",
+    "Gn 6:15": "E desta maneira a farás: De trezentos côvados o comprimento da arca, e de cinqüenta côvados a sua largura, e de trinta côvados a sua altura.",
+    "Gn 6:18": "Mas contigo estabelecerei a minha aliança; e entrarás na arca, tu e os teus filhos, tua mulher e as mulheres de teus filhos contigo.",
+    "Gn 6:22": "Assim fez Noé; conforme a tudo o que Deus lhe mandou, assim o fez."
   }
 }

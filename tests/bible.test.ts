@@ -6,9 +6,13 @@ import day01 from '../public/data/days/day01.json';
 const verses: Record<string, string> = bible.verses;
 
 describe('texto bíblico (ACF 2007)', () => {
-  test('tem os 34 versículos de Gn 1:1 a 2:3, com a fonte registrada', () => {
-    const keys = [...Array.from({ length: 31 }, (_, i) => `Gn 1:${i + 1}`), 'Gn 2:1', 'Gn 2:2', 'Gn 2:3'];
+  test('tem os 34 versículos de Gn 1:1 a 2:3 e os de Gn 6 do Mundo 2, com a fonte registrada', () => {
+    const eden = [...Array.from({ length: 31 }, (_, i) => `Gn 1:${i + 1}`), 'Gn 2:1', 'Gn 2:2', 'Gn 2:3'];
+    const arca = ['Gn 6:14', 'Gn 6:15', 'Gn 6:18', 'Gn 6:22'];
+    const keys = [...eden, ...arca];
     expect(Object.keys(verses)).toEqual(keys);
+    // os versículos novos ficam marcados até a conferência do responsável
+    expect(bible.pending.keys).toEqual(arca);
     for (const k of keys) expect(verses[k].trim().length).toBeGreaterThan(10);
     expect(bible.translation).toMatch(/Corrigida Fiel/);
     expect(bible.source).toMatch(/sha256 [0-9a-f]{64}/);
