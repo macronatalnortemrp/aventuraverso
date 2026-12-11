@@ -76,9 +76,24 @@ Os animais de blocos agora ficam em `src/world/builders/animals.ts` (o Dia 6 usa
 
 A criança não sai da arca durante o dilúvio. Depois da Missão 4, a porta da arca no vale fica fechada; o vale ainda está seco, e as águas do lado de fora aparecem na Missão 5.
 
+## Missão 5: Deus se lembra de Noé (Gn 8:2, 8:4-5) — pronta
+`src/game/arca/mission5.ts`, textos em `public/data/days/arca05.json`. Palavra da Lei: colaborador.
+O que as missões dentro da arca têm em comum (entrar, sair, andares, escadas, família) fica em `src/game/arca/inside.ts`.
+
+| Etapa | O que a criança faz |
+|---|---|
+| Chegada | começa direto dentro da arca, no andar de cima; a chuva está parando e a arca ainda balança |
+| Arrumar a arca | a tempestade derrubou sacos, jarros e cestos: dois em cada andar. A criança toca em Arrumar e cada coisa volta ao lugar. Leitura Gn 8:2 e pergunta |
+| Pedrito (minijogo novo: o vento) | num quadro desenhado, a criança arrasta o dedo (ou toca em Soprar) e o vento faz a água baixar; ela marca os três cumes que aparecem e a arca repousa no monte mais alto. Leitura Gn 8:4-5 e pergunta |
+| A Voz | perto de Noé: "E lembrou-se Deus de Noé, e de todos os seres viventes" (Gn 8:1); o sol entra pela janela |
+| Fim | resumo, Distintivo "Ajudante da Arca" (não oficial), missão real e feedback; a criança volta ao acampamento |
+
+Durante o dilúvio (do fim da Missão 4 até a saída da arca na Missão 7) a criança não fica no vale: ao sair de uma missão volta ao acampamento, e ao entrar pelo portal vai direto para dentro da arca.
+
 ## Pendências
+- Gn 8 e 9 (Missões 5 a 7): conferência dispensada pelo responsável em 11/12/2026 ("já li todos, tá correto").
 - Gn 7:7, 7:16 e 7:17 conferidos pelo responsável em 11/12/2026.
 - Gn 6:20, 7:1 e 7:9 conferidos pelo responsável em 11/12/2026.
 - Gn 6:16 e 6:21 conferidos pelo responsável em 11/12/2026.
 - Falas marcadas com `_revisar` aguardam a liderança.
-- Missões 5 a 7: uma por vez, como no Mundo 1.
+- Missões 6 e 7: uma depois da outra, entregues juntas (pedido do responsável, 11/12/2026).
