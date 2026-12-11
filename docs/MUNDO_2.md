@@ -77,7 +77,7 @@ Os animais de blocos agora ficam em `src/world/builders/animals.ts` (o Dia 6 usa
 A criança não sai da arca durante o dilúvio. Depois da Missão 4, a porta da arca no vale fica fechada; o vale ainda está seco, e as águas do lado de fora aparecem na Missão 5.
 
 ## Pendências
-- Gn 7:7, 7:16 e 7:17 aguardam conferência (campo `pending`).
+- Gn 7:7, 7:16 e 7:17 conferidos pelo responsável em 11/12/2026.
 - Gn 6:20, 7:1 e 7:9 conferidos pelo responsável em 11/12/2026.
 - Gn 6:16 e 6:21 conferidos pelo responsável em 11/12/2026.
 - Falas marcadas com `_revisar` aguardam a liderança.
