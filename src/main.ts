@@ -51,6 +51,7 @@ import { ArcaMission3 } from './game/arca/mission3';
 import { ArcaMission4 } from './game/arca/mission4';
 import { ArcaMission5 } from './game/arca/mission5';
 import { ArcaMission6 } from './game/arca/mission6';
+import { ArcaMission7 } from './game/arca/mission7';
 import { buildArkInside } from './world/arkInside';
 
 /* aventuráVerso: Mundo 1, o Acampamento do Livro Aberto, e Mundo 2, o Vale da Arca (docs/MUNDO_2.md). */
@@ -675,6 +676,8 @@ const missionReady = Promise.all([loadDay01(), loadDay02().catch(() => null)])
         if (c5) arcas.push(new ArcaMission5(arcaDeps(), c5, r.bible, r.club, vale, arkInside, arca.noe));
         const c6 = c5 && (await loadDay('arca06').catch(() => null));
         if (c6) arcas.push(new ArcaMission6(arcaDeps(), c6, r.bible, r.club, vale, arkInside, arca.noe));
+        const c7 = c6 && (await loadDay('arca07').catch(() => null));
+        if (c7) arcas.push(new ArcaMission7(arcaDeps(), c7, r.bible, r.club, vale, arkInside, arca.noe));
       })
       .catch((e) => console.error('arca', e)); // sem a missão, o vale continua aberto para passear
   })

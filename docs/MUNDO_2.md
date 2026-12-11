@@ -101,10 +101,22 @@ Durante o dilúvio (do fim da Missão 4 até a saída da arca na Missão 7) a cr
 | A Voz | perto de Noé: "e eis, arrancada, uma folha de oliveira no seu bico" (Gn 8:11) |
 | Fim | resumo, Distintivo "Amigo da Pomba" (não oficial), missão real e feedback; a criança volta ao acampamento |
 
+## Missão 7: o arco-íris (Gn 8:16, 9:15) — pronta
+`src/game/arca/mission7.ts`, textos em `public/data/days/arca07.json`. Palavra da Lei: reverente.
+
+| Etapa | O que a criança faz |
+|---|---|
+| Chegada | dentro da arca, no andar de cima; Noé conta que Deus mandou sair |
+| Sair, pastos e altar | desce as escadas e abre a porta da arca (Leitura Gn 8:16 e pergunta); no vale, cada casal (ovelhas, girafas, elefantes) sai pela rampa e anda atrás da criança até o seu pasto, marcado com um anel; depois ela leva três pedras até o altar, e o fogo se acende (Gn 8:20, só pedras e fogo, sem animais) |
+| Pedrito | pinta o arco-íris tocando nas cores de fora para dentro. Leitura Gn 9:15 e pergunta |
+| A Voz | perto do altar: "O meu arco tenho posto nas nuvens; este será por sinal da aliança entre mim e a terra." (Gn 9:13); o arco-íris aparece sobre a arca e fica no céu do vale |
+| Fim | resumo do Mundo 2, Distintivo "Guardião da Promessa" (não oficial), missão real e feedback |
+
+Simplificação: a arca repousa "sobre os montes de Ararate" (Gn 8:4, mostrado no minijogo da Missão 5), mas a saída acontece no próprio Vale da Arca, para a criança não precisar de um mapa novo.
+
 ## Pendências
 - Gn 8 e 9 (Missões 5 a 7): conferência dispensada pelo responsável em 11/12/2026 ("já li todos, tá correto").
 - Gn 7:7, 7:16 e 7:17 conferidos pelo responsável em 11/12/2026.
 - Gn 6:20, 7:1 e 7:9 conferidos pelo responsável em 11/12/2026.
 - Gn 6:16 e 6:21 conferidos pelo responsável em 11/12/2026.
 - Falas marcadas com `_revisar` aguardam a liderança.
-- Missão 7: entregue junto com as Missões 5 e 6 (pedido do responsável, 11/12/2026).

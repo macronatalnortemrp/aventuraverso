@@ -1,0 +1,175 @@
+{
+  "id": "arca07",
+  "title": "Mundo 2, Missão 7: O arco-íris",
+  "_fontes": "Plano do Mundo 2 aprovado pelo responsável em 11/12/2026. Leituras na ACF (Gn 8:16 e 9:15); a Voz é Gn 9:13. O altar de Gn 8:20 aparece só com as pedras e o fogo, sem animais, e Noé agradece a Deus. Palavra da Lei da missão: reverente. Em 11/12/2026 o responsável dispensou a conferência dos versículos das Missões 5 a 7. Falas são sugestões a revisar com a liderança.",
+  "start": {
+    "who": "Tico",
+    "lines": [
+      "A terra secou! Será que já podemos sair?",
+      "Vamos falar com Noé."
+    ],
+    "go": "Noé está aqui no andar de cima. Vamos falar com ele!"
+  },
+  "npc": {
+    "who": "Noé",
+    "name": "Noé",
+    "_revisar": "Gn 8:15 a 9:17 contados para 6 a 9 anos. Palavra da Lei: reverente (agradecer a Deus com respeito). O altar aparece só com as pedras e o fogo.",
+    "hello": [
+      "Deus falou comigo: chegou a hora de sair da arca!",
+      "Abra a porta lá embaixo. Depois, leve os animais até os pastos.",
+      "E vamos montar um altar de pedras para agradecer a Deus."
+    ],
+    "again": [
+      "Leve cada casal até o pasto e depois traga pedras para o altar."
+    ],
+    "after": [
+      "Deus deu muitas chances às pessoas, mas elas não quiseram mudar.",
+      "Nós obedecemos, e Deus cuidou de nós. E Ele sempre cumpre o que promete!"
+    ],
+    "wait": [
+      "Olá! Logo vamos sair da arca."
+    ]
+  },
+  "goals": {
+    "start": "Fale com Noé, no andar de cima",
+    "skill": "Saia da arca e ajude Noé",
+    "pedrito": "Ajude o Pedrito no campo",
+    "globe": "Fale com Noé, perto do altar"
+  },
+  "skill": {
+    "intro": [
+      "Vamos sair da arca!"
+    ],
+    "controls": "Desça as escadas até a porta da arca.",
+    "inside": "A porta fica no andar de baixo. Desça as escadas!",
+    "out": "Leve cada casal até o pasto. Eles andam atrás de você!",
+    "couple": "Muito bem! Agora o próximo casal.",
+    "gotStone": "Leve a pedra até o altar.",
+    "stone": "Mais uma pedra!",
+    "left": [
+      "Agora o altar: traga as pedras, uma de cada vez.",
+      "Os animais estão saindo! Leve cada casal até o pasto."
+    ],
+    "done": [
+      "Os animais estão nos pastos e o altar está pronto."
+    ],
+    "hint": "Siga a luz."
+  },
+  "readings": {
+    "r1": {
+      "ref": "Gênesis 8:16",
+      "keys": [
+        "Gn 8:16"
+      ]
+    },
+    "r2": {
+      "ref": "Gênesis 9:15",
+      "keys": [
+        "Gn 9:15"
+      ],
+      "at": "pedrito"
+    }
+  },
+  "questions": {
+    "q1": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "O que Deus mandou Noé fazer?",
+      "options": [
+        "Sair da arca",
+        "Construir outra arca",
+        "Dormir na arca"
+      ],
+      "answer": 0,
+      "hint": "Leia de novo o começo do versículo.",
+      "explain": "Deus disse: sai da arca, tu com tua mulher, teus filhos e as mulheres de teus filhos."
+    },
+    "q2": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "O que Deus prometeu?",
+      "options": [
+        "Não mandar mais dilúvio",
+        "Chover todo dia",
+        "Fazer outra arca"
+      ],
+      "answer": 0,
+      "hint": "Leia de novo o fim do versículo.",
+      "explain": "As águas não se tornarão mais em dilúvio para destruir toda a carne."
+    }
+  },
+  "pedrito": {
+    "call": [
+      "Olhe o céu! Está tão bonito depois da chuva.",
+      "Vamos ler juntos o que a Bíblia conta."
+    ],
+    "after": [
+      "Que promessa linda! Vamos falar com Noé, lá no altar."
+    ],
+    "hint": "O Pedrito chama você no campo!",
+    "title": "As cores do arco-íris",
+    "prompt": "Toque nas cores, de fora para dentro do arco.",
+    "colors": [
+      { "name": "vermelho", "hex": "#e53935" },
+      { "name": "laranja", "hex": "#fb8c00" },
+      { "name": "amarelo", "hex": "#fdd835" },
+      { "name": "verde", "hex": "#43a047" },
+      { "name": "azul", "hex": "#1e88e5" },
+      { "name": "anil", "hex": "#3949ab" },
+      { "name": "violeta", "hex": "#8e24aa" }
+    ],
+    "lit": "Toda vez que você vir um arco-íris, lembre: Deus cumpre o que promete."
+  },
+  "globe": {
+    "go": "Fale com Noé, perto do altar!",
+    "voice": "O meu arco tenho posto nas nuvens; este será por sinal da aliança entre mim e a terra.",
+    "after": [
+      "Olhe lá no céu! O arco-íris é o sinal da promessa de Deus."
+    ],
+    "bow": [
+      "Deus deu chances a todos. Noé e a família obedeceram e foram salvos.",
+      "E Deus prometeu: nunca mais um dilúvio vai cobrir a terra. Ele cumpre o que promete!"
+    ]
+  },
+  "rewards": {
+    "badge": "Guardião da Promessa",
+    "badgeNote": "Distintivo do Acampamento (não é uma especialidade oficial).",
+    "lantern": "O arco-íris brilha no céu do vale.",
+    "stars": 3
+  },
+  "realMission": {
+    "text": "Conte para alguém da sua família a história de Noé e da promessa do arco-íris.",
+    "adult": "Um adulto confirma que a missão foi feita"
+  },
+  "creation": {
+    "_revisar": "Resumo do fim da missão e do Mundo 2, em linguagem infantil. Revisar com a liderança.",
+    "recap": {
+      "title": "O arco-íris",
+      "intro": "O que você fez hoje está em Gênesis 8 e 9.",
+      "items": [
+        {
+          "icon": "people",
+          "game": "Você abriu a porta da arca",
+          "creation": "Deus mandou Noé e a família saírem da arca."
+        },
+        {
+          "icon": "sheep",
+          "game": "Você levou os animais aos pastos",
+          "creation": "Todos os animais saíram da arca."
+        },
+        {
+          "icon": "heart",
+          "game": "Você ajudou a montar o altar",
+          "creation": "Noé fez um altar para agradecer a Deus. Jesus me ajuda a ser reverente."
+        },
+        {
+          "icon": "rainbow",
+          "game": "Você viu o arco-íris no céu",
+          "creation": "O arco-íris é o sinal da promessa de Deus."
+        }
+      ],
+      "close": "Você terminou o Mundo 2! Deus cuidou de Noé e cuida de você também."
+    }
+  },
+  "doneMsg": "Parabéns! Você terminou o Mundo 2: a Arca de Noé. O portal para o acampamento fica no sul do vale."
+}

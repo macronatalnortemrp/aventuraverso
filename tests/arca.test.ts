@@ -12,9 +12,10 @@ import a3 from '../public/data/days/arca03.json';
 import a4 from '../public/data/days/arca04.json';
 import a5 from '../public/data/days/arca05.json';
 import a6 from '../public/data/days/arca06.json';
+import a7 from '../public/data/days/arca07.json';
 import { BARREL, HAY, INSIDE, INSIDE_ARRIVE, LANTERNS, MANGER, NOE_INSIDE, PED4_SPOT, STAIR_RUN, STAIR_STEPS, STAIR_W, TROUGH, deckY, stair } from '../src/world/valeLayout';
 import { STEP_UP } from '../src/world/colliders';
-import { FALLEN, INSIDE_TOP_ARRIVE, PERCH, WINDOW } from '../src/world/valeLayout';
+import { ALTAR, DOOR_IN, FALLEN, INSIDE_TOP_ARRIVE, NOE_ALTAR, PED7_SPOT, PERCH, STONES, WINDOW } from '../src/world/valeLayout';
 import bibleData from '../public/data/content/bible-acf2007.json';
 
 const bible: { verses: Record<string, string> } = bibleData;
@@ -267,5 +268,31 @@ describe('Mundo 2, Missão 6: o corvo e a pomba', () => {
   test('o save guarda a Missão 6 e aceita saves antigos', () => {
     expect(migrate({ v: 11 }).arca06).toBeNull();
     expect(migrate({ v: 12, arca06: { step: 'skill', got: [0], ped: [] } }).arca06).toMatchObject({ step: 'skill', got: [0] });
+  });
+});
+
+describe('Mundo 2, Missão 7: o arco-íris', () => {
+  test('altar, pedras, Pedrito e Noé no vale, em terra firme e longe da arca e da casa', () => {
+    for (const s of [ALTAR, STONES, PED7_SPOT, NOE_ALTAR]) {
+      expect(ellD(s.x, s.z, VALE_E)).toBeLessThan(-4);
+      expect(H(s.x, s.z)).toBeGreaterThan(WY);
+      expect(Math.abs(s.z - ARK.z) > ARK.wid / 2 + 3 || Math.abs(s.x - ARK.x) > ARK.len / 2 + 3).toBe(true);
+    }
+    // a porta de dentro fica no andar de baixo, na parede sul, do lado da porta do vale
+    expect(DOOR_IN.x).toBe(DOOR.x);
+    expect(DOOR_IN.z).toBeGreaterThan(INSIDE.z);
+  });
+  test('mesmo molde de etapas, leituras do arquivo e a Voz é Gn 9:13', () => {
+    expect(COUNTS.arca07).toEqual({ pieces: 3, ped: 0 });
+    for (const r of Object.values(a7.readings)) for (const k of r.keys) expect(bible.verses[k]).toBeTruthy();
+    expect(norm(bible.verses['Gn 9:13'])).toContain(norm(a7.globe.voice));
+    for (const q of Object.values(a7.questions)) expect(q.answer).toBeLessThan(q.options.length);
+    expect(a7.pedrito.colors.map((c) => c.name)).toEqual(['vermelho', 'laranja', 'amarelo', 'verde', 'azul', 'anil', 'violeta']);
+    expect(SPEAKERS[a7.npc.who]).toBe('noe');
+    expect(JSON.stringify(a7, (k, v) => (k.startsWith('_') ? undefined : v))).not.toMatch(/\bCão\b/);
+  });
+  test('o save guarda a Missão 7 e aceita saves antigos', () => {
+    expect(migrate({ v: 12 }).arca07).toBeNull();
+    expect(migrate({ v: 13, arca07: { step: 'done', got: [], ped: [] } }).arca07).toMatchObject({ step: 'done', got: [0, 1, 2] });
   });
 });
