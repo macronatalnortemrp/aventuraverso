@@ -1141,27 +1141,27 @@
  },
  {
   "voice": "noe",
-  "key": "deus me avisou que vem um dilúvio, muita água sobre a terra",
-  "text": "Deus me avisou que vem um dilúvio, muita água sobre a terra.",
-  "file": "noe/51404a07.mp3"
- },
- {
-  "voice": "noe",
-  "key": "e me pediu uma arca para salvar a minha família e os animais",
-  "text": "E me pediu uma arca para salvar a minha família e os animais.",
-  "file": "noe/67221fb8.mp3"
- },
- {
-  "voice": "noe",
   "key": "noé",
   "text": "Noé",
   "file": "noe/7f792db3.mp3"
  },
  {
   "voice": "noe",
+  "key": "deus deu muitas chances para elas mudarem, mas elas não quiseram",
+  "text": "Deus deu muitas chances para elas mudarem, mas elas não quiseram.",
+  "file": "noe/80bc9877.mp3"
+ },
+ {
+  "voice": "noe",
   "key": "você me ajuda a buscar tábuas?",
   "text": "Você me ajuda a buscar tábuas?",
   "file": "noe/90d009b6.mp3"
+ },
+ {
+  "voice": "noe",
+  "key": "deus me pediu uma arca para salvar a minha família, que obedece a ele, e os animais",
+  "text": "Deus me pediu uma arca para salvar a minha família, que obedece a Ele, e os animais.",
+  "file": "noe/ae3f8a3f.mp3"
  },
  {
   "voice": "noe",
@@ -1198,6 +1198,12 @@
   "key": "busque as tábuas nas três pilhas: no bosque, depois do riacho e no alto da pedreira!",
   "text": "Busque as tábuas nas três pilhas: no bosque, depois do riacho e no alto da pedreira!",
   "file": "noe/e495fe8d.mp3"
+ },
+ {
+  "voice": "noe",
+  "key": "agora vem um dilúvio, muita água sobre a terra",
+  "text": "Agora vem um dilúvio, muita água sobre a terra.",
+  "file": "noe/e4e4a8ac.mp3"
  },
  {
   "voice": "noe",
@@ -3679,12 +3685,6 @@
  },
  {
   "voice": "tico",
-  "key": "deus prometeu salvar noé e a família dele na arca",
-  "text": "Deus prometeu salvar Noé e a família dele na arca.",
-  "file": "tico/7ef925f8.mp3"
- },
- {
-  "voice": "tico",
   "key": "descer do barco",
   "text": "Descer do barco",
   "file": "tico/7f2c1474.mp3"
@@ -3943,6 +3943,12 @@
  },
  {
   "voice": "tico",
+  "key": "deus deu chances a todos, mas não quiseram mudar",
+  "text": "Deus deu chances a todos, mas não quiseram mudar.",
+  "file": "tico/8bd5d491.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "eu sou o tico",
   "text": "Eu sou o Tico.",
   "file": "tico/8bde9783.mp3"
@@ -4084,6 +4090,12 @@
   "key": "o lampião central da clareira",
   "text": "O lampião central da clareira.",
   "file": "tico/967fd959.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "noé e a família obedeceram, e deus prometeu salvá-los na arca",
+  "text": "Noé e a família obedeceram, e Deus prometeu salvá-los na arca.",
+  "file": "tico/97c6f20b.mp3"
  },
  {
   "voice": "tico",

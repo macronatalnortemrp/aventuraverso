@@ -13,11 +13,12 @@
   "npc": {
     "who": "Noé",
     "name": "Noé",
-    "_revisar": "O motivo do dilúvio (Gn 6:11-13, 17), contado de forma suave para 6 a 9 anos.",
+    "_revisar": "O motivo do dilúvio (Gn 6:11-13, 17), contado de forma suave para 6 a 9 anos. 11/12/2026: o responsável pediu que fique claro que Deus deu chances às pessoas e elas não quiseram mudar, e que a família de Noé foi salva porque obedeceu.",
     "hello": [
       "Olá! Eu sou Noé. Que bom que você veio!",
       "As pessoas esqueceram de Deus e faziam mal umas às outras.",
-      "Deus me avisou que vem um dilúvio, muita água sobre a terra. E me pediu uma arca para salvar a minha família e os animais.",
+      "Deus deu muitas chances para elas mudarem, mas elas não quiseram.",
+      "Agora vem um dilúvio, muita água sobre a terra. Deus me pediu uma arca para salvar a minha família, que obedece a Ele, e os animais.",
       "Você me ajuda a buscar tábuas?"
     ],
     "again": [
@@ -200,7 +201,7 @@
         {
           "icon": "heart",
           "game": "Você ouviu a Voz",
-          "creation": "Deus prometeu salvar Noé e a família dele na arca."
+          "creation": "Deus deu chances a todos, mas não quiseram mudar. Noé e a família obedeceram, e Deus prometeu salvá-los na arca."
         },
         {
           "icon": "check",
