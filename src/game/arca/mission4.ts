@@ -1,34 +1,13 @@
 import * as THREE from 'three';
-import { DayMission, DayContent, Bible, ClubTexts } from '../days/base';
+import { DayContent, Bible, ClubTexts } from '../days/base';
+import { ArcaInsideMission } from './inside';
 import type { MissionDeps } from '../day01/mission';
 import { stepIndex } from '../days/state';
 import { Interactable } from '../../world/interactables';
 import type { Rig } from '../../world/builders/kid';
-import { animate } from '../../world/builders/kid';
-import { FAMILIA_NOE } from '../../world/builders/arca';
 import { Vale } from '../../world/vale';
 import { ArkInside } from '../../world/arkInside';
-import { H } from '../../world/terrain';
-import {
-  BARREL,
-  DOOR,
-  FAMILY_INSIDE,
-  HAY,
-  INSIDE,
-  INSIDE_ARRIVE,
-  LANTERNS,
-  MANGER,
-  NOE_INSIDE,
-  NOE_SPOT,
-  PED2_SPOT,
-  PED4_SPOT,
-  STAIR_RUN,
-  STAIR_STEPS,
-  Spot,
-  TROUGH,
-  deckY,
-  stair,
-} from '../../world/valeLayout';
+import { BARREL, HAY, LANTERNS, MANGER, NOE_INSIDE, NOE_SPOT, PED2_SPOT, PED4_SPOT, Spot, TROUGH, deckY } from '../../world/valeLayout';
 import { sparkTex } from '../../world/fx';
 import { REDUCED_MOTION } from '../../engine/gfx';
 import { sfx } from '../../engine/audio';
@@ -43,18 +22,15 @@ import { sfx } from '../../engine/audio';
 
 type Hand = 'bucket' | 'hay' | null;
 
-export class ArcaMission4 extends DayMission {
+export class ArcaMission4 extends ArcaInsideMission {
   readonly pieces = 3;
   protected touchPieces = false;
   protected globeAt = { x: NOE_INSIDE.x, z: NOE_INSIDE.z };
 
   private hand: Hand = null;
   private lit = [false, false, false];
-  private inside = false;
   private its: Record<'barrel' | 'trough' | 'hay' | 'manger', Interactable>;
   private lampIts: Interactable[];
-  private family: Rig[] = [];
-  private noe: { rig: Rig; inter: Interactable };
   /** próximo trovão (tempo do jogo; -1 = marcar ao entrar) */
   private thunderAt = -1;
   private flashK = 0;
@@ -65,12 +41,11 @@ export class ArcaMission4 extends DayMission {
     content: DayContent,
     bible: Bible,
     club: ClubTexts,
-    private vale: Vale,
-    private ark: ArkInside,
+    vale: Vale,
+    ark: ArkInside,
     noe: { rig: Rig; id: string; inter: Interactable },
   ) {
-    super(d, 'arca04', 4, content, bible, club, noe, NOE_SPOT);
-    this.noe = noe;
+    super(d, 'arca04', 4, content, bible, club, vale, ark, noe, NOE_SPOT);
     const inter = d.camp.inter,
       y0 = deckY(0),
       y1 = deckY(1),
@@ -83,15 +58,6 @@ export class ArcaMission4 extends DayMission {
       manger: add('a4-manger', MANGER, y1, 'Manjedoura', 'Pôr o feno', 3.4),
     };
     this.lampIts = LANTERNS.map((s, i) => add('a4-lamp' + i, s, y2, 'Lamparina', 'Acender'));
-    // a família, no andar de cima (só aparece com a criança dentro)
-    FAMILIA_NOE.filter((f) => f.id !== 'noe').forEach((f, i) => {
-      const s = FAMILY_INSIDE[i],
-        r = f.make();
-      r.root.position.set(s.x, y2, s.z);
-      r.root.rotation.y = s.ry ?? 0;
-      ark.decks[2].add(r.root);
-      this.family.push(r);
-    });
     this.init();
   }
 
@@ -100,52 +66,12 @@ export class ArcaMission4 extends DayMission {
     return this.d.save.data.arca03?.step === 'done';
   }
 
-  protected globeY() {
-    return deckY(2) + 3;
-  }
-
   private get sk() {
     return this.content.skill as DayContent['skill'] & Record<string, string>;
   }
 
-  /* ---------- entrar e sair da arca ---------- */
-
-  /** andar onde a criança está agora */
-  private deck() {
-    return Math.max(0, Math.min(2, Math.floor((this.d.player.y - INSIDE.y0 + 0.6) / INSIDE.deckH)));
-  }
-
-  private setInside(on: boolean) {
-    this.inside = on;
-    this.vale.group.visible = !on;
-    this.ark.group.visible = on;
-    this.ark.setSolid(on);
-    this.vale.tap.length = 0;
-    if (on) this.vale.tap.push(...this.ark.floors);
-    // Noé entra junto: o mesmo boneco, no andar de cima
-    const { rig, inter } = this.noe,
-      s = on ? NOE_INSIDE : NOE_SPOT,
-      y = on ? deckY(2) : H(s.x, s.z);
-    (on ? this.ark.decks[2] : this.vale.group).add(rig.root);
-    rig.root.position.set(s.x, y, s.z);
-    rig.root.rotation.y = s.ry ?? 0;
-    Object.assign(inter, { x: s.x, z: s.z, y });
-    inter.mesh?.position.set(s.x, y + 1.9, s.z);
-    this.d.orbit.setZoom(on ? 10 : 13);
-    this.d.daylight.set(on ? 0.35 : 0, REDUCED_MOTION || !on ? 0 : 1.5);
-  }
-
-  private async goIn() {
-    if (this.inside) return;
-    this.busy = true;
-    this.d.hud.fade(true);
-    await this.wait(0.45);
-    this.setInside(true);
-    this.d.place(INSIDE_ARRIVE.x, INSIDE_ARRIVE.z, INSIDE_ARRIVE.ry ?? Math.PI, deckY(0));
-    Object.assign(this.pedFollow, { x: INSIDE_ARRIVE.x + 1.5, z: INSIDE_ARRIVE.z - 1.5, y: deckY(0) });
-    sfx('pound');
-    this.d.hud.fade(false);
-    this.busy = false;
+  protected async goIn() {
+    await super.goIn();
     this.thunderAt = -1;
   }
 
@@ -158,7 +84,8 @@ export class ArcaMission4 extends DayMission {
     this.ark.setWater(has(0));
     this.ark.setHay(has(1));
     for (let i = 0; i < 3; i++) this.ark.setLamp(i, has(2) || this.lit[i]);
-    this.ark.setRain(this.done ? 1 : 0);
+    // a janela é de todas as missões dentro da arca: cada uma acerta o céu quando começa
+    if (this.active) this.ark.setRain(this.done ? 1 : 0);
     // a família entrou: a porta da arca fica fechada no vale
     if (this.done || stepIndex(s.step) > stepIndex('start')) {
       this.vale.setRamp(0);
@@ -171,19 +98,21 @@ export class ArcaMission4 extends DayMission {
     this.ark.setWater(false);
     this.ark.setHay(false);
     for (let i = 0; i < 3; i++) this.ark.setLamp(i, false);
-    this.ark.setRain(0);
   }
 
   protected enter() {
     this.hand = null;
     this.lit = [false, false, false];
     this.rocking = 0;
+    this.ark.setRain(0);
+    this.ark.setSun(0);
+    this.ark.setWindow(0);
+    this.ark.setDoorIn(0);
     this.applyLasting();
     // voltando no meio da missão: a criança já estava dentro da arca
     if (this.state.step !== 'start') {
       this.setInside(true);
-      this.d.place(INSIDE_ARRIVE.x, INSIDE_ARRIVE.z, INSIDE_ARRIVE.ry ?? Math.PI, deckY(0));
-      Object.assign(this.pedFollow, { x: INSIDE_ARRIVE.x + 1.5, z: INSIDE_ARRIVE.z - 1.5, y: deckY(0) });
+      this.placeInside();
     }
   }
 
@@ -191,21 +120,8 @@ export class ArcaMission4 extends DayMission {
     this.hand = null;
     this.carry(null);
     for (const o of [...Object.values(this.its), ...this.lampIts]) o.off = true;
-    this.ark.group.position.y = 0;
-    if (this.inside) {
-      this.setInside(false);
-      // sai pela porta, no vale
-      this.d.place(DOOR.x, DOOR.z + 6, 0);
-    }
-    this.d.daylight.set(0, 0);
-  }
-
-  onInteract(o: Interactable): boolean {
-    if (this.active && this.state.step === 'globe' && o.npc === this.npcId && !this.busy) {
-      void this.globeStep();
-      return true;
-    }
-    return super.onInteract(o);
+    // com a porta fechada pela Voz, começa o dilúvio: a criança volta ao acampamento
+    this.goOut(this.done);
   }
 
   /* ---------- desafio: cuidar dos animais nos três andares ---------- */
@@ -289,20 +205,6 @@ export class ArcaMission4 extends DayMission {
     this.sync();
   }
 
-  /** ajuda: o lugar da tarefa ou, se ela é em outro andar, a escada certa */
-  private via(target: Spot, deck: number): Spot {
-    const here = this.deck();
-    if (deck > here) {
-      const s = stair(here);
-      return { x: s.x0 - s.dir * 0.8, z: s.z };
-    }
-    if (deck < here) {
-      const s = stair(here - 1);
-      return { x: s.x0 + s.dir * (STAIR_STEPS * STAIR_RUN - 0.6), z: s.z + 1.4 };
-    }
-    return target;
-  }
-
   protected skillObjective(): Spot | null {
     if (!this.inside) return null;
     const g = this.state.got;
@@ -320,22 +222,8 @@ export class ArcaMission4 extends DayMission {
     return this.inside ? PED4_SPOT : PED2_SPOT;
   }
 
-  protected pedritoY(sp: Spot) {
-    return this.inside ? deckY(2) : super.pedritoY(sp);
-  }
-
   protected pedritoObjective(): Spot | null {
     return null;
-  }
-
-  objective() {
-    const o = super.objective();
-    // Pedrito e Noé ficam no andar de cima: a ajuda leva pela escada
-    if (o && this.inside && (this.state.step === 'pedrito' || this.state.step === 'globe')) {
-      const v = this.via({ x: o.x, z: o.z }, 2);
-      return { ...o, x: v.x, z: v.z };
-    }
-    return o;
   }
 
   protected async pedritoChallenge() {
@@ -385,8 +273,7 @@ export class ArcaMission4 extends DayMission {
 
   protected tick(dt: number, t: number) {
     if (!this.inside) return;
-    this.ark.showDeck(this.deck());
-    this.ark.update(dt, t);
+    this.insideTick(dt, t);
     // trovões ao longe enquanto a criança trabalha (só um clarão suave, sem susto)
     if (this.thunderAt < 0) this.thunderAt = t + 12;
     if (!this.busy && t > this.thunderAt && this.state.step !== 'globe') {
@@ -399,6 +286,5 @@ export class ArcaMission4 extends DayMission {
       this.ark.flash(this.flashK);
     }
     if (this.rocking > 0 && !REDUCED_MOTION) this.ark.group.position.y = Math.sin(t * 0.9) * 0.12;
-    for (const r of this.family) animate(r, dt, {});
   }
 }
