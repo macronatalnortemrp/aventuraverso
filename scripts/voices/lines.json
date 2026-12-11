@@ -415,12 +415,6 @@
  },
  {
   "voice": "narrador",
-  "key": "prometo fidelidade à bíblia, à sua mensagem de um salvador crucificado, ressurreto e prestes a voltar, doador de vida e liberdade a todos que nele crêem",
-  "text": "Prometo fidelidade à Bíblia, à sua mensagem de um Salvador crucificado, ressurreto e prestes a voltar, doador de vida e liberdade a todos que nEle crêem.",
-  "file": "narrador/19e962da.mp3"
- },
- {
-  "voice": "narrador",
   "key": "jogue no seu ritmo: um dia por vez ou vários seguidos",
   "text": "Jogue no seu ritmo: um dia por vez ou vários seguidos.",
   "file": "narrador/1f522c9c.mp3"
@@ -832,6 +826,12 @@
   "key": "e chamou deus à porção seca terra; e ao ajuntamento das águas chamou mares; e viu deus que era bom",
   "text": "E chamou Deus à porção seca Terra; e ao ajuntamento das águas chamou Mares; e viu Deus que era bom.",
   "file": "narrador/c1a3d2d9.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "prometo fidelidade à bíblia, à sua mensagem, de um salvador crucificado, ressurreto e prestes a vir, doador de vida e liberdade a todos que nele crêem",
+  "text": "Prometo fidelidade à Bíblia, à sua mensagem, de um Salvador crucificado, ressurreto e prestes a vir, doador de vida e liberdade a todos que nEle crêem.",
+  "file": "narrador/c1d8f2df.mp3"
  },
  {
   "voice": "narrador",
