@@ -4,6 +4,14 @@
   "rights": "Texto da Sociedade Bíblica Trinitariana do Brasil (SBTB). Uso no jogo validado com a SBTB pelo responsável do projeto (21/11/2026).",
   "source": "https://github.com/ameisehaufen/BibleMarkdown, arquivo original/bible-acf2007.csv (commit a59ab8f), sha256 28d3e85255236c566fb8b7b6840abfad6308a5afd7337102803cbb889bed95f9",
   "checkedBy": "Responsável do projeto (Macro Natal Norte 02), 21/11/2026 e 11/12/2026",
+  "pending": {
+    "keys": [
+      "Gn 6:20",
+      "Gn 7:1",
+      "Gn 7:9"
+    ],
+    "note": "Copiados da mesma fonte (sha256 acima) em 11/12/2026 para a Missão 3 do Mundo 2; aguardam a conferência do responsável."
+  },
   "verses": {
     "Gn 1:1": "No princípio criou Deus os céus e a terra.",
     "Gn 1:2": "E a terra era sem forma e vazia; e havia trevas sobre a face do abismo; e o Espírito de Deus se movia sobre a face das águas.",
@@ -43,7 +51,10 @@
     "Gn 6:15": "E desta maneira a farás: De trezentos côvados o comprimento da arca, e de cinqüenta côvados a sua largura, e de trinta côvados a sua altura.",
     "Gn 6:16": "Farás na arca uma janela, e de um côvado a acabarás em cima; e a porta da arca porás ao seu lado; far-lhe-ás andares, baixo, segundo e terceiro.",
     "Gn 6:18": "Mas contigo estabelecerei a minha aliança; e entrarás na arca, tu e os teus filhos, tua mulher e as mulheres de teus filhos contigo.",
+    "Gn 6:20": "Das aves conforme a sua espécie, e dos animais conforme a sua espécie, de todo o réptil da terra conforme a sua espécie, dois de cada espécie virão a ti, para os conservar em vida.",
     "Gn 6:21": "E leva contigo de toda a comida que se come e ajunta-a para ti; e te será para mantimento, a ti e a eles.",
-    "Gn 6:22": "Assim fez Noé; conforme a tudo o que Deus lhe mandou, assim o fez."
+    "Gn 6:22": "Assim fez Noé; conforme a tudo o que Deus lhe mandou, assim o fez.",
+    "Gn 7:1": "DEPOIS disse o Senhor a Noé: Entra tu e toda a tua casa na arca, porque tenho visto que és justo diante de mim nesta geração.",
+    "Gn 7:9": "Entraram de dois em dois para junto de Noé na arca, macho e fêmea, como Deus ordenara a Noé."
   }
 }
