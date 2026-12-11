@@ -63,8 +63,22 @@ O plano previa a Diretora Cecília pedindo ajuda; no vale quem pede é Noé, par
 Os animais limpos (sete casais, Gn 7:2) ficam de fora desta missão, para não confundir as crianças pequenas.
 Os animais de blocos agora ficam em `src/world/builders/animals.ts` (o Dia 6 usa os mesmos).
 
+## Missão 4: a porta se fecha (Gn 7:7, 7:17) — pronta
+`src/game/arca/mission4.ts`, interior em `src/world/arkInside.ts`, textos em `public/data/days/arca04.json`. Palavra da Lei: reverente.
+
+| Etapa | O que a criança faz |
+|---|---|
+| Chegada | Noé chama a criança para dentro; a tela escurece e ela aparece no andar de baixo da arca (cena de casa de bonecas, com três andares ligados por escadas) |
+| Cuidar da arca (mecânica nova: andares e escadas) | leva água do barril ao cocho (andar de baixo), leva feno ao cocho de cima (segundo andar) e acende as três lamparinas (terceiro andar). Leitura Gn 7:7 e pergunta |
+| Pedrito | com medo do trovão, monta com a criança as palavras do Voto e depois faz carinho nos animais. Leitura Gn 7:17 e pergunta |
+| A Voz | perto de Noé: "E o Senhor o fechou dentro." (Gn 7:16) |
+| Fim | a porta se fecha com um som forte, a chuva começa na janela e a arca balança de leve. Resumo, Distintivo "Cuidador da Arca" (não oficial), missão real e feedback |
+
+A criança não sai da arca durante o dilúvio. Depois da Missão 4, a porta da arca no vale fica fechada; o vale ainda está seco, e as águas do lado de fora aparecem na Missão 5.
+
 ## Pendências
+- Gn 7:7, 7:16 e 7:17 conferidos pelo responsável em 11/12/2026.
 - Gn 6:20, 7:1 e 7:9 conferidos pelo responsável em 11/12/2026.
 - Gn 6:16 e 6:21 conferidos pelo responsável em 11/12/2026.
 - Falas marcadas com `_revisar` aguardam a liderança.
-- Missões 4 a 7: uma por vez, como no Mundo 1. Na Missão 4 a criança entra na arca.
+- Missões 5 a 7: uma por vez, como no Mundo 1.

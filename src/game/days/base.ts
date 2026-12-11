@@ -611,7 +611,7 @@ export abstract class DayMission {
     const waits = stepIndex(s.step) <= stepIndex('pedrito') && !(s.step === 'pedrito' && this.pedStarted && this.pedritoFollows);
     if (waits) {
       const sp = this.pedritoSpot();
-      ped.root.position.set(sp.x, this.d.camp.col.groundAt(sp.x, sp.z, 9), sp.z);
+      ped.root.position.set(sp.x, this.pedritoY(sp), sp.z);
       if (!this.busy) ped.root.rotation.y = angLerp(ped.root.rotation.y, Math.atan2(p.x - sp.x, p.z - sp.z), 0.08);
       animate(ped, dt, { wave: this.near(sp.x, sp.z, 7) && !this.busy && s.step === 'pedrito' });
       Object.assign(this.pedFollow, { x: sp.x, z: sp.z, y: ped.root.position.y });
@@ -641,6 +641,10 @@ export abstract class DayMission {
       pi.mesh?.position.set(pi.x, pi.y + 1.7, pi.z);
       pi.off = !(s.step === 'pedrito' && !this.pedStarted);
     }
+  }
+  /** altura do chão onde o Pedrito espera (dentro da arca, no andar dele) */
+  protected pedritoY(sp: Spot) {
+    return this.d.camp.col.groundAt(sp.x, sp.z, 9);
   }
   /** o pedaço de luz é pego encostando nele (false: o dia chama piece() sozinho) */
   protected touchPieces = true;

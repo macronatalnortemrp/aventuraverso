@@ -18,6 +18,8 @@ export interface Vale {
   /** tudo o que é do vale (some quando a criança está no acampamento) */
   group: THREE.Group;
   terrain: THREE.Mesh;
+  /** outros chãos que o toque na tela alcança (o interior da arca, na Missão 4) */
+  tap: THREE.Object3D[];
   water: THREE.Mesh;
   portal: { x: number; y: number; z: number; sp: Sparkles };
   /** fileiras de tábuas do casco (0 a ARK_ROWS), sem animação */
@@ -523,6 +525,7 @@ export function buildVale(scene: THREE.Scene, fx: Fx, col: Colliders): Vale {
   return {
     group,
     terrain,
+    tap: [],
     water,
     portal,
     plank,

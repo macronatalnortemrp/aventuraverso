@@ -7,7 +7,7 @@ import { COUNTS, DayState, migrateDay } from '../game/days/state';
  * Se o armazenamento não existir (modo privado, iframe), o jogo segue sem salvar.
  */
 export const SAVE_KEY = 'aventuraverso.save';
-export const SAVE_VERSION = 9;
+export const SAVE_VERSION = 10;
 
 /** Respostas da criança na tela de feedback do piloto (docs/PILOT_FEEDBACK.md). */
 export interface DayFeedback {
@@ -38,6 +38,8 @@ export interface SaveData {
   arca02: DayState | null;
   /** Mundo 2, Missão 3 */
   arca03: DayState | null;
+  /** Mundo 2, Missão 4 */
+  arca04: DayState | null;
   /** Distintivos do Acampamento (não oficiais) */
   badges: string[];
   feedback: Record<string, DayFeedback>;
@@ -64,7 +66,7 @@ export function cleanNick(s: unknown): string {
     .trim();
 }
 
-export const defaults = (): SaveData => ({ v: SAVE_VERSION, avatar: 0, controls: false, sound: true, coins: [], day01: null, day02: null, day03: null, day04: null, day05: null, day06: null, day07: null, arca01: null, arca02: null, arca03: null, badges: [], feedback: {}, nick: '', introSeen: false, tutorialSeen: false, music: true });
+export const defaults = (): SaveData => ({ v: SAVE_VERSION, avatar: 0, controls: false, sound: true, coins: [], day01: null, day02: null, day03: null, day04: null, day05: null, day06: null, day07: null, arca01: null, arca02: null, arca03: null, arca04: null, badges: [], feedback: {}, nick: '', introSeen: false, tutorialSeen: false, music: true });
 
 type KV = Pick<Storage, 'getItem' | 'setItem'>;
 
@@ -78,7 +80,7 @@ function safeStorage(): KV | null {
 
 const MOODS = ['great', 'ok', 'bad'];
 
-/** Migra saves antigos (v1 não tinha dias, distintivos nem feedback; v2 não tinha apelido nem abertura; v3 não tinha a música; v4 não tinha o Dia 2; v5 não tinha os Dias 3 a 7; v6 não tinha o Mundo 2; v7 não tinha a Missão 2 da arca; v8 não tinha a Missão 3) para a versão atual. */
+/** Migra saves antigos (v1 não tinha dias, distintivos nem feedback; v2 não tinha apelido nem abertura; v3 não tinha a música; v4 não tinha o Dia 2; v5 não tinha os Dias 3 a 7; v6 não tinha o Mundo 2; v7 não tinha a Missão 2 da arca; v8 não tinha a Missão 3; v9 não tinha a Missão 4) para a versão atual. */
 export function migrate(raw: unknown): SaveData {
   const d = defaults();
   if (!raw || typeof raw !== 'object') return d;
@@ -110,6 +112,7 @@ export function migrate(raw: unknown): SaveData {
     arca01: migrateDay(r.arca01, COUNTS.arca01.pieces, COUNTS.arca01.ped),
     arca02: migrateDay(r.arca02, COUNTS.arca02.pieces, COUNTS.arca02.ped),
     arca03: migrateDay(r.arca03, COUNTS.arca03.pieces, COUNTS.arca03.ped),
+    arca04: migrateDay(r.arca04, COUNTS.arca04.pieces, COUNTS.arca04.ped),
     badges: Array.isArray(r.badges) ? [...new Set(r.badges.filter((b) => typeof b === 'string'))] : [],
     feedback,
     nick: cleanNick(r.nick),

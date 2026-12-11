@@ -48,6 +48,8 @@ import { NOE_SPOT, VALE_ARRIVE } from './world/valeLayout';
 import { ArcaMission1 } from './game/arca/mission1';
 import { ArcaMission2 } from './game/arca/mission2';
 import { ArcaMission3 } from './game/arca/mission3';
+import { ArcaMission4 } from './game/arca/mission4';
+import { buildArkInside } from './world/arkInside';
 
 /* aventuráVerso: Mundo 1, o Acampamento do Livro Aberto, e Mundo 2, o Vale da Arca (docs/MUNDO_2.md). */
 
@@ -82,6 +84,8 @@ const assembly = new Assembly(campParts, landmarks());
 /* Mundo 2: o Vale da Arca fica na mesma cena, longe a leste; só aparece quando a criança está lá */
 const vale = buildVale(scene, fx, camp.col);
 vale.group.visible = false;
+/* o interior da arca (Missão 4 em diante): no alto, escondido até a criança entrar */
+const arkInside = buildArkInside(scene, camp.col);
 let where: 'camp' | 'vale' = 'camp';
 const music = new Music();
 let musicCtx: 'normal' | 'speech' | 'reading' = 'normal';
@@ -289,8 +293,8 @@ function interact(o: Interactable) {
   hud.dialog(o.who, o.name, lines || [o.text ?? '']);
 }
 
-function showMark(x: number, z: number) {
-  mark.position.set(x, Math.max(H(x, z), WY) + 0.08, z);
+function showMark(x: number, z: number, y = -Infinity) {
+  mark.position.set(x, Math.max(H(x, z), WY, y) + 0.08, z);
   mark.visible = true;
   mark.scale.setScalar(1.6);
 }
@@ -314,11 +318,11 @@ function tap(cx: number, cy: number) {
     }
     return;
   }
-  const g = ray.intersectObjects(where === 'vale' ? [vale.terrain, vale.water] : [camp.terrain, camp.water], false)[0];
+  const g = ray.intersectObjects(where === 'vale' ? [...vale.tap, vale.terrain, vale.water] : [camp.terrain, camp.water], false)[0];
   if (g) {
     pendingInter = null;
     target = { x: g.point.x, z: g.point.z };
-    showMark(target.x, target.z);
+    showMark(target.x, target.z, g.point.y); // dentro da arca, o chão fica no alto
   }
 }
 
@@ -534,10 +538,10 @@ function missionDeps(day: number): MissionDeps {
     player: P,
     ped,
     sol,
-    place(x, z, face) {
+    place(x, z, face, y) {
       Object.assign(P, { x, z, vx: 0, vz: 0, vy: 0, st: 'ground', boost: null, face });
-      P.y = col.groundAt(x, z, 99);
-      Object.assign(TICO, { x: x + 1.2, z: z + 1 });
+      P.y = y ?? col.groundAt(x, z, 99);
+      Object.assign(TICO, { x: x + 1.2, z: z + 1, y: P.y });
       target = null;
       mark.visible = false;
       orbit.yaw = face + Math.PI;
@@ -662,6 +666,8 @@ const missionReady = Promise.all([loadDay01(), loadDay02().catch(() => null)])
         if (c2) arcas.push(new ArcaMission2(arcaDeps(), c2, r.bible, r.club, vale, arca.noe));
         const c3 = c2 && (await loadDay('arca03').catch(() => null));
         if (c3) arcas.push(new ArcaMission3(arcaDeps(), c3, r.bible, r.club, vale, arca.noe));
+        const c4 = c3 && (await loadDay('arca04').catch(() => null));
+        if (c4) arcas.push(new ArcaMission4(arcaDeps(), c4, r.bible, r.club, vale, arkInside, arca.noe));
       })
       .catch((e) => console.error('arca', e)); // sem a missão, o vale continua aberto para passear
   })
@@ -1130,6 +1136,8 @@ if (import.meta.env?.DEV || new URLSearchParams(location.search).has('debug')) {
     pressA,
     pressB,
     releaseB,
+    /** anda até (x, z) como no toque na tela */
+    walkTo: (x: number, z: number) => (target = { x, z }),
   });
   Object.defineProperty(window, 'mission', { get: () => cur() ?? day1 });
   Object.defineProperty(window, 'day2', { get: () => day2 });

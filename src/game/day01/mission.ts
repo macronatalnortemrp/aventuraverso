@@ -96,8 +96,8 @@ export interface MissionDeps {
   player: Player;
   ped: Rig;
   sol: Rig;
-  /** coloca o jogador num ponto e reposiciona a câmera */
-  place(x: number, z: number, face: number): void;
+  /** coloca o jogador num ponto e reposiciona a câmera (y: altura do chão, quando não é o mais alto ali) */
+  place(x: number, z: number, face: number, y?: number): void;
   /** volta ao acampamento normal (fim ou saída da missão) */
   onExit(done: boolean, wantsNext: boolean, msg?: string): void;
   /** fim do Dia 7: o Pedrito recebe o lenço e a farda */
