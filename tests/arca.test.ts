@@ -10,8 +10,10 @@ import a1 from '../public/data/days/arca01.json';
 import a2 from '../public/data/days/arca02.json';
 import a3 from '../public/data/days/arca03.json';
 import a4 from '../public/data/days/arca04.json';
+import a5 from '../public/data/days/arca05.json';
 import { BARREL, HAY, INSIDE, INSIDE_ARRIVE, LANTERNS, MANGER, NOE_INSIDE, PED4_SPOT, STAIR_RUN, STAIR_STEPS, STAIR_W, TROUGH, deckY, stair } from '../src/world/valeLayout';
 import { STEP_UP } from '../src/world/colliders';
+import { FALLEN, INSIDE_TOP_ARRIVE } from '../src/world/valeLayout';
 import bibleData from '../public/data/content/bible-acf2007.json';
 
 const bible: { verses: Record<string, string> } = bibleData;
@@ -201,5 +203,41 @@ describe('Mundo 2, Missão 4: dentro da arca', () => {
   test('o save guarda a Missão 4 e aceita saves antigos', () => {
     expect(migrate({ v: 9 }).arca04).toBeNull();
     expect(migrate({ v: 10, arca04: { step: 'pedrito', got: [1], ped: [] } }).arca04).toMatchObject({ step: 'pedrito', got: [0, 1, 2] });
+  });
+});
+
+describe('Mundo 2, Missão 5: Deus se lembra de Noé', () => {
+  const inBox = (s: { x: number; z: number }) => Math.abs(s.x - INSIDE.x) < INSIDE.len / 2 - 0.5 && Math.abs(s.z - INSIDE.z) < INSIDE.wid / 2 - 0.5;
+  const onStairs = (s: { x: number; z: number }, d: number) =>
+    [d - 1, d].some((k) => {
+      if (k < 0 || k > 1) return false;
+      const st = stair(k),
+        lo = Math.min(st.x0, st.x0 + st.dir * STAIR_STEPS * STAIR_RUN) - 1,
+        hi = Math.max(st.x0, st.x0 + st.dir * STAIR_STEPS * STAIR_RUN) + 1;
+      return s.x > lo && s.x < hi && Math.abs(s.z - st.z) < STAIR_W;
+    });
+  test('duas coisas caídas em cada andar, dentro da arca e fora das escadas', () => {
+    for (const d of [0, 1, 2]) expect(FALLEN.filter((f) => f.deck === d)).toHaveLength(2);
+    for (const f of FALLEN) {
+      expect(inBox(f)).toBe(true);
+      expect(inBox({ x: f.tx, z: f.tz })).toBe(true);
+      expect(onStairs(f, f.deck)).toBe(false);
+    }
+    expect(inBox(INSIDE_TOP_ARRIVE)).toBe(true);
+  });
+  test('mesmo molde de etapas, leituras do arquivo e a Voz é um trecho exato de Gn 8:1', () => {
+    expect(COUNTS.arca05).toEqual({ pieces: 3, ped: 0 });
+    for (const r of Object.values(a5.readings)) {
+      expect(r.keys.length).toBeLessThanOrEqual(2);
+      for (const k of r.keys) expect(bible.verses[k]).toBeTruthy();
+    }
+    expect(norm(bible.verses['Gn 8:1'])).toContain(norm(a5.globe.voice));
+    for (const q of Object.values(a5.questions)) expect(q.answer).toBeLessThan(q.options.length);
+    expect(SPEAKERS[a5.npc.who]).toBe('noe');
+    expect(JSON.stringify(a5, (k, v) => (k.startsWith('_') ? undefined : v))).not.toMatch(/\bCão\b/);
+  });
+  test('o save guarda a Missão 5 e aceita saves antigos', () => {
+    expect(migrate({ v: 10 }).arca05).toBeNull();
+    expect(migrate({ v: 11, arca05: { step: 'globe', got: [], ped: [] } }).arca05).toMatchObject({ step: 'globe', got: [0, 1, 2] });
   });
 });
