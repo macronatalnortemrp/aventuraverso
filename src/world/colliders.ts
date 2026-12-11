@@ -10,6 +10,8 @@ export interface Box {
   top: number;
   /** base de uma plataforma flutuante: quem está embaixo passa livre */
   bottom?: number;
+  /** degrau de escada: quem está até STEP_UP abaixo do topo sobe andando, sem pular */
+  step?: boolean;
 }
 
 /** Tronco de árvore, poste: bloqueio redondo. */
@@ -28,6 +30,8 @@ export interface Body {
 
 /** degrau que o personagem sobe sem pular */
 export const STEP_UP = 0.42;
+/** degrau de escada: um pouco mais de folga, porque a altura do personagem chega ao degrau aos poucos */
+export const STAIR_UP = 0.62;
 export const BODY_RADIUS = 0.42;
 /** altura do corpo (para passar por baixo de plataformas flutuantes) */
 export const BODY_HEIGHT = 2.4;
@@ -53,7 +57,7 @@ export class Colliders {
   groundAt(x: number, z: number, y: number) {
     let g = H(x, z);
     for (const c of this.boxes) {
-      if (x > c.x0 - 0.15 && x < c.x1 + 0.15 && z > c.z0 - 0.15 && z < c.z1 + 0.15 && c.top <= y + STEP_UP && c.top > g) g = c.top;
+      if (x > c.x0 - 0.15 && x < c.x1 + 0.15 && z > c.z0 - 0.15 && z < c.z1 + 0.15 && c.top <= y + (c.step ? STAIR_UP : STEP_UP) && c.top > g) g = c.top;
     }
     return g;
   }
@@ -62,6 +66,7 @@ export class Colliders {
   pushOut(p: Body, r = BODY_RADIUS) {
     for (const c of this.boxes) {
       if (p.y >= c.top - 0.05) continue;
+      if (c.step && p.y >= c.top - STAIR_UP) continue;
       if (c.bottom !== undefined && p.y + BODY_HEIGHT < c.bottom) continue;
       const nx = clamp(p.x, c.x0, c.x1),
         nz = clamp(p.z, c.z0, c.z1),
