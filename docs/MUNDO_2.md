@@ -6,6 +6,7 @@ ser divertido). O acampamento é o centro e terá os portais de todos os mundos;
 sete dias do Éden concluídos.
 
 ## Decisões
+- Falas da Missão 1 e os versículos Gn 6:14, 6:15, 6:18 e 6:22 aprovados pelo responsável em 11/12/2026. Noé explica que Deus deu chances às pessoas e elas não quiseram mudar; a família de Noé foi salva porque obedeceu.
 - Noé, a esposa, Sem, Cam, Jafé e as três esposas dos filhos aparecem como bonecos (`src/world/builders/arca.ts`).
   A Bíblia não dá o nome das esposas: o jogo diz "esposa de Noé", "esposa de Sem"...
 - O filho do meio se chama **Cam** no jogo, embora a ACF escreva "Cão" (decisão do responsável, 11/12/2026).
@@ -33,6 +34,5 @@ volta ao sul.
 | Fim | resumo, Distintivo "Construtor Obediente" (não oficial), missão real e feedback |
 
 ## Pendências
-- Conferir Gn 6:14, 6:15, 6:18 e 6:22 em `bible-acf2007.json` (campo `pending`).
 - Falas marcadas com `_revisar` aguardam a liderança.
 - Missões 2 a 7: uma por vez, como no Mundo 1.
