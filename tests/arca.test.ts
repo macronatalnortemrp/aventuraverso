@@ -11,9 +11,10 @@ import a2 from '../public/data/days/arca02.json';
 import a3 from '../public/data/days/arca03.json';
 import a4 from '../public/data/days/arca04.json';
 import a5 from '../public/data/days/arca05.json';
+import a6 from '../public/data/days/arca06.json';
 import { BARREL, HAY, INSIDE, INSIDE_ARRIVE, LANTERNS, MANGER, NOE_INSIDE, PED4_SPOT, STAIR_RUN, STAIR_STEPS, STAIR_W, TROUGH, deckY, stair } from '../src/world/valeLayout';
 import { STEP_UP } from '../src/world/colliders';
-import { FALLEN, INSIDE_TOP_ARRIVE } from '../src/world/valeLayout';
+import { FALLEN, INSIDE_TOP_ARRIVE, PERCH, WINDOW } from '../src/world/valeLayout';
 import bibleData from '../public/data/content/bible-acf2007.json';
 
 const bible: { verses: Record<string, string> } = bibleData;
@@ -239,5 +240,32 @@ describe('Mundo 2, Missão 5: Deus se lembra de Noé', () => {
   test('o save guarda a Missão 5 e aceita saves antigos', () => {
     expect(migrate({ v: 10 }).arca05).toBeNull();
     expect(migrate({ v: 11, arca05: { step: 'globe', got: [], ped: [] } }).arca05).toMatchObject({ step: 'globe', got: [0, 1, 2] });
+  });
+});
+
+describe('Mundo 2, Missão 6: o corvo e a pomba', () => {
+  test('a janela e o poleiro ficam no andar de cima, longe da escada que chega nele', () => {
+    const st = stair(1),
+      lo = Math.min(st.x0, st.x0 + st.dir * STAIR_STEPS * STAIR_RUN) - 1,
+      hi = Math.max(st.x0, st.x0 + st.dir * STAIR_STEPS * STAIR_RUN) + 1;
+    for (const s of [WINDOW, PERCH]) {
+      expect(Math.abs(s.x - INSIDE.x)).toBeLessThan(INSIDE.len / 2 - 0.5);
+      expect(Math.abs(s.z - INSIDE.z)).toBeLessThan(INSIDE.wid / 2);
+      expect(s.x > lo && s.x < hi).toBe(false);
+    }
+  });
+  test('mesmo molde de etapas, leituras do arquivo e a Voz é um trecho exato de Gn 8:11', () => {
+    expect(COUNTS.arca06).toEqual({ pieces: 3, ped: 0 });
+    for (const r of Object.values(a6.readings)) for (const k of r.keys) expect(bible.verses[k]).toBeTruthy();
+    expect(norm(bible.verses['Gn 8:11'])).toContain(norm(a6.globe.voice));
+    for (const q of Object.values(a6.questions)) expect(q.answer).toBeLessThan(q.options.length);
+    // os fatos em ordem, cada um diferente
+    expect(new Set(a6.pedrito.order).size).toBe(a6.pedrito.order.length);
+    expect(SPEAKERS[a6.npc.who]).toBe('noe');
+    expect(JSON.stringify(a6, (k, v) => (k.startsWith('_') ? undefined : v))).not.toMatch(/\bCão\b/);
+  });
+  test('o save guarda a Missão 6 e aceita saves antigos', () => {
+    expect(migrate({ v: 11 }).arca06).toBeNull();
+    expect(migrate({ v: 12, arca06: { step: 'skill', got: [0], ped: [] } }).arca06).toMatchObject({ step: 'skill', got: [0] });
   });
 });
