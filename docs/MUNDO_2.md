@@ -33,7 +33,7 @@ volta ao sul.
 | A Voz | perto de Noé, luz sobre a arca e a Voz: "Contigo estabelecerei a minha aliança; e entrarás na arca." (Gn 6:18) |
 | Fim | resumo, Distintivo "Construtor Obediente" (não oficial), missão real e feedback |
 
-## Missão 2: a arca fica pronta (Gn 6:14-16, 21) — construída, aguarda a conferência de Gn 6:16 e 6:21
+## Missão 2: a arca fica pronta (Gn 6:14-16, 21) — pronta
 `src/game/arca/mission2.ts`, textos em `public/data/days/arca02.json`. Noé é o mesmo boneco da Missão 1
 (`ArcaMission1.noe`); conversar com ele começa a próxima missão da arca que estiver aberta. Palavra da Lei: colaborador.
 
@@ -50,6 +50,6 @@ volta ao sul.
 O plano previa a Diretora Cecília pedindo ajuda; no vale quem pede é Noé, para a criança não precisar voltar ao acampamento.
 
 ## Pendências
-- Gn 6:16 e 6:21 estão no campo `pending` do `bible-acf2007.json` até a conferência do responsável.
+- Gn 6:16 e 6:21 conferidos pelo responsável em 11/12/2026.
 - Falas marcadas com `_revisar` aguardam a liderança.
 - Missões 3 a 7: uma por vez, como no Mundo 1.
