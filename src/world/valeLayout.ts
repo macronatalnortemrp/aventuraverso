@@ -111,3 +111,43 @@ export const PAIRS: { id: 'sheep' | 'elephant' | 'giraffe'; x: number; z: number
 export const SHOO_R = 5.5;
 /** Pedrito espera no campo, perto dos animais */
 export const PED3_SPOT: Spot = { x: ARK.x - 10, z: ARK.z + ARK.wid / 2 + 9 };
+
+/* ---------- Missão 4: dentro da arca (Gn 7) ---------- */
+
+/**
+ * O interior da arca fica no alto, sobre o pátio (fora da vista do vale, que se esconde quando a criança entra).
+ * Três andares (Gn 6:16: baixo, segundo e terceiro), ligados por escadas de degraus de um pulo pequeno.
+ */
+export const INSIDE = { x: ARK.x, z: ARK.z, y0: 60, len: 48, wid: 12, deckH: 4.4 };
+export const deckY = (i: number) => INSIDE.y0 + i * INSIDE.deckH;
+/** degraus por escada (cada um sobe menos que o passo automático do personagem) */
+export const STAIR_STEPS = 11;
+export const STAIR_RUN = 0.5;
+export const STAIR_W = 2;
+/** escada do andar i para o i+1: começa em x0 e sobe no sentido dir, encostada na parede norte */
+export const stair = (i: number) => {
+  const dir = i % 2 === 0 ? 1 : -1,
+    end = INSIDE.x + dir * (INSIDE.len / 2 - 1.2);
+  return { dir, x0: end - dir * STAIR_STEPS * STAIR_RUN, z: INSIDE.z - INSIDE.wid / 2 + 0.3 + STAIR_W / 2 };
+};
+/** onde a criança aparece ao entrar (andar de baixo, perto da porta) */
+export const INSIDE_ARRIVE: Spot = { x: INSIDE.x + 6, z: INSIDE.z + 3.6, ry: Math.PI };
+/** tarefas de cada andar: água (baixo), feno (segundo) e lamparinas (terceiro) */
+export const BARREL: Spot = { x: INSIDE.x + 14, z: INSIDE.z + 4.4 };
+export const TROUGH: Spot = { x: INSIDE.x - 10, z: INSIDE.z + 3.4 };
+export const HAY: Spot = { x: INSIDE.x - 4, z: INSIDE.z + 4.4 };
+export const MANGER: Spot = { x: INSIDE.x + 10, z: INSIDE.z + 3.4 };
+export const LANTERNS: Spot[] = [-14, 0, 14].map((dx) => ({ x: INSIDE.x + dx, z: INSIDE.z + 1.5 }));
+/** animais de cada andar (os grandes embaixo), encostados na parede sul */
+export const STALLS: { id: 'elephant' | 'giraffe' | 'cow' | 'sheep' | 'goat' | 'rabbit'; deck: number; x: number }[] = [
+  { id: 'elephant', deck: 0, x: -16 },
+  { id: 'giraffe', deck: 0, x: -4 },
+  { id: 'cow', deck: 0, x: 4 },
+  { id: 'sheep', deck: 1, x: -16 },
+  { id: 'goat', deck: 1, x: -10 },
+  { id: 'rabbit', deck: 1, x: 2 },
+];
+/** no andar de cima: Noé perto da janela, a família e o Pedrito */
+export const NOE_INSIDE: Spot = { x: INSIDE.x - 4, z: INSIDE.z - 2.4, ry: 0.4 };
+export const PED4_SPOT: Spot = { x: INSIDE.x + 8, z: INSIDE.z - 1.5 };
+export const FAMILY_INSIDE: Spot[] = [-18, -15.5, -13, -10.5, -8, -20, -21].map((dx, i) => ({ x: INSIDE.x + dx, z: INSIDE.z + (i % 2 ? 3.4 : 2.2), ry: Math.PI * 0.9 }));
