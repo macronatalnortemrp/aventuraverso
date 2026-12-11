@@ -1,6 +1,6 @@
 {
   "translation": "Almeida Corrigida Fiel (ACF), 2007",
-  "status": "conferido: os 34 versículos de Gn 1:1 a 2:3 foram revisados pelo responsável do projeto em 21/11/2026; Gn 6:14, 6:15, 6:16, 6:18, 6:20, 6:21, 6:22, 7:1, 7:7, 7:9, 7:16 e 7:17 (Mundo 2) em 11/12/2026",
+  "status": "conferido: os 34 versículos de Gn 1:1 a 2:3 foram revisados pelo responsável do projeto em 21/11/2026; Gn 6:14, 6:15, 6:16, 6:18, 6:20, 6:21, 6:22, 7:1, 7:7, 7:9, 7:16 e 7:17 (Mundo 2) em 11/12/2026; Gn 8 e 9 (Missões 5 a 7) copiados da mesma fonte, com a conferência dispensada pelo responsável em 11/12/2026",
   "rights": "Texto da Sociedade Bíblica Trinitariana do Brasil (SBTB). Uso no jogo validado com a SBTB pelo responsável do projeto (21/11/2026).",
   "source": "https://github.com/ameisehaufen/BibleMarkdown, arquivo original/bible-acf2007.csv (commit a59ab8f), sha256 28d3e85255236c566fb8b7b6840abfad6308a5afd7337102803cbb889bed95f9",
   "checkedBy": "Responsável do projeto (Macro Natal Norte 02), 21/11/2026 e 11/12/2026",
@@ -50,6 +50,10 @@
     "Gn 7:7": "Noé entrou na arca, e com ele seus filhos, sua mulher e as mulheres de seus filhos, por causa das águas do dilúvio.",
     "Gn 7:9": "Entraram de dois em dois para junto de Noé na arca, macho e fêmea, como Deus ordenara a Noé.",
     "Gn 7:16": "E os que entraram eram macho e fêmea de toda a carne, como Deus lhe tinha ordenado; e o Senhor o fechou dentro.",
-    "Gn 7:17": "E durou o dilúvio quarenta dias sobre a terra, e cresceram as águas e levantaram a arca, e ela se elevou sobre a terra."
+    "Gn 7:17": "E durou o dilúvio quarenta dias sobre a terra, e cresceram as águas e levantaram a arca, e ela se elevou sobre a terra.",
+    "Gn 8:1": "E LEMBROU-SE Deus de Noé, e de todos os seres viventes, e de todo o gado que estavam com ele na arca; e Deus fez passar um vento sobre a terra, e aquietaram-se as águas.",
+    "Gn 8:2": "Cerraram-se também as fontes do abismo e as janelas dos céus, e a chuva dos céus deteve-se.",
+    "Gn 8:4": "E a arca repousou no sétimo mês, no dia dezessete do mês, sobre os montes de Ararate.",
+    "Gn 8:5": "E foram as águas indo e minguando até ao décimo mês; no décimo mês, no primeiro dia do mês, apareceram os cumes dos montes."
   }
 }
