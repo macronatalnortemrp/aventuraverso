@@ -9,6 +9,9 @@ import { FAMILIA_NOE } from '../src/world/builders/arca';
 import a1 from '../public/data/days/arca01.json';
 import a2 from '../public/data/days/arca02.json';
 import a3 from '../public/data/days/arca03.json';
+import a4 from '../public/data/days/arca04.json';
+import { BARREL, HAY, INSIDE, INSIDE_ARRIVE, LANTERNS, MANGER, NOE_INSIDE, PED4_SPOT, STAIR_RUN, STAIR_STEPS, STAIR_W, TROUGH, deckY, stair } from '../src/world/valeLayout';
+import { STEP_UP } from '../src/world/colliders';
 import bibleData from '../public/data/content/bible-acf2007.json';
 
 const bible: { verses: Record<string, string> } = bibleData;
@@ -152,5 +155,51 @@ describe('Mundo 2, Missão 3: os animais chegam', () => {
   test('o save guarda a Missão 3 e aceita saves antigos', () => {
     expect(migrate({ v: 8 }).arca03).toBeNull();
     expect(migrate({ v: 9, arca03: { step: 'globe', got: [], ped: [] } }).arca03).toMatchObject({ step: 'globe', got: [0, 1, 2], ped: [] });
+  });
+});
+
+describe('Mundo 2, Missão 4: dentro da arca', () => {
+  test('três andares ligados por escadas de degraus que o personagem sobe andando', () => {
+    expect(deckY(2) - deckY(0)).toBeCloseTo(2 * INSIDE.deckH);
+    expect(INSIDE.deckH / STAIR_STEPS).toBeLessThan(STEP_UP);
+    for (const i of [0, 1]) {
+      const s = stair(i),
+        end = s.x0 + s.dir * STAIR_STEPS * STAIR_RUN;
+      // a escada cabe dentro da arca, encostada na parede norte
+      for (const x of [s.x0, end]) expect(Math.abs(x - INSIDE.x)).toBeLessThanOrEqual(INSIDE.len / 2);
+      expect(s.z - STAIR_W / 2).toBeGreaterThanOrEqual(INSIDE.z - INSIDE.wid / 2);
+    }
+    // as duas escadas ficam em pontas opostas
+    expect(stair(0).dir).toBe(-stair(1).dir);
+  });
+  test('tudo da missão fica dentro da arca e longe das escadas', () => {
+    const inBox = (s: { x: number; z: number }) => Math.abs(s.x - INSIDE.x) < INSIDE.len / 2 - 0.5 && Math.abs(s.z - INSIDE.z) < INSIDE.wid / 2 - 0.5;
+    for (const s of [INSIDE_ARRIVE, BARREL, TROUGH, HAY, MANGER, NOE_INSIDE, PED4_SPOT, ...LANTERNS]) expect(inBox(s)).toBe(true);
+    for (const [s, d] of [[BARREL, 0], [TROUGH, 0], [HAY, 1], [MANGER, 1], [PED4_SPOT, 2], [NOE_INSIDE, 2]] as const) {
+      for (const k of [d - 1, d]) {
+        if (k < 0 || k > 1) continue;
+        const st = stair(k),
+          lo = Math.min(st.x0, st.x0 + st.dir * STAIR_STEPS * STAIR_RUN) - 1,
+          hi = Math.max(st.x0, st.x0 + st.dir * STAIR_STEPS * STAIR_RUN) + 1;
+        expect(s.x > lo && s.x < hi && Math.abs(s.z - st.z) < STAIR_W).toBe(false);
+      }
+    }
+    // o interior fica bem acima do vale
+    expect(INSIDE.y0).toBeGreaterThan(40);
+  });
+  test('mesmo molde de etapas, leituras do arquivo conferido e a Voz é um trecho exato de Gn 7:16', () => {
+    expect(COUNTS.arca04).toEqual({ pieces: 3, ped: 0 });
+    for (const r of Object.values(a4.readings)) {
+      expect(r.keys.length).toBeLessThanOrEqual(2);
+      for (const k of r.keys) expect(bible.verses[k]).toBeTruthy();
+    }
+    expect(norm(bible.verses['Gn 7:16'])).toContain(norm(a4.globe.voice));
+    for (const q of Object.values(a4.questions)) expect(q.answer).toBeLessThan(q.options.length);
+    expect(SPEAKERS[a4.npc.who]).toBe('noe');
+    expect(JSON.stringify(a4, (k, v) => (k.startsWith('_') ? undefined : v))).not.toMatch(/\bCão\b/);
+  });
+  test('o save guarda a Missão 4 e aceita saves antigos', () => {
+    expect(migrate({ v: 9 }).arca04).toBeNull();
+    expect(migrate({ v: 10, arca04: { step: 'pedrito', got: [1], ped: [] } }).arca04).toMatchObject({ step: 'pedrito', got: [0, 1, 2] });
   });
 });

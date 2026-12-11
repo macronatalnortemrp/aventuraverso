@@ -1,0 +1,171 @@
+{
+  "id": "arca04",
+  "title": "Mundo 2, Missão 4: A porta se fecha",
+  "_fontes": "Plano do Mundo 2 aprovado pelo responsável em 11/12/2026. Leituras na ACF (Gn 7:7 e 7:17); a Voz é um trecho exato de Gn 7:16. Palavra da Lei da missão: reverente. O dilúvio é contado com calma: a criança fica dentro da arca e ninguém aparece na água (decisão do responsável, 11/12/2026). Falas são sugestões a revisar com a liderança.",
+  "start": {
+    "who": "Tico",
+    "lines": [
+      "O céu ficou escuro. Está trovejando ao longe!",
+      "Vamos falar com Noé."
+    ],
+    "go": "Noé está do lado da arca. Vamos falar com ele!"
+  },
+  "npc": {
+    "who": "Noé",
+    "name": "Noé",
+    "_revisar": "Gn 7:7 e 7:16 contados para 6 a 9 anos. Palavra da Lei: reverente (calma e respeito diante de Deus).",
+    "hello": [
+      "Chegou a hora. Deus mandou a família entrar na arca.",
+      "Venha conosco! Lá dentro tem muito trabalho: os animais precisam de cuidado."
+    ],
+    "again": [
+      "Água no andar de baixo, feno no segundo andar e as lamparinas lá em cima."
+    ],
+    "after": [
+      "Deus cuida de nós aqui dentro. Podemos ficar em paz."
+    ],
+    "wait": [
+      "Olá! Logo vamos entrar na arca."
+    ]
+  },
+  "goals": {
+    "start": "Fale com Noé, do lado da arca",
+    "skill": "Cuide dos animais na arca",
+    "pedrito": "Ajude o Pedrito lá em cima",
+    "globe": "Fale com Noé, no andar de cima"
+  },
+  "skill": {
+    "intro": [
+      "Vamos entrar na arca!"
+    ],
+    "controls": "Suba e desça pelas escadas de madeira.",
+    "inside": "A arca tem três andares! Comece pela água, aqui embaixo.",
+    "gotWater": "Leve a água até o cocho dos animais.",
+    "needWater": "Primeiro pegue água no barril.",
+    "water": "Água fresquinha para os animais!",
+    "gotHay": "Leve o feno até a manjedoura.",
+    "needHay": "Primeiro pegue feno no monte.",
+    "hay": "Feno para as ovelhas e as cabras!",
+    "lamp": "Uma lamparina acesa! Acenda as outras.",
+    "handsFull": "Suas mãos já estão ocupadas!",
+    "left": [
+      "Falta só uma tarefa!",
+      "Muito bem! Agora o feno, no segundo andar. Suba a escada!"
+    ],
+    "done": [
+      "Os animais têm água, comida e luz. Que arca cuidada!"
+    ],
+    "hint": "Siga a luz. Para mudar de andar, use a escada."
+  },
+  "readings": {
+    "r1": {
+      "ref": "Gênesis 7:7",
+      "keys": [
+        "Gn 7:7"
+      ]
+    },
+    "r2": {
+      "ref": "Gênesis 7:17",
+      "keys": [
+        "Gn 7:17"
+      ],
+      "at": "pedrito"
+    }
+  },
+  "questions": {
+    "q1": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "Quem entrou na arca com Noé?",
+      "options": [
+        "A família dele",
+        "Ninguém",
+        "Os vizinhos"
+      ],
+      "answer": 0,
+      "hint": "Olhe quem está aqui com você na arca!",
+      "explain": "Entraram os filhos de Noé, a mulher dele e as mulheres dos filhos."
+    },
+    "q2": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "O que as águas fizeram com a arca?",
+      "options": [
+        "Levantaram a arca",
+        "Quebraram a arca",
+        "Afundaram a arca"
+      ],
+      "answer": 0,
+      "hint": "Leia de novo o fim do versículo.",
+      "explain": "As águas levantaram a arca, e ela se elevou sobre a terra."
+    }
+  },
+  "pedrito": {
+    "call": [
+      "Ouviu esse trovão? Os bichos ficaram com medo!",
+      "Vamos ler juntos o que a Bíblia conta."
+    ],
+    "after": [
+      "Os animais ficaram calmos. Agora vamos falar com Noé."
+    ],
+    "hint": "O Pedrito chama você no andar de cima!",
+    "title": "Voto",
+    "distractors": [
+      "medo",
+      "correr"
+    ],
+    "lit": "Quando a gente confia em Jesus, o coração fica em paz."
+  },
+  "globe": {
+    "go": "Fale com Noé, no andar de cima!",
+    "voice": "E o Senhor o fechou dentro.",
+    "after": [
+      "Deus mesmo fechou a porta da arca. Todos estão seguros lá dentro!"
+    ],
+    "rain": [
+      "Começou a chover. A água subiu e levantou a arca.",
+      "Mas aqui dentro estamos seguros. Deus cuida de nós!"
+    ]
+  },
+  "rewards": {
+    "badge": "Cuidador da Arca",
+    "badgeNote": "Distintivo do Acampamento (não é uma especialidade oficial).",
+    "lantern": "A porta da arca se fecha e começa a chuva.",
+    "stars": 3
+  },
+  "realMission": {
+    "text": "Antes de dormir, agradeça a Deus porque Ele cuida de você e da sua família.",
+    "adult": "Um adulto confirma que a missão foi feita"
+  },
+  "creation": {
+    "_revisar": "Resumo do fim da missão, em linguagem infantil. Revisar com a liderança.",
+    "recap": {
+      "title": "A porta se fecha",
+      "intro": "O que você fez hoje está em Gênesis 7.",
+      "items": [
+        {
+          "icon": "people",
+          "game": "Você entrou na arca com a família de Noé",
+          "creation": "Noé entrou na arca com os filhos, a mulher e as mulheres dos filhos."
+        },
+        {
+          "icon": "lantern",
+          "game": "Você deu água, feno e luz aos animais",
+          "creation": "Na arca, a família cuidava dos animais."
+        },
+        {
+          "icon": "drop",
+          "game": "Você viu a chuva começar",
+          "creation": "As águas levantaram a arca, e ela se elevou sobre a terra."
+        },
+        {
+          "icon": "heart",
+          "game": "Você acalmou os animais com o Voto",
+          "creation": "Jesus me ajuda a ser reverente e a confiar nEle."
+        }
+      ],
+      "close": "Na próxima missão, Deus se lembra de Noé e a água começa a baixar."
+    }
+  },
+  "doneMsg": "Parabéns! A arca está fechada e a família, segura. O portal para o acampamento fica no sul do vale."
+}
