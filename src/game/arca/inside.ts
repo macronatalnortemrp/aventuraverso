@@ -115,7 +115,7 @@ export abstract class ArcaInsideMission extends DayMission {
     this.ark.group.position.y = 0;
     if (this.inside) {
       this.setInside(false);
-      this.d.place(DOOR.x, DOOR.z + 6, 0);
+      this.d.place(DOOR.x, DOOR.z + 6, Math.PI);
     }
     this.d.daylight.set(0, 0);
     if (flood) this.d.goCamp?.(this.done ? this.content.doneMsg : 'Seu progresso ficou salvo. Para voltar à arca, entre no portal da Arca de Noé.');

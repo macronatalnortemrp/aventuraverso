@@ -625,6 +625,12 @@
  },
  {
   "voice": "narrador",
+  "key": "pegue uma bíblia e leia, com a ajuda de um adulto, gênesis 9:15",
+  "text": "Pegue uma Bíblia e leia, com a ajuda de um adulto, Gênesis 9:15.",
+  "file": "narrador/24a9ad7b.mp3"
+ },
+ {
+  "voice": "narrador",
   "key": "e a arca repousou no sétimo mês, no dia dezessete do mês, sobre os montes de ararate",
   "text": "E a arca repousou no sétimo mês, no dia dezessete do mês, sobre os montes de Ararate.",
   "file": "narrador/270e979b.mp3"
@@ -859,6 +865,12 @@
  },
  {
   "voice": "narrador",
+  "key": "gênesis 8:16",
+  "text": "Gênesis 8:16.",
+  "file": "narrador/60a684fa.mp3"
+ },
+ {
+  "voice": "narrador",
   "key": "dia 5: peixes e aves",
   "text": "Dia 5: Peixes e Aves",
   "file": "narrador/62364f31.mp3"
@@ -895,6 +907,12 @@
  },
  {
   "voice": "narrador",
+  "key": "gênesis 9:15",
+  "text": "Gênesis 9:15.",
+  "file": "narrador/6d2e1f4e.mp3"
+ },
+ {
+  "voice": "narrador",
   "key": "dia",
   "text": "Dia.",
   "file": "narrador/6d5c325e.mp3"
@@ -910,6 +928,12 @@
   "key": "e foi a tarde e a manhã, o dia primeiro",
   "text": "E foi a tarde e a manhã, o dia primeiro.",
   "file": "narrador/757706ef.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "mundo 2, missão 7: o arco-íris",
+  "text": "Mundo 2, Missão 7: O arco-íris",
+  "file": "narrador/763a3094.mp3"
  },
  {
   "voice": "narrador",
@@ -1030,6 +1054,12 @@
   "key": "pegue uma bíblia e leia, com a ajuda de um adulto, gênesis 1:8",
   "text": "Pegue uma Bíblia e leia, com a ajuda de um adulto, Gênesis 1:8.",
   "file": "narrador/9506039f.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "então me lembrarei da minha aliança, que está entre mim e vós, e entre toda a alma vivente de toda a carne; e as águas não se tornarão mais em dilúvio para destruir toda a carne",
+  "text": "Então me lembrarei da minha aliança, que está entre mim e vós, e entre toda a alma vivente de toda a carne; e as águas não se tornarão mais em dilúvio para destruir toda a carne.",
+  "file": "narrador/969f2a38.mp3"
  },
  {
   "voice": "narrador",
@@ -1189,6 +1219,12 @@
  },
  {
   "voice": "narrador",
+  "key": "sai da arca, tu com tua mulher, e teus filhos e as mulheres de teus filhos",
+  "text": "Sai da arca, tu com tua mulher, e teus filhos e as mulheres de teus filhos.",
+  "file": "narrador/bc184312.mp3"
+ },
+ {
+  "voice": "narrador",
   "key": "pegue uma bíblia e leia, com a ajuda de um adulto, gênesis 1:31",
   "text": "Pegue uma Bíblia e leia, com a ajuda de um adulto, Gênesis 1:31.",
   "file": "narrador/be8e4e21.mp3"
@@ -1258,6 +1294,12 @@
   "key": "e havendo deus acabado no dia sétimo a obra que fizera, descansou no sétimo dia de toda a sua obra, que tinha feito",
   "text": "E havendo Deus acabado no dia sétimo a obra que fizera, descansou no sétimo dia de toda a sua obra, que tinha feito.",
   "file": "narrador/c63c0a39.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "pegue uma bíblia e leia, com a ajuda de um adulto, gênesis 8:16",
+  "text": "Pegue uma Bíblia e leia, com a ajuda de um adulto, Gênesis 8:16.",
+  "file": "narrador/c70d546f.mp3"
  },
  {
   "voice": "narrador",
@@ -1417,6 +1459,12 @@
  },
  {
   "voice": "narrador",
+  "key": "o meu arco tenho posto nas nuvens; este será por sinal da aliança entre mim e a terra",
+  "text": "O meu arco tenho posto nas nuvens; este será por sinal da aliança entre mim e a terra.",
+  "file": "narrador/fcded657.mp3"
+ },
+ {
+  "voice": "narrador",
   "key": "mundo 2, missão 5: deus se lembra de noé",
   "text": "Mundo 2, Missão 5: Deus se lembra de Noé",
   "file": "narrador/fde46b3b.mp3"
@@ -1435,6 +1483,12 @@
  },
  {
   "voice": "noe",
+  "key": "e ele sempre cumpre o que promete!",
+  "text": "E Ele sempre cumpre o que promete!",
+  "file": "noe/06103db7.mp3"
+ },
+ {
+  "voice": "noe",
   "key": "pegue a pomba no poleiro e leve até a janela",
   "text": "Pegue a pomba no poleiro e leve até a janela.",
   "file": "noe/15428511.mp3"
@@ -1450,6 +1504,12 @@
   "key": "venha conosco!",
   "text": "Venha conosco!",
   "file": "noe/19a2b6a6.mp3"
+ },
+ {
+  "voice": "noe",
+  "key": "deus falou comigo: chegou a hora de sair da arca!",
+  "text": "Deus falou comigo: chegou a hora de sair da arca!",
+  "file": "noe/1dbb7c76.mp3"
  },
  {
   "voice": "noe",
@@ -1513,6 +1573,12 @@
  },
  {
   "voice": "noe",
+  "key": "e vamos montar um altar de pedras para agradecer a deus",
+  "text": "E vamos montar um altar de pedras para agradecer a Deus.",
+  "file": "noe/4fbd91a1.mp3"
+ },
+ {
+  "voice": "noe",
   "key": "obrigado!",
   "text": "Obrigado!",
   "file": "noe/5285b9d1.mp3"
@@ -1525,6 +1591,18 @@
  },
  {
   "voice": "noe",
+  "key": "nós obedecemos, e deus cuidou de nós",
+  "text": "Nós obedecemos, e Deus cuidou de nós.",
+  "file": "noe/55ed38c9.mp3"
+ },
+ {
+  "voice": "noe",
+  "key": "leve cada casal até o pasto e depois traga pedras para o altar",
+  "text": "Leve cada casal até o pasto e depois traga pedras para o altar.",
+  "file": "noe/5880bde2.mp3"
+ },
+ {
+  "voice": "noe",
   "key": "com o balanço da arca, muita coisa caiu no chão",
   "text": "Com o balanço da arca, muita coisa caiu no chão.",
   "file": "noe/589ee5ba.mp3"
@@ -1534,6 +1612,12 @@
   "key": "você é um ótimo colaborador",
   "text": "Você é um ótimo colaborador.",
   "file": "noe/59344116.mp3"
+ },
+ {
+  "voice": "noe",
+  "key": "logo vamos sair da arca",
+  "text": "Logo vamos sair da arca.",
+  "file": "noe/68fc501f.mp3"
  },
  {
   "voice": "noe",
@@ -1552,6 +1636,12 @@
   "key": "logo, logo vamos terminar a arca",
   "text": "Logo, logo vamos terminar a arca.",
   "file": "noe/74de0e15.mp3"
+ },
+ {
+  "voice": "noe",
+  "key": "deus deu muitas chances às pessoas, mas elas não quiseram mudar",
+  "text": "Deus deu muitas chances às pessoas, mas elas não quiseram mudar.",
+  "file": "noe/775c616b.mp3"
  },
  {
   "voice": "noe",
@@ -1600,6 +1690,12 @@
   "key": "primeiro vou soltar um corvo",
   "text": "Primeiro vou soltar um corvo.",
   "file": "noe/8843f912.mp3"
+ },
+ {
+  "voice": "noe",
+  "key": "abra a porta lá embaixo",
+  "text": "Abra a porta lá embaixo.",
+  "file": "noe/8b866fc8.mp3"
  },
  {
   "voice": "noe",
@@ -1672,6 +1768,12 @@
   "key": "tem coisas caídas nos três andares",
   "text": "Tem coisas caídas nos três andares.",
   "file": "noe/b7f12c8b.mp3"
+ },
+ {
+  "voice": "noe",
+  "key": "depois, leve os animais até os pastos",
+  "text": "Depois, leve os animais até os pastos.",
+  "file": "noe/b93cc563.mp3"
  },
  {
   "voice": "noe",
@@ -1813,9 +1915,21 @@
  },
  {
   "voice": "pedrito",
+  "key": "está tão bonito depois da chuva",
+  "text": "Está tão bonito depois da chuva.",
+  "file": "pedrito/19646724.mp3"
+ },
+ {
+  "voice": "pedrito",
   "key": "os bichos ficaram com medo!",
   "text": "Os bichos ficaram com medo!",
   "file": "pedrito/1f9b2f50.mp3"
+ },
+ {
+  "voice": "pedrito",
+  "key": "#8e24aa",
+  "text": "#8e24aa",
+  "file": "pedrito/22492c88.mp3"
  },
  {
   "voice": "pedrito",
@@ -2017,6 +2131,12 @@
  },
  {
   "voice": "pedrito",
+  "key": "#fb8c00",
+  "text": "#fb8c00",
+  "file": "pedrito/6abab8f2.mp3"
+ },
+ {
+  "voice": "pedrito",
   "key": "sábado",
   "text": "sábado",
   "file": "pedrito/6d7f0a2a.mp3"
@@ -2038,6 +2158,12 @@
   "key": "agora eu lembro tudo!",
   "text": "Agora eu lembro tudo!",
   "file": "pedrito/6fa7c832.mp3"
+ },
+ {
+  "voice": "pedrito",
+  "key": "olhe o céu!",
+  "text": "Olhe o céu!",
+  "file": "pedrito/701e7eeb.mp3"
  },
  {
   "voice": "pedrito",
@@ -2101,9 +2227,21 @@
  },
  {
   "voice": "pedrito",
+  "key": "#e53935",
+  "text": "#e53935",
+  "file": "pedrito/830a5611.mp3"
+ },
+ {
+  "voice": "pedrito",
   "key": "ela é mais comprida que um campo de futebol!",
   "text": "Ela é mais comprida que um campo de futebol!",
   "file": "pedrito/8402d792.mp3"
+ },
+ {
+  "voice": "pedrito",
+  "key": "que promessa linda!",
+  "text": "Que promessa linda!",
+  "file": "pedrito/84b2a3de.mp3"
  },
  {
   "voice": "pedrito",
@@ -2161,6 +2299,12 @@
  },
  {
   "voice": "pedrito",
+  "key": "#43a047",
+  "text": "#43a047",
+  "file": "pedrito/99fbcb06.mp3"
+ },
+ {
+  "voice": "pedrito",
   "key": "toque nele para marcar",
   "text": "Toque nele para marcar.",
   "file": "pedrito/9a5c0b66.mp3"
@@ -2170,6 +2314,12 @@
   "key": "quatro aves!",
   "text": "Quatro aves!",
   "file": "pedrito/9bf09ac4.mp3"
+ },
+ {
+  "voice": "pedrito",
+  "key": "vamos falar com noé, lá no altar",
+  "text": "Vamos falar com Noé, lá no altar.",
+  "file": "pedrito/9eef9bab.mp3"
  },
  {
   "voice": "pedrito",
@@ -2323,6 +2473,12 @@
  },
  {
   "voice": "pedrito",
+  "key": "#3949ab",
+  "text": "#3949ab",
+  "file": "pedrito/cbfa5ac7.mp3"
+ },
+ {
+  "voice": "pedrito",
   "key": "a água está baixando!",
   "text": "A água está baixando!",
   "file": "pedrito/d17a6c99.mp3"
@@ -2344,6 +2500,12 @@
   "key": "sopre mais para achar os outros",
   "text": "Sopre mais para achar os outros.",
   "file": "pedrito/d88f7594.mp3"
+ },
+ {
+  "voice": "pedrito",
+  "key": "ajude o pedrito no campo",
+  "text": "Ajude o Pedrito no campo",
+  "file": "pedrito/d98d9f40.mp3"
  },
  {
   "voice": "pedrito",
@@ -2371,6 +2533,12 @@
  },
  {
   "voice": "pedrito",
+  "key": "#1e88e5",
+  "text": "#1e88e5",
+  "file": "pedrito/ea05e723.mp3"
+ },
+ {
+  "voice": "pedrito",
   "key": "a água ainda cobre tudo",
   "text": "A água ainda cobre tudo.",
   "file": "pedrito/ec891d7b.mp3"
@@ -2389,6 +2557,12 @@
  },
  {
   "voice": "pedrito",
+  "key": "#fdd835",
+  "text": "#fdd835",
+  "file": "pedrito/f152470d.mp3"
+ },
+ {
+  "voice": "pedrito",
   "key": "que lenço é esse?",
   "text": "Que lenço é esse?",
   "file": "pedrito/f85aa740.mp3"
@@ -2398,6 +2572,12 @@
   "key": "uma arara-azul!",
   "text": "Uma arara-azul!",
   "file": "pedrito/fc34cebc.mp3"
+ },
+ {
+  "voice": "pedrito",
+  "key": "toque nas cores, de fora para dentro do arco",
+  "text": "Toque nas cores, de fora para dentro do arco.",
+  "file": "pedrito/fd3e712f.mp3"
  },
  {
   "voice": "sol",
@@ -2638,6 +2818,18 @@
   "key": "encha o regador no poço!",
   "text": "Encha o regador no poço!",
   "file": "tico/00528b71.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "dormir na arca",
+  "text": "Dormir na arca",
+  "file": "tico/0064b8f7.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "agora o próximo casal",
+  "text": "Agora o próximo casal.",
+  "file": "tico/01298c0d.mp3"
  },
  {
   "voice": "tico",
@@ -2983,6 +3175,12 @@
  },
  {
   "voice": "tico",
+  "key": "agora o altar: traga as pedras, uma de cada vez",
+  "text": "Agora o altar: traga as pedras, uma de cada vez.",
+  "file": "tico/0f669515.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "siga a trilha de faíscas!",
   "text": "Siga a trilha de faíscas!",
   "file": "tico/0ff6e1a9.mp3"
@@ -3058,6 +3256,12 @@
   "key": "você achou a sexta página do livro dos sete dias!",
   "text": "Você achou a sexta página do Livro dos Sete Dias!",
   "file": "tico/137788fc.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "saia da arca e ajude noé",
+  "text": "Saia da arca e ajude Noé",
+  "file": "tico/1462aeac.mp3"
  },
  {
   "voice": "tico",
@@ -3223,6 +3427,12 @@
  },
  {
   "voice": "tico",
+  "key": "você terminou o mundo 2!",
+  "text": "Você terminou o Mundo 2!",
+  "file": "tico/1a65746c.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "primeiro pegue comida com a família, perto das tendas",
   "text": "Primeiro pegue comida com a família, perto das tendas.",
   "file": "tico/1b105b0c.mp3"
@@ -3316,6 +3526,12 @@
   "key": "pães guardados!",
   "text": "Pães guardados!",
   "file": "tico/202662ca.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "as águas não se tornarão mais em dilúvio para destruir toda a carne",
+  "text": "As águas não se tornarão mais em dilúvio para destruir toda a carne.",
+  "file": "tico/203cca10.mp3"
  },
  {
   "voice": "tico",
@@ -3427,9 +3643,21 @@
  },
  {
   "voice": "tico",
+  "key": "fazer outra arca",
+  "text": "Fazer outra arca",
+  "file": "tico/23aaf94e.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "a arca está pronta",
   "text": "A arca está pronta.",
   "file": "tico/243bc1cb.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "o arco-íris",
+  "text": "O arco-íris",
+  "file": "tico/248c839e.mp3"
  },
  {
   "voice": "tico",
@@ -3442,6 +3670,12 @@
   "key": "fale com a capitã marina na praia",
   "text": "Fale com a Capitã Marina na praia",
   "file": "tico/254e50fa.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "desça as escadas até a porta da arca",
+  "text": "Desça as escadas até a porta da arca.",
+  "file": "tico/256532ab.mp3"
  },
  {
   "voice": "tico",
@@ -3604,6 +3838,12 @@
   "key": "entre o telhado e a parede ficou a janela, para entrar luz e ar",
   "text": "Entre o telhado e a parede ficou a janela, para entrar luz e ar.",
   "file": "tico/2b88a96e.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "a terra secou!",
+  "text": "A terra secou!",
+  "file": "tico/2bbbe6eb.mp3"
  },
  {
   "voice": "tico",
@@ -3781,6 +4021,12 @@
  },
  {
   "voice": "tico",
+  "key": "o pedrito chama você no campo!",
+  "text": "O Pedrito chama você no campo!",
+  "file": "tico/3538fc56.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "deus chamou a expansão de céus",
   "text": "Deus chamou a expansão de Céus.",
   "file": "tico/354d344b.mp3"
@@ -3919,6 +4165,12 @@
  },
  {
   "voice": "tico",
+  "key": "deus cuidou de noé e cuida de você também",
+  "text": "Deus cuidou de Noé e cuida de você também.",
+  "file": "tico/3b7db2f1.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "o lampião acendeu com \"haja luz\"",
   "text": "O lampião acendeu com \"Haja luz\"",
   "file": "tico/3ba0dedb.mp3"
@@ -3949,6 +4201,12 @@
  },
  {
   "voice": "tico",
+  "key": "você terminou o mundo 2: a arca de noé",
+  "text": "Você terminou o Mundo 2: a Arca de Noé.",
+  "file": "tico/3cf383ea.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "primeiro, termine o desafio da ilha!",
   "text": "Primeiro, termine o desafio da ilha!",
   "file": "tico/3d0b5df1.mp3"
@@ -3964,6 +4222,12 @@
   "key": "feio",
   "text": "Feio",
   "file": "tico/3dc59475.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "todos os animais saíram da arca",
+  "text": "Todos os animais saíram da arca.",
+  "file": "tico/3e1a5938.mp3"
  },
  {
   "voice": "tico",
@@ -4177,6 +4441,12 @@
  },
  {
   "voice": "tico",
+  "key": "o que deus prometeu?",
+  "text": "O que Deus prometeu?",
+  "file": "tico/46d26bd9.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "as janelas dos céus se fecharam, e a chuva parou",
   "text": "As janelas dos céus se fecharam, e a chuva parou.",
   "file": "tico/4703bedb.mp3"
@@ -4330,6 +4600,12 @@
   "key": "feno para as ovelhas e as cabras!",
   "text": "Feno para as ovelhas e as cabras!",
   "file": "tico/4eb8f14a.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "construir outra arca",
+  "text": "Construir outra arca",
+  "file": "tico/4ec90e83.mp3"
  },
  {
   "voice": "tico",
@@ -4501,6 +4777,12 @@
  },
  {
   "voice": "tico",
+  "key": "deus deu chances a todos",
+  "text": "Deus deu chances a todos.",
+  "file": "tico/58c52cb2.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "deus juntou as águas num lugar e apareceu a porção seca",
   "text": "Deus juntou as águas num lugar e apareceu a porção seca.",
   "file": "tico/597e0324.mp3"
@@ -4510,6 +4792,12 @@
   "key": "está trovejando ao longe!",
   "text": "Está trovejando ao longe!",
   "file": "tico/5989451b.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "não mandar mais dilúvio",
+  "text": "Não mandar mais dilúvio",
+  "file": "tico/598a864a.mp3"
  },
  {
   "voice": "tico",
@@ -4675,6 +4963,12 @@
  },
  {
   "voice": "tico",
+  "key": "eles andam atrás de você!",
+  "text": "Eles andam atrás de você!",
+  "file": "tico/61fe9ea7.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "bem-vindo de volta ao acampamento!",
   "text": "Bem-vindo de volta ao acampamento!",
   "file": "tico/621d28f3.mp3"
@@ -4747,6 +5041,12 @@
  },
  {
   "voice": "tico",
+  "key": "leve cada casal até o pasto",
+  "text": "Leve cada casal até o pasto.",
+  "file": "tico/644268c5.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "bem-vinda e bem-vindo ao acampamento do livro aberto!",
   "text": "Bem-vinda e bem-vindo ao Acampamento do Livro Aberto!",
   "file": "tico/647690d2.mp3"
@@ -4774,6 +5074,12 @@
   "key": "fale com a dona flora na horta",
   "text": "Fale com a Dona Flora na horta",
   "file": "tico/65b00cf9.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "os animais estão saindo!",
+  "text": "Os animais estão saindo!",
+  "file": "tico/65c81bb9.mp3"
  },
  {
   "voice": "tico",
@@ -4906,6 +5212,12 @@
   "key": "antes de começar, vou mostrar os botões e os movimentos",
   "text": "Antes de começar, vou mostrar os botões e os movimentos.",
   "file": "tico/6ca63290.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "a porta fica no andar de baixo",
+  "text": "A porta fica no andar de baixo.",
+  "file": "tico/6d1b21a7.mp3"
  },
  {
   "voice": "tico",
@@ -5080,6 +5392,12 @@
   "key": "o globo acendeu!",
   "text": "O Globo acendeu!",
   "file": "tico/75e3390c.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "guardião da promessa",
+  "text": "Guardião da Promessa",
+  "file": "tico/76470dc9.mp3"
  },
  {
   "voice": "tico",
@@ -5503,6 +5821,18 @@
  },
  {
   "voice": "tico",
+  "key": "fale com noé, perto do altar",
+  "text": "Fale com Noé, perto do altar",
+  "file": "tico/857e584a.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "chover todo dia",
+  "text": "Chover todo dia",
+  "file": "tico/85870f85.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "o pedrito chama você perto da porta da arca!",
   "text": "O Pedrito chama você perto da porta da arca!",
   "file": "tico/85a49f66.mp3"
@@ -5629,6 +5959,12 @@
  },
  {
   "voice": "tico",
+  "key": "toda vez que você vir um arco-íris, lembre: deus cumpre o que promete",
+  "text": "Toda vez que você vir um arco-íris, lembre: Deus cumpre o que promete.",
+  "file": "tico/88e331dc.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "na arca, a família cuidava dos animais",
   "text": "Na arca, a família cuidava dos animais.",
   "file": "tico/88ee543b.mp3"
@@ -5650,6 +5986,18 @@
   "key": "não era só bom",
   "text": "Não era só bom...",
   "file": "tico/89bd1976.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "leve a pedra até o altar",
+  "text": "Leve a pedra até o altar.",
+  "file": "tico/89dc249c.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "as cores do arco-íris",
+  "text": "As cores do arco-íris",
+  "file": "tico/89dfe59e.mp3"
  },
  {
   "voice": "tico",
@@ -5749,6 +6097,12 @@
  },
  {
   "voice": "tico",
+  "key": "desça as escadas!",
+  "text": "Desça as escadas!",
+  "file": "tico/8f0b047b.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "a pomba não voltou mais",
   "text": "A pomba não voltou mais.",
   "file": "tico/8f0be621.mp3"
@@ -5800,6 +6154,12 @@
   "key": "só deus cria a luz de verdade",
   "text": "Só Deus cria a luz de verdade.",
   "file": "tico/90c7abf6.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "fale com noé, perto do altar!",
+  "text": "Fale com Noé, perto do altar!",
+  "file": "tico/90e53071.mp3"
  },
  {
   "voice": "tico",
@@ -5920,6 +6280,12 @@
   "key": "noé e a família obedeceram, e deus prometeu salvá-los na arca",
   "text": "Noé e a família obedeceram, e Deus prometeu salvá-los na arca.",
   "file": "tico/97c6f20b.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "você abriu a porta da arca",
+  "text": "Você abriu a porta da arca",
+  "file": "tico/98145cd8.mp3"
  },
  {
   "voice": "tico",
@@ -6163,6 +6529,12 @@
  },
  {
   "voice": "tico",
+  "key": "sair da arca",
+  "text": "Sair da arca",
+  "file": "tico/a56572cd.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "pense mais um pouquinho e tente de novo",
   "text": "Pense mais um pouquinho e tente de novo.",
   "file": "tico/a585fe2d.mp3"
@@ -6184,6 +6556,12 @@
   "key": "de dois em dois",
   "text": "De dois em dois",
   "file": "tico/a6682e27.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "mais uma pedra!",
+  "text": "Mais uma pedra!",
+  "file": "tico/a6e2ed72.mp3"
  },
  {
   "voice": "tico",
@@ -6268,6 +6646,12 @@
   "key": "falta só uma!",
   "text": "Falta só uma!",
   "file": "tico/a90260d2.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "você viu o arco-íris no céu",
+  "text": "Você viu o arco-íris no céu",
+  "file": "tico/a9054774.mp3"
  },
  {
   "voice": "tico",
@@ -6460,6 +6844,12 @@
   "key": "pegue o balde de betume na panela, perto da ponta da arca",
   "text": "Pegue o balde de betume na panela, perto da ponta da arca.",
   "file": "tico/b240c825.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "noé e a família obedeceram e foram salvos",
+  "text": "Noé e a família obedeceram e foram salvos.",
+  "file": "tico/b2ac6e2c.mp3"
  },
  {
   "voice": "tico",
@@ -6715,6 +7105,12 @@
  },
  {
   "voice": "tico",
+  "key": "você levou os animais aos pastos",
+  "text": "Você levou os animais aos pastos",
+  "file": "tico/bd1b115e.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "falta só um andar!",
   "text": "Falta só um andar!",
   "file": "tico/bd7cc5f1.mp3"
@@ -6835,6 +7231,12 @@
  },
  {
   "voice": "tico",
+  "key": "será que já podemos sair?",
+  "text": "Será que já podemos sair?",
+  "file": "tico/c4158f46.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "não dá para ver o céu",
   "text": "Não dá para ver o céu.",
   "file": "tico/c42f52cc.mp3"
@@ -6853,6 +7255,12 @@
  },
  {
   "voice": "tico",
+  "key": "deus mandou noé e a família saírem da arca",
+  "text": "Deus mandou Noé e a família saírem da arca.",
+  "file": "tico/c4be575f.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "erva que dá semente e frutas com semente",
   "text": "Erva que dá semente e frutas com semente",
   "file": "tico/c4c2aafd.mp3"
@@ -6862,6 +7270,12 @@
   "key": "cinquenta côvados de largura!",
   "text": "Cinquenta côvados de largura!",
   "file": "tico/c4d56d88.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "os animais estão nos pastos e o altar está pronto",
+  "text": "Os animais estão nos pastos e o altar está pronto.",
+  "file": "tico/c5303163.mp3"
  },
  {
   "voice": "tico",
@@ -6877,6 +7291,12 @@
  },
  {
   "voice": "tico",
+  "key": "olhe lá no céu!",
+  "text": "Olhe lá no céu!",
+  "file": "tico/c7214adc.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "o quadro da lei acendeu",
   "text": "O Quadro da Lei acendeu",
   "file": "tico/c73f5fab.mp3"
@@ -6886,6 +7306,12 @@
   "key": "leve a pomba até a janela, com cuidado",
   "text": "Leve a pomba até a janela, com cuidado.",
   "file": "tico/c745e5c6.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "o que você fez hoje está em gênesis 8 e 9",
+  "text": "O que você fez hoje está em Gênesis 8 e 9.",
+  "file": "tico/c745f26b.mp3"
  },
  {
   "voice": "tico",
@@ -7117,9 +7543,21 @@
  },
  {
   "voice": "tico",
+  "key": "conte para alguém da sua família a história de noé e da promessa do arco-íris",
+  "text": "Conte para alguém da sua família a história de Noé e da promessa do arco-íris.",
+  "file": "tico/d08b4700.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "vaga-lume",
   "text": "Vaga-lume",
   "file": "tico/d0cc15cd.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "vamos sair da arca!",
+  "text": "Vamos sair da arca!",
+  "file": "tico/d0d7629a.mp3"
  },
  {
   "voice": "tico",
@@ -7537,6 +7975,12 @@
  },
  {
   "voice": "tico",
+  "key": "você ajudou a montar o altar",
+  "text": "Você ajudou a montar o altar",
+  "file": "tico/e47b125d.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "você pegou uma tábua!",
   "text": "Você pegou uma tábua!",
   "file": "tico/e5abe839.mp3"
@@ -7669,6 +8113,12 @@
  },
  {
   "voice": "tico",
+  "key": "e deus prometeu: nunca mais um dilúvio vai cobrir a terra",
+  "text": "E Deus prometeu: nunca mais um dilúvio vai cobrir a terra.",
+  "file": "tico/eb0f23d9.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "a e depois b: pulo alto (andando, vira mergulho no ar)",
   "text": "A e depois B: pulo alto (andando, vira mergulho no ar).",
   "file": "tico/eb792ac5.mp3"
@@ -7684,6 +8134,18 @@
   "key": "você foi calmo com os animais",
   "text": "Você foi calmo com os animais",
   "file": "tico/ebb4fa1d.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "jesus me ajuda a ser reverente",
+  "text": "Jesus me ajuda a ser reverente.",
+  "file": "tico/ec0f81a6.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "ele cumpre o que promete!",
+  "text": "Ele cumpre o que promete!",
+  "file": "tico/ec46a0d5.mp3"
  },
  {
   "voice": "tico",
@@ -7807,6 +8269,12 @@
  },
  {
   "voice": "tico",
+  "key": "noé fez um altar para agradecer a deus",
+  "text": "Noé fez um altar para agradecer a Deus.",
+  "file": "tico/f2f0145f.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "foi o terceiro dia",
   "text": "Foi o terceiro dia.",
   "file": "tico/f308fa02.mp3"
@@ -7861,9 +8329,21 @@
  },
  {
   "voice": "tico",
+  "key": "o arco-íris brilha no céu do vale",
+  "text": "O arco-íris brilha no céu do vale.",
+  "file": "tico/f41f0481.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "de ouro",
   "text": "De ouro",
   "file": "tico/f4587582.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "o arco-íris é o sinal da promessa de deus",
+  "text": "O arco-íris é o sinal da promessa de Deus.",
+  "file": "tico/f458dd9a.mp3"
  },
  {
   "voice": "tico",
@@ -7894,6 +8374,18 @@
   "key": "feijão",
   "text": "Feijão",
   "file": "tico/f5e078c0.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "o que deus mandou noé fazer?",
+  "text": "O que Deus mandou Noé fazer?",
+  "file": "tico/f5fb0682.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "deus disse: sai da arca, tu com tua mulher, teus filhos e as mulheres de teus filhos",
+  "text": "Deus disse: sai da arca, tu com tua mulher, teus filhos e as mulheres de teus filhos.",
+  "file": "tico/f6027032.mp3"
  },
  {
   "voice": "tico",
