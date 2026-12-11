@@ -5,7 +5,7 @@ import { Fx, Sparkles } from './fx';
 import { plate } from './textures';
 import { H, LEDGE, VALE, VALE_E, WY, creekZ, ellD } from './terrain';
 import { Kit, WOOD, WOOD_DARK, bush, rock, tree } from './builders/props';
-import { ARK, ARK_ROWS, CREEK_STONES, HOME, LEDGE_STEPS, SCAFFOLD, STACKS, STAKES, VALE_PORTAL, hullTop } from './valeLayout';
+import { ARK, ARK_ROWS, BUCKET, COVADO, CREEK_STONES, DOOR, DOOR_PICK, HOME, LEDGE_STEPS, PITCH_SEGS, ROOF_EAVE, SCAFFOLD, STACKS, STAKES, VALE_PORTAL, hullTop } from './valeLayout';
 import { MOBILE, uTime } from '../engine/gfx';
 import { rnd, rr, setSeed, sm } from '../engine/math';
 
@@ -30,6 +30,21 @@ export interface Vale {
   setStack(i: number, full: boolean): void;
   /** tábua que a criança carrega acima da cabeça */
   plank: THREE.Group;
+  /* Missão 2 */
+  /** faixa i do lado sul coberta de betume (0 a 1, de baixo para cima) */
+  pitchSeg(i: number, k: number): void;
+  /** o casco todo betumado (0 a 1: a madeira escurece e as faixas somem) */
+  setPitch(k: number): void;
+  /** porta no lado da arca (0 = sem porta, 1 = no lugar) */
+  setDoor(k: number): void;
+  /** porta pronta esperando na oficina */
+  setDoorPile(on: boolean): void;
+  /** telhado com a janela de um côvado (0 = sem, 1 = no lugar) */
+  setRoof(k: number): void;
+  /** o que a criança carrega: o balde de betume, a porta e as comidas (feno, frutas, pão) */
+  bucket: THREE.Group;
+  door: THREE.Group;
+  food: THREE.Group[];
   update(dt: number, t: number): void;
 }
 
@@ -345,11 +360,159 @@ export function buildVale(scene: THREE.Scene, fx: Fx, col: Colliders): Vale {
     B.box(s, rr(6, 12), s, i % 2 ? 0x6f9a52 : 0x7fa85a, x, H(x, z) + 2, z, { r: 2, ry: rnd() });
   }
 
+  /* ---------- Missão 2: betume, porta, telhado com a janela e o que a criança carrega ---------- */
+  const PITCH = 0x3b2b1f,
+    wallH = hullTop(ARK_ROWS) - 0.8,
+    pitchMat = new THREE.MeshStandardMaterial({ color: PITCH, roughness: 0.35, metalness: 0.05 });
+  // faixas de betume no lado sul: a origem fica embaixo, para "pintar" de baixo para cima
+  const segs = PITCH_SEGS.map((sg) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(sg.len + 0.05, wallH, 0.08).translate(0, wallH / 2, 0), pitchMat);
+    m.position.set(sg.x, 0.8, az + W / 2 + 0.3);
+    m.visible = false;
+    group.add(m);
+    return m;
+  });
+  // panela de betume no fogo, perto da proa
+  {
+    const { x, z } = BUCKET,
+      y = H(x, z);
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2;
+      B.box(0.5, 0.35, 0.5, 0x9b968c, x + Math.cos(a) * 1.1, y + 0.18, z + Math.sin(a) * 1.1, { r: 0.12, ry: a });
+    }
+    B.box(1.3, 0.9, 1.3, 0x2b2622, x, y + 0.75, z, { r: 0.3 });
+    B.box(1.05, 0.06, 1.05, PITCH, x, y + 1.21, z, { r: 0.2 });
+    GLOW.box(0.7, 0.3, 0.7, 0xff8a2a, x, y + 0.2, z);
+    col.solid(x, z, 1.4, 1.4, y + 1.2);
+  }
+  const bucket = new THREE.Group();
+  {
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.34, 0.6, 10), new THREE.MeshStandardMaterial({ color: 0x6b4426, roughness: 0.8 }));
+    b.position.y = 0.5;
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.04, 10), pitchMat);
+    top.position.y = 0.79;
+    const brush = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.9, 0.1), new THREE.MeshStandardMaterial({ color: 0xc8955a }));
+    brush.position.set(0.15, 0.95, 0);
+    brush.rotation.z = -0.35;
+    bucket.add(b, top, brush);
+    bucket.visible = false;
+    group.add(bucket);
+  }
+  // a porta: no lado sul, encostada no casco, e a cópia que espera na oficina e a que a criança carrega
+  const doorPanel = (parent: THREE.Object3D, s = 1) => {
+    const wood = new THREE.MeshStandardMaterial({ color: 0x8a5a32, roughness: 0.8 }),
+      dark = new THREE.MeshStandardMaterial({ color: 0x5e3d22, roughness: 0.8 });
+    const p = new THREE.Mesh(new THREE.BoxGeometry(3 * s, 3.8 * s, 0.25), wood);
+    p.position.y = 1.9 * s;
+    p.castShadow = true;
+    parent.add(p);
+    for (const yy of [0.9, 2.9]) {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(3.05 * s, 0.3 * s, 0.32), dark);
+      b.position.y = yy * s;
+      parent.add(b);
+    }
+    const diag = new THREE.Mesh(new THREE.BoxGeometry(0.28 * s, 2.3 * s, 0.31), dark);
+    diag.position.y = 1.9 * s;
+    diag.rotation.z = 0.55;
+    parent.add(diag);
+  };
+  const doorG = new THREE.Group();
+  doorG.position.set(DOOR.x, 0, az + W / 2 + 0.45);
+  {
+    const frame = new THREE.MeshStandardMaterial({ color: 0x4a301b, roughness: 0.8 });
+    for (const dx of [-1.7, 1.7]) {
+      const f = new THREE.Mesh(new THREE.BoxGeometry(0.4, 4.4, 0.3), frame);
+      f.position.set(dx, 2.2, -0.05);
+      doorG.add(f);
+    }
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.4, 0.3), frame);
+    lintel.position.set(0, 4.3, -0.05);
+    doorG.add(lintel);
+    doorPanel(doorG);
+  }
+  doorG.visible = false;
+  group.add(doorG);
+  const doorPile = new THREE.Group();
+  doorPile.position.set(DOOR_PICK.x, H(DOOR_PICK.x, DOOR_PICK.z), DOOR_PICK.z);
+  {
+    const lean = new THREE.Group();
+    lean.rotation.x = -0.2;
+    lean.position.z = 0.4;
+    doorPanel(lean);
+    doorPile.add(lean);
+    B.box(3.6, 0.3, 0.6, WOOD_DARK, DOOR_PICK.x, H(DOOR_PICK.x, DOOR_PICK.z) + 0.15, DOOR_PICK.z + 0.7, { r: 0.05 });
+  }
+  group.add(doorPile);
+  const door = new THREE.Group();
+  {
+    const g = new THREE.Group();
+    g.rotation.x = -Math.PI / 2; // deitada sobre a cabeça
+    g.position.set(0, 0.5, 0.95);
+    doorPanel(g, 0.55);
+    door.add(g);
+    door.visible = false;
+    group.add(door);
+  }
+  // telhado: duas águas sobre colunas; o vão de um côvado entre a parede e o telhado é a janela (luz de lamparina por dentro)
+  const roof = new THREE.Group();
+  roof.position.set(ax, 0, az);
+  {
+    const RB = new Batch(),
+      slope = 0.24,
+      half = W / 2 + 1.2,
+      rise = Math.sin(slope) * half;
+    for (const s of [-1, 1]) RB.box(L - 1, 0.32, half + 0.4, s > 0 ? 0x7a5232 : 0x6f4a2c, 0, ROOF_EAVE + rise / 2 + 0.16, s * (half / 2 - 0.1), { rx: s * slope, r: 0.05 });
+    RB.box(L - 0.6, 0.4, 0.6, 0x5e3d22, 0, ROOF_EAVE + rise + 0.3, 0, { r: 0.08 });
+    for (let i = 0; i <= 15; i++) {
+      const x = -L / 2 + 3 + ((L - 6) * i) / 15;
+      for (const s of [-1, 1]) RB.box(0.4, COVADO + 0.1, 0.4, 0x4a301b, x, ARK.hgt + COVADO / 2, (s * W) / 2);
+    }
+    for (const e of [-1, 1]) RB.box(0.4, COVADO + 0.1, W - 2, 0x4a301b, (e * (L - 1)) / 2, ARK.hgt + COVADO / 2, 0);
+    RB.mesh(roof, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }));
+    const lamp = new THREE.Mesh(new THREE.BoxGeometry(L - 1.4, 0.75, W + 0.1), new THREE.MeshBasicMaterial({ color: 0xffe08a }));
+    lamp.position.y = ARK.hgt + 0.375; // a luz aparece no vão entre a parede e a beirada do telhado
+    roof.add(lamp);
+  }
+  roof.visible = false;
+  group.add(roof);
+  // comidas que a criança leva para a arca (Gn 6:21): feno, cesto de frutas e cesto de pães
+  const food = [0, 1, 2].map((i) => {
+    const g = new THREE.Group(),
+      straw = new THREE.MeshStandardMaterial({ color: 0xe8c35a, roughness: 0.9 }),
+      basket = new THREE.MeshStandardMaterial({ color: 0xa8743f, roughness: 0.9 });
+    if (i === 0) {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.7, 0.8), straw);
+      b.position.y = 0.55;
+      const t = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.08, 0.82), new THREE.MeshStandardMaterial({ color: 0x8a6238 }));
+      t.position.y = 0.55;
+      g.add(b, t);
+    } else {
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.42, 0.45, 10), basket);
+      b.position.y = 0.42;
+      g.add(b);
+      const cols = i === 1 ? [0xd9534f, 0xf2b134, 0x8fbf4a, 0xb45bd6] : [0xd9a45a, 0xc8894a, 0xe0b878, 0xd9a45a];
+      cols.forEach((c, k) => {
+        const f = new THREE.Mesh(i === 1 ? new THREE.SphereGeometry(0.2, 8, 6) : new THREE.BoxGeometry(0.42, 0.2, 0.26), new THREE.MeshStandardMaterial({ color: c, roughness: 0.7 }));
+        f.position.set(Math.cos(k * 1.6) * 0.22, 0.72, Math.sin(k * 1.6) * 0.22);
+        g.add(f);
+      });
+    }
+    g.visible = false;
+    group.add(g);
+    return g;
+  });
+
   const portal = buildPortal(B, col, fx, group);
   B.mesh(group, staticMaterial());
   GLOW.mesh(group, new THREE.MeshBasicMaterial({ vertexColors: true }), false);
 
   const rowMats = rows.map((r) => r.mesh.material as THREE.MeshStandardMaterial);
+  const WOODC = new THREE.Color(0xffffff),
+    PITCHC = new THREE.Color(0x5a4636);
+  // o casco é um bloco só: com o telhado, a criança anda por cima dele
+  let rowsN = 0,
+    roofOn = false;
+  const top = () => (hull.top = roofOn ? ROOF_EAVE + 0.5 : hullTop(rowsN));
   return {
     group,
     terrain,
@@ -362,7 +525,8 @@ export function buildVale(scene: THREE.Scene, fx: Fx, col: Colliders): Vale {
         r.g.scale.y = 1;
         r.g.position.y = 0;
       });
-      hull.top = hullTop(n);
+      rowsN = n;
+      top();
     },
     growRow(i, k) {
       const r = rows[i];
@@ -371,13 +535,46 @@ export function buildVale(scene: THREE.Scene, fx: Fx, col: Colliders): Vale {
       // a fileira sobe do chão até o lugar, com um pulinho no fim
       const e = 1 - Math.pow(1 - k, 3);
       r.g.position.y = (1 - e) * -hullTop(i + 1) + Math.sin(k * Math.PI) * 0.4;
-      if (k >= 1) hull.top = Math.max(hull.top, hullTop(i + 1));
+      if (k >= 1) {
+        rowsN = Math.max(rowsN, i + 1);
+        top();
+      }
     },
     glow(k) {
       for (const m of rowMats) m.emissiveIntensity = k * 0.6;
     },
     setStack(i, full) {
       if (piles[i]) piles[i].visible = full;
+    },
+    bucket,
+    door,
+    food,
+    pitchSeg(i, k) {
+      const m = segs[i];
+      if (!m) return;
+      m.visible = k > 0;
+      m.scale.y = Math.max(0.001, k);
+    },
+    setPitch(k) {
+      for (const m of rowMats) m.color.copy(WOODC).lerp(PITCHC, k);
+      if (k >= 1) segs.forEach((m) => (m.visible = false));
+      else if (k <= 0) segs.forEach((m) => (m.visible = false));
+    },
+    setDoor(k) {
+      doorG.visible = k > 0;
+      const e = 1 - Math.pow(1 - k, 3);
+      doorG.position.z = az + W / 2 + 0.45 + (1 - e) * 2.5;
+      doorG.position.y = Math.sin(k * Math.PI) * 0.5;
+    },
+    setDoorPile(on) {
+      doorPile.visible = on;
+    },
+    setRoof(k) {
+      roof.visible = k > 0;
+      const e = 1 - Math.pow(1 - k, 3);
+      roof.position.y = (1 - e) * 10 + Math.sin(k * Math.PI) * 0.4;
+      roofOn = k >= 1;
+      top();
     },
     update(dt, t) {
       for (const f of animated) f(dt, t);

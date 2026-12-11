@@ -73,3 +73,24 @@ export const FAMILY_SPOTS: Record<string, Spot> = {
 };
 /** casa da família (tendas e forno), a sudeste */
 export const HOME = { x: VALE.x + 33, z: VALE.z + 27 };
+
+/* ---------- Missão 2: a arca fica pronta (Gn 6:14-16, 21) ---------- */
+
+/** faixas do lado sul do casco que a criança cobre de betume andando com o balde (de proa a popa) */
+export const PITCH_SEGS: { x: number; len: number }[] = Array.from({ length: 6 }, (_, i) => {
+  const len = (ARK.len - 6) / 6;
+  return { x: ARK.x - ARK.len / 2 + 3 + len * (i + 0.5), len };
+});
+/** a faixa só pinta com a criança encostada no casco (entre o casco e esta distância) */
+export const PITCH_REACH = 3.6;
+/** panela de betume, no fogo, perto da proa */
+export const BUCKET: Spot = { x: ARK.x - ARK.len / 2 + 2, z: ARK.z + ARK.wid / 2 + 7 };
+/** a porta fica "ao seu lado" (Gn 6:16): no lado sul, perto da popa; e onde ela espera pronta na oficina */
+export const DOOR: Spot = { x: ARK.x + 18, z: ARK.z + ARK.wid / 2 + 1.8 };
+export const DOOR_PICK: Spot = { x: ARK.x - 22, z: ARK.z + ARK.wid / 2 + 7 };
+/** a janela de um côvado fica entre a parede e o telhado (Gn 6:16) */
+export const ROOF_EAVE = ARK.hgt + COVADO;
+/** Pedrito espera perto da porta (a comida entra por ela) */
+export const PED2_SPOT: Spot = { x: ARK.x + 22, z: ARK.z + ARK.wid / 2 + 4.5 };
+/** quem dá cada comida (Gn 6:21): feno, frutas e pão */
+export const FOOD_FROM = ['esposaCam', 'esposaSem', 'esposaNoe'] as const;

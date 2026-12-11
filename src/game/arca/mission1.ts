@@ -120,6 +120,11 @@ export class ArcaMission1 extends DayMission {
     this.init();
   }
 
+  /** Noé é um só no vale: as outras missões da arca usam este */
+  get noe() {
+    return { rig: this.npc, id: this.npcId, inter: this.npcInter };
+  }
+
   /** o Mundo 2 abre com os sete dias do Éden concluídos */
   protected get unlocked() {
     return this.d.save.data.day07?.step === 'done';

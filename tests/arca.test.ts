@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { ARK, ARK_ROWS, COVADO, CREEK_STONES, DELIVERY, LEDGE_STEPS, NOE_SPOT, PED_SPOT, SCAFFOLD, STACKS, STAKES, VALE_ARRIVE, VALE_PORTAL, hullTop } from '../src/world/valeLayout';
+import { ARK, ARK_ROWS, BUCKET, COVADO, DOOR, DOOR_PICK, FAMILY_SPOTS, FOOD_FROM, PED2_SPOT, PITCH_SEGS, ROOF_EAVE, CREEK_STONES, DELIVERY, LEDGE_STEPS, NOE_SPOT, PED_SPOT, SCAFFOLD, STACKS, STAKES, VALE_ARRIVE, VALE_PORTAL, hullTop } from '../src/world/valeLayout';
 import { H, LEDGE, SURF, VALE_E, WY, creekZ, ellD, isDeep, worldOut } from '../src/world/terrain';
 import { MOVE } from '../src/game/player';
 import { COUNTS, newDay, complete, foundPiece } from '../src/game/days/state';
@@ -7,6 +7,7 @@ import { migrate } from '../src/persistence/save';
 import { SPEAKERS } from '../src/engine/voiceText';
 import { FAMILIA_NOE } from '../src/world/builders/arca';
 import a1 from '../public/data/days/arca01.json';
+import a2 from '../public/data/days/arca02.json';
 import bibleData from '../public/data/content/bible-acf2007.json';
 
 const bible: { verses: Record<string, string> } = bibleData;
@@ -80,5 +81,44 @@ describe('Mundo 2, Missão 1: Deus avisa Noé', () => {
   test('o save guarda a missão e aceita saves antigos', () => {
     expect(migrate({ v: 6 }).arca01).toBeNull();
     expect(migrate({ v: 7, arca01: { step: 'pedrito', got: [], ped: [1, 9] } }).arca01).toMatchObject({ step: 'pedrito', got: [0, 1, 2], ped: [1] });
+  });
+});
+
+describe('Mundo 2, Missão 2: a arca fica pronta', () => {
+  test('as faixas de betume cobrem o lado sul de ponta a ponta, e a janela tem um côvado', () => {
+    expect(PITCH_SEGS).toHaveLength(6);
+    const total = PITCH_SEGS.reduce((n, s) => n + s.len, 0);
+    expect(total).toBeCloseTo(ARK.len - 6);
+    expect(PITCH_SEGS[0].x - PITCH_SEGS[0].len / 2).toBeCloseTo(ARK.x - ARK.len / 2 + 3);
+    expect(Math.round((ROOF_EAVE - ARK.hgt) / COVADO)).toBe(1);
+  });
+  test('panela, porta e Pedrito ficam no vale, em terra firme, e a porta fica do lado da arca', () => {
+    for (const s of [BUCKET, DOOR, DOOR_PICK, PED2_SPOT]) {
+      expect(ellD(s.x, s.z, VALE_E)).toBeLessThan(-4);
+      expect(H(s.x, s.z)).toBeGreaterThan(WY);
+    }
+    expect(Math.abs(DOOR.x - ARK.x)).toBeLessThan(ARK.len / 2 - 3);
+    expect(DOOR.z).toBeGreaterThan(ARK.z + ARK.wid / 2);
+    for (const id of FOOD_FROM) expect(FAMILY_SPOTS[id]).toBeTruthy();
+  });
+  test('mesmo molde de etapas, com 3 tarefas e 3 comidas', () => {
+    expect(COUNTS.arca02).toEqual({ pieces: 3, ped: 3 });
+    expect(a2.food.give).toHaveLength(3);
+    expect(a2.food.give.map((g) => g.who)).toEqual(FOOD_FROM.map((id) => (a1.family as Record<string, { who: string }>)[id].who));
+    for (const g of a2.food.give) expect(SPEAKERS[g.who]).toBeTruthy();
+  });
+  test('leituras curtas, do arquivo conferido, e a Voz é um trecho exato de Gn 6:16', () => {
+    for (const r of Object.values(a2.readings)) {
+      expect(r.keys.length).toBeLessThanOrEqual(2);
+      for (const k of r.keys) expect(bible.verses[k]).toBeTruthy();
+    }
+    expect(norm(bible.verses['Gn 6:16'])).toContain(norm(a2.globe.voice));
+    for (const q of Object.values(a2.questions)) expect(q.answer).toBeLessThan(q.options.length);
+    expect(SPEAKERS[a2.npc.who]).toBe('noe');
+    expect(JSON.stringify(a2, (k, v) => (k.startsWith('_') ? undefined : v))).not.toMatch(/\bCão\b/);
+  });
+  test('o save guarda a Missão 2 e aceita saves antigos', () => {
+    expect(migrate({ v: 7 }).arca02).toBeNull();
+    expect(migrate({ v: 8, arca02: { step: 'globe', got: [], ped: [] } }).arca02).toMatchObject({ step: 'globe', got: [0, 1, 2], ped: [0, 1, 2] });
   });
 });

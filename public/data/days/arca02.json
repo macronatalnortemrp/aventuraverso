@@ -1,0 +1,185 @@
+{
+  "id": "arca02",
+  "title": "Mundo 2, Missão 2: A arca fica pronta",
+  "_fontes": "Plano do Mundo 2 aprovado pelo responsável em 11/12/2026. Leituras na ACF (Gn 6:14 e 6:21); a Voz é um trecho exato de Gn 6:16. Palavra da Lei da missão: colaborador. Falas são sugestões a revisar com a liderança.",
+  "start": {
+    "who": "Tico",
+    "lines": [
+      "A arca já tem casco!",
+      "Mas ainda falta muita coisa. Vamos falar com Noé!"
+    ],
+    "go": "Noé está do lado da arca. Vamos falar com ele!"
+  },
+  "npc": {
+    "who": "Noé",
+    "name": "Noé",
+    "_revisar": "Gn 6:14-16 contado para 6 a 9 anos: betume, porta e janela. A família trabalha junta (palavra da Lei: colaborador).",
+    "hello": [
+      "Que bom ver você de novo!",
+      "Deus mandou cobrir a arca de betume, para a água não entrar.",
+      "Ela também precisa de uma porta e de uma janela.",
+      "Aqui todo mundo ajuda. Vamos terminar a arca juntos?"
+    ],
+    "again": [
+      "Primeiro o betume, depois a porta e por último o telhado com a janela!"
+    ],
+    "after": [
+      "Obrigado! Quando todos ajudam, o trabalho fica leve."
+    ],
+    "wait": [
+      "Olá! Logo, logo vamos terminar a arca."
+    ]
+  },
+  "goals": {
+    "start": "Fale com Noé, do lado da arca",
+    "skill": "Termine a arca",
+    "pedrito": "Leve comida para a arca",
+    "globe": "Volte até Noé, na arca"
+  },
+  "skill": {
+    "intro": [
+      "Pegue o balde de betume na panela, perto da ponta da arca.",
+      "Depois é só andar encostado na arca, de uma ponta até a outra!"
+    ],
+    "controls": "Chegue perto da panela e toque no botão de ação.",
+    "gotBucket": "Agora ande bem pertinho da arca. Ela vai ficando pretinha!",
+    "firstStripe": "Isso! Continue andando até a outra ponta.",
+    "gotDoor": "Que porta grande! Leve até a marca amarela, do lado da arca.",
+    "needDoor": "Primeiro pegue a porta na oficina.",
+    "climb": "Suba o andaime pulando até lá em cima!",
+    "left": [
+      "Agora o telhado! Suba o andaime pulando.",
+      "A arca não deixa a água entrar! Agora pegue a porta na oficina."
+    ],
+    "done": [
+      "Betume, porta e janela. A arca está pronta!",
+      "Entre o telhado e a parede ficou a janela, para entrar luz e ar."
+    ],
+    "hint": "Siga a luz até a próxima tarefa."
+  },
+  "readings": {
+    "r1": {
+      "ref": "Gênesis 6:14",
+      "keys": [
+        "Gn 6:14"
+      ]
+    },
+    "r2": {
+      "ref": "Gênesis 6:21",
+      "keys": [
+        "Gn 6:21"
+      ],
+      "at": "pedrito"
+    }
+  },
+  "questions": {
+    "q1": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "Com o que Noé cobriu a arca por dentro e por fora?",
+      "options": [
+        "Com betume",
+        "Com folhas",
+        "Com areia"
+      ],
+      "answer": 0,
+      "hint": "Lembre do balde que você carregou!",
+      "explain": "Deus disse: a betumarás por dentro e por fora com betume."
+    },
+    "q2": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "O que Deus mandou Noé levar para a arca?",
+      "options": [
+        "Comida para todos",
+        "Brinquedos",
+        "Pedras"
+      ],
+      "answer": 0,
+      "hint": "Leia de novo: leva contigo de toda a...",
+      "explain": "Deus mandou levar comida para a família e para os animais."
+    }
+  },
+  "pedrito": {
+    "call": [
+      "Tanta gente e tanto bicho na arca...",
+      "O que todo mundo vai comer?"
+    ],
+    "after": [
+      "Feno, frutas e pães! Ninguém vai passar fome."
+    ],
+    "hint": "O Pedrito chama você perto da porta da arca!"
+  },
+  "food": {
+    "start": "Peça comida para a família de Noé e leve até a porta da arca!",
+    "needFood": "Primeiro pegue comida com a família, perto das tendas.",
+    "hasFood": "Leve primeiro essa comida até a porta da arca!",
+    "give": [
+      {
+        "who": "Esposa de Cam",
+        "line": "Este feno é para os animais. Obrigada por ajudar!"
+      },
+      {
+        "who": "Esposa de Sem",
+        "line": "Frutas fresquinhas! Leve para a arca."
+      },
+      {
+        "who": "Esposa de Noé",
+        "line": "Pães para a família. Cuidado para não cair!"
+      }
+    ],
+    "stored": [
+      "Feno guardado! Os animais vão gostar.",
+      "Frutas guardadas!",
+      "Pães guardados!"
+    ]
+  },
+  "globe": {
+    "go": "Volte até Noé, do lado da arca!",
+    "voice": "Farás na arca uma janela, e de um côvado a acabarás em cima; e a porta da arca porás ao seu lado.",
+    "after": [
+      "A arca ficou do jeitinho que Deus mandou: com porta, janela e comida para todos!"
+    ]
+  },
+  "rewards": {
+    "badge": "Ajudante Colaborador",
+    "badgeNote": "Distintivo do Acampamento (não é uma especialidade oficial).",
+    "lantern": "A arca fica pronta no Vale da Arca!",
+    "stars": 3
+  },
+  "realMission": {
+    "text": "Ajude a sua família numa tarefa de casa, como guardar as compras ou pôr a mesa, trabalhando junto.",
+    "adult": "Um adulto confirma que a missão foi feita"
+  },
+  "creation": {
+    "_revisar": "Resumo do fim da missão, em linguagem infantil. Revisar com a liderança.",
+    "recap": {
+      "title": "A arca fica pronta",
+      "intro": "O que você fez hoje está em Gênesis 6.",
+      "items": [
+        {
+          "icon": "bible",
+          "game": "Você passou betume na arca",
+          "creation": "Deus mandou cobrir a arca de betume, por dentro e por fora."
+        },
+        {
+          "icon": "boat",
+          "game": "Você pôs a porta e o telhado",
+          "creation": "Deus disse: faça uma janela em cima e a porta do lado da arca."
+        },
+        {
+          "icon": "heart",
+          "game": "Você levou comida com o Pedrito",
+          "creation": "Deus mandou levar comida para a família e para os animais."
+        },
+        {
+          "icon": "check",
+          "game": "A família toda ajudou",
+          "creation": "Jesus me ajuda a ser colaborador, como a família de Noé."
+        }
+      ],
+      "close": "A arca está pronta. Na próxima missão, os animais chegam!"
+    }
+  },
+  "doneMsg": "Parabéns! A arca está pronta. O portal para o acampamento fica no sul do vale."
+}
