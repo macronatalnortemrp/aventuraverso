@@ -90,10 +90,21 @@ O que as missões dentro da arca têm em comum (entrar, sair, andares, escadas, 
 
 Durante o dilúvio (do fim da Missão 4 até a saída da arca na Missão 7) a criança não fica no vale: ao sair de uma missão volta ao acampamento, e ao entrar pelo portal vai direto para dentro da arca.
 
+## Missão 6: o corvo e a pomba (Gn 8:9, 8:12) — pronta
+`src/game/arca/mission6.ts`, textos em `public/data/days/arca06.json`. Palavra da Lei: puro.
+
+| Etapa | O que a criança faz |
+|---|---|
+| Chegada | dentro da arca, com sol na janela; Noé conta que vai abrir a janela |
+| A pomba (minijogo novo: voo planado) | Noé abre a janela e o corvo sai voando. A criança leva a pomba do poleiro até a janela três vezes: na primeira voa com ela sobre as águas (toca para bater as asas) e não acha onde pousar; na segunda voa até a oliveira e pega a folha; na terceira a pomba vai embora. Leitura Gn 8:9 depois do primeiro voo e pergunta |
+| Pedrito | põe os fatos em ordem: o corvo saiu, a pomba voltou, a pomba trouxe a folha, a pomba não voltou. Leitura Gn 8:12 e pergunta |
+| A Voz | perto de Noé: "e eis, arrancada, uma folha de oliveira no seu bico" (Gn 8:11) |
+| Fim | resumo, Distintivo "Amigo da Pomba" (não oficial), missão real e feedback; a criança volta ao acampamento |
+
 ## Pendências
 - Gn 8 e 9 (Missões 5 a 7): conferência dispensada pelo responsável em 11/12/2026 ("já li todos, tá correto").
 - Gn 7:7, 7:16 e 7:17 conferidos pelo responsável em 11/12/2026.
 - Gn 6:20, 7:1 e 7:9 conferidos pelo responsável em 11/12/2026.
 - Gn 6:16 e 6:21 conferidos pelo responsável em 11/12/2026.
 - Falas marcadas com `_revisar` aguardam a liderança.
-- Missões 6 e 7: uma depois da outra, entregues juntas (pedido do responsável, 11/12/2026).
+- Missão 7: entregue junto com as Missões 5 e 6 (pedido do responsável, 11/12/2026).
