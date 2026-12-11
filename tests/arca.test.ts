@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { ARK, ARK_ROWS, BUCKET, COVADO, DOOR, DOOR_PICK, FAMILY_SPOTS, FOOD_FROM, PED2_SPOT, PITCH_SEGS, ROOF_EAVE, CREEK_STONES, DELIVERY, LEDGE_STEPS, NOE_SPOT, PED_SPOT, SCAFFOLD, STACKS, STAKES, VALE_ARRIVE, VALE_PORTAL, hullTop } from '../src/world/valeLayout';
+import { ARK, ARK_ROWS, BUCKET, COVADO, DOOR, DOOR_PICK, FAMILY_SPOTS, FOOD_FROM, PAIRS, PED2_SPOT, PED3_SPOT, RAMP, RAMP_R, SHOO_R, PITCH_SEGS, ROOF_EAVE, CREEK_STONES, DELIVERY, LEDGE_STEPS, NOE_SPOT, PED_SPOT, SCAFFOLD, STACKS, STAKES, VALE_ARRIVE, VALE_PORTAL, hullTop } from '../src/world/valeLayout';
 import { H, LEDGE, SURF, VALE_E, WY, creekZ, ellD, isDeep, worldOut } from '../src/world/terrain';
 import { MOVE } from '../src/game/player';
 import { COUNTS, newDay, complete, foundPiece } from '../src/game/days/state';
@@ -8,6 +8,7 @@ import { SPEAKERS } from '../src/engine/voiceText';
 import { FAMILIA_NOE } from '../src/world/builders/arca';
 import a1 from '../public/data/days/arca01.json';
 import a2 from '../public/data/days/arca02.json';
+import a3 from '../public/data/days/arca03.json';
 import bibleData from '../public/data/content/bible-acf2007.json';
 
 const bible: { verses: Record<string, string> } = bibleData;
@@ -120,5 +121,36 @@ describe('Mundo 2, Missão 2: a arca fica pronta', () => {
   test('o save guarda a Missão 2 e aceita saves antigos', () => {
     expect(migrate({ v: 7 }).arca02).toBeNull();
     expect(migrate({ v: 8, arca02: { step: 'globe', got: [], ped: [] } }).arca02).toMatchObject({ step: 'globe', got: [0, 1, 2], ped: [0, 1, 2] });
+  });
+});
+
+describe('Mundo 2, Missão 3: os animais chegam', () => {
+  test('os casais pastam no campo, longe da porta, e a porta aberta fica em terra firme', () => {
+    expect(PAIRS).toHaveLength(3);
+    for (const s of [...PAIRS, RAMP, PED3_SPOT]) {
+      expect(ellD(s.x, s.z, VALE_E)).toBeLessThan(-4);
+      expect(H(s.x, s.z)).toBeGreaterThan(WY);
+    }
+    // nenhum casal começa perto o bastante para entrar sozinho, nem dentro do raio de quem chega pelo portal
+    for (const p of PAIRS) expect(Math.hypot(p.x - RAMP.x, p.z - RAMP.z)).toBeGreaterThan(RAMP_R + SHOO_R + 4);
+    expect(RAMP.z).toBeGreaterThan(ARK.z + ARK.wid / 2);
+  });
+  test('mesmo molde de etapas, com 3 casais e o jogo da memória (6 pares de bichos que existem no jogo)', () => {
+    expect(COUNTS.arca03).toEqual({ pieces: 3, ped: 0 });
+    expect(a3.memory.cards).toHaveLength(6);
+    expect(new Set(a3.memory.cards.map((c) => c.id)).size).toBe(6);
+  });
+  test('leituras curtas, do arquivo conferido, e a Voz é um trecho exato de Gn 7:1', () => {
+    for (const r of Object.values(a3.readings)) {
+      expect(r.keys.length).toBeLessThanOrEqual(2);
+      for (const k of r.keys) expect(bible.verses[k]).toBeTruthy();
+    }
+    expect(norm(bible.verses['Gn 7:1'])).toContain(norm(a3.globe.voice));
+    for (const q of Object.values(a3.questions)) expect(q.answer).toBeLessThan(q.options.length);
+    expect(SPEAKERS[a3.npc.who]).toBe('noe');
+  });
+  test('o save guarda a Missão 3 e aceita saves antigos', () => {
+    expect(migrate({ v: 8 }).arca03).toBeNull();
+    expect(migrate({ v: 9, arca03: { step: 'globe', got: [], ped: [] } }).arca03).toMatchObject({ step: 'globe', got: [0, 1, 2], ped: [] });
   });
 });

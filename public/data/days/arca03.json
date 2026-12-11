@@ -1,0 +1,186 @@
+{
+  "id": "arca03",
+  "title": "Mundo 2, Missão 3: Os animais chegam",
+  "_fontes": "Plano do Mundo 2 aprovado pelo responsável em 11/12/2026. Leituras na ACF (Gn 6:20 e 7:9); a Voz é um trecho exato de Gn 7:1. Palavra da Lei da missão: bondoso. Os animais limpos (Gn 7:2) ficam de fora desta missão, para não confundir as crianças pequenas. Falas são sugestões a revisar com a liderança.",
+  "start": {
+    "who": "Tico",
+    "lines": [
+      "Olhe lá no campo! Os animais estão chegando!",
+      "Vamos falar com Noé."
+    ],
+    "go": "Noé está do lado da arca. Vamos falar com ele!"
+  },
+  "npc": {
+    "who": "Noé",
+    "name": "Noé",
+    "_revisar": "Gn 6:20 e 7:9 contados para 6 a 9 anos: os animais vêm de dois em dois. Palavra da Lei: bondoso (tratar os animais com calma).",
+    "hello": [
+      "Você chegou na hora certa!",
+      "Deus está mandando os animais, de dois em dois.",
+      "Vou abrir a porta da arca.",
+      "Traga cada casal até aqui, bem devagar e com carinho. Animal assustado foge!"
+    ],
+    "again": [
+      "Fique atrás dos animais e ande devagar na direção da porta."
+    ],
+    "after": [
+      "Obrigado! Você foi bondoso com os animais."
+    ],
+    "wait": [
+      "Olá! Logo os animais vão chegar."
+    ]
+  },
+  "goals": {
+    "start": "Fale com Noé, do lado da arca",
+    "skill": "Traga os casais até a porta",
+    "pedrito": "Jogue com o Pedrito",
+    "globe": "Volte até Noé, na arca"
+  },
+  "skill": {
+    "intro": [
+      "Os animais se afastam de quem chega perto.",
+      "Fique atrás do casal e ande devagar até a porta aberta!"
+    ],
+    "controls": "Ande atrás dos animais, na direção da porta.",
+    "inside": "Os dois entraram na arca!",
+    "left": [
+      "Falta só um casal!",
+      "Muito bem! Agora traga mais 2 casais."
+    ],
+    "done": [
+      "Ovelhas, girafas e elefantes. Todos na arca!"
+    ],
+    "hint": "Fique atrás dos animais e ande devagar até a porta."
+  },
+  "readings": {
+    "r1": {
+      "ref": "Gênesis 6:20",
+      "keys": [
+        "Gn 6:20"
+      ]
+    },
+    "r2": {
+      "ref": "Gênesis 7:9",
+      "keys": [
+        "Gn 7:9"
+      ],
+      "at": "pedrito"
+    }
+  },
+  "questions": {
+    "q1": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "Quantos animais de cada espécie vieram até Noé?",
+      "options": [
+        "Dois",
+        "Um",
+        "Dez"
+      ],
+      "answer": 0,
+      "hint": "Lembre do casal que você trouxe!",
+      "explain": "Dois de cada espécie vieram a Noé, para ficarem vivos."
+    },
+    "q2": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "Como os animais entraram na arca?",
+      "options": [
+        "De dois em dois",
+        "Todos sozinhos",
+        "Correndo e brigando"
+      ],
+      "answer": 0,
+      "hint": "Leia de novo o começo do versículo.",
+      "explain": "Entraram de dois em dois, macho e fêmea, como Deus ordenou."
+    }
+  },
+  "pedrito": {
+    "call": [
+      "Cada animal tem o seu par!",
+      "Duvido você achar todos os pares!"
+    ],
+    "after": [
+      "Você achou todos os pares! Agora vamos falar com Noé."
+    ],
+    "hint": "O Pedrito chama você no campo, perto da arca!"
+  },
+  "memory": {
+    "title": "Ache os pares",
+    "prompt": "Vire duas cartas. Ache o par de cada animal!",
+    "cards": [
+      {
+        "id": "sheep",
+        "name": "Ovelha"
+      },
+      {
+        "id": "cow",
+        "name": "Vaca"
+      },
+      {
+        "id": "goat",
+        "name": "Cabra"
+      },
+      {
+        "id": "elephant",
+        "name": "Elefante"
+      },
+      {
+        "id": "giraffe",
+        "name": "Girafa"
+      },
+      {
+        "id": "rabbit",
+        "name": "Coelho"
+      }
+    ]
+  },
+  "globe": {
+    "go": "Volte até Noé, do lado da arca!",
+    "voice": "Entra tu e toda a tua casa na arca, porque tenho visto que és justo diante de mim nesta geração.",
+    "after": [
+      "Deus chamou Noé e toda a família para entrar na arca. Deus cuida de quem obedece!"
+    ]
+  },
+  "rewards": {
+    "badge": "Amigo dos Animais",
+    "badgeNote": "Distintivo do Acampamento (não é uma especialidade oficial).",
+    "lantern": "Os animais entram na arca!",
+    "stars": 3
+  },
+  "realMission": {
+    "text": "Cuide de um animal com carinho: dê água, comida ou um carinho, com a ajuda de um adulto.",
+    "adult": "Um adulto confirma que a missão foi feita"
+  },
+  "creation": {
+    "_revisar": "Resumo do fim da missão, em linguagem infantil. Revisar com a liderança.",
+    "recap": {
+      "title": "Os animais chegam",
+      "intro": "O que você fez hoje está em Gênesis 6 e 7.",
+      "items": [
+        {
+          "icon": "sheep",
+          "game": "Você trouxe os casais até a porta",
+          "creation": "Dois de cada espécie vieram até Noé."
+        },
+        {
+          "icon": "heart",
+          "game": "Você achou os pares com o Pedrito",
+          "creation": "Os animais entraram de dois em dois, como Deus ordenou."
+        },
+        {
+          "icon": "bible",
+          "game": "Você ouviu a Voz",
+          "creation": "Deus chamou Noé e a família para entrar na arca."
+        },
+        {
+          "icon": "check",
+          "game": "Você foi calmo com os animais",
+          "creation": "Jesus me ajuda a ser bondoso, também com os animais."
+        }
+      ],
+      "close": "Na próxima missão, a porta se fecha e a chuva começa. Você vai entrar na arca!"
+    }
+  },
+  "doneMsg": "Parabéns! Os animais estão na arca. O portal para o acampamento fica no sul do vale."
+}

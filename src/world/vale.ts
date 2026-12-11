@@ -37,6 +37,8 @@ export interface Vale {
   setPitch(k: number): void;
   /** porta no lado da arca (0 = sem porta, 1 = no lugar) */
   setDoor(k: number): void;
+  /** porta aberta, deitada no chão como rampa (0 = fechada, 1 = aberta) */
+  setRamp(k: number): void;
   /** porta pronta esperando na oficina */
   setDoorPile(on: boolean): void;
   /** telhado com a janela de um côvado (0 = sem, 1 = no lugar) */
@@ -416,7 +418,8 @@ export function buildVale(scene: THREE.Scene, fx: Fx, col: Colliders): Vale {
     diag.rotation.z = 0.55;
     parent.add(diag);
   };
-  const doorG = new THREE.Group();
+  const doorG = new THREE.Group(),
+    doorHinge = new THREE.Group(); // a porta gira pela base e deita no chão (rampa dos animais)
   doorG.position.set(DOOR.x, 0, az + W / 2 + 0.45);
   {
     const frame = new THREE.MeshStandardMaterial({ color: 0x4a301b, roughness: 0.8 });
@@ -428,7 +431,11 @@ export function buildVale(scene: THREE.Scene, fx: Fx, col: Colliders): Vale {
     const lintel = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.4, 0.3), frame);
     lintel.position.set(0, 4.3, -0.05);
     doorG.add(lintel);
-    doorPanel(doorG);
+    const hole = new THREE.Mesh(new THREE.BoxGeometry(3, 3.8, 0.1), new THREE.MeshBasicMaterial({ color: 0x1c130c }));
+    hole.position.set(0, 1.9, -0.2);
+    doorG.add(hole);
+    doorG.add(doorHinge);
+    doorPanel(doorHinge);
   }
   doorG.visible = false;
   group.add(doorG);
@@ -565,6 +572,10 @@ export function buildVale(scene: THREE.Scene, fx: Fx, col: Colliders): Vale {
       const e = 1 - Math.pow(1 - k, 3);
       doorG.position.z = az + W / 2 + 0.45 + (1 - e) * 2.5;
       doorG.position.y = Math.sin(k * Math.PI) * 0.5;
+    },
+    setRamp(k) {
+      const e = k * k * (3 - 2 * k);
+      doorHinge.rotation.x = e * (Math.PI / 2 - 0.04);
     },
     setDoorPile(on) {
       doorPile.visible = on;

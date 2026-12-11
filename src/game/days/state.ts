@@ -9,7 +9,7 @@ export type DayKey = 'day03' | 'day04' | 'day05' | 'day06' | 'day07';
 export const DAY_KEYS: DayKey[] = ['day03', 'day04', 'day05', 'day06', 'day07'];
 export const dayKey = (n: number) => `day0${n}` as DayKey;
 /** missões do Mundo 2, a Arca de Noé (docs/MUNDO_2.md): o mesmo molde de etapas */
-export type ArcaKey = 'arca01' | 'arca02';
+export type ArcaKey = 'arca01' | 'arca02' | 'arca03';
 export type MissionKey = DayKey | ArcaKey;
 
 export interface DayState {
@@ -67,6 +67,7 @@ export function migrateDay(raw: unknown, count: number, pedCount: number): DaySt
 export const COUNTS: Record<MissionKey, { pieces: number; ped: number }> = {
   arca01: { pieces: 3, ped: 3 },
   arca02: { pieces: 3, ped: 3 },
+  arca03: { pieces: 3, ped: 0 },
   day03: { pieces: 3, ped: 0 },
   day04: { pieces: 3, ped: 4 },
   day05: { pieces: 3, ped: 4 },
