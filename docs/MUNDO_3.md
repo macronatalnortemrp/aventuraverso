@@ -60,5 +60,14 @@ cruza o sul dos campos, de Gileade (nordeste) até a beira do deserto (sudoeste)
 O que fica: José e a túnica saem dos campos; o caminho fica com os marcos acesos; os irmãos voltam ao curral.
 O sangue na túnica e a tristeza de Jacó (Gn 37:31-35) ficam de fora; Jacó só diz que sente saudade.
 
+## O Egito
+Pedido do responsável em 13/12/2026: pirâmides, palácios e a arquitetura da época, para a criança se sentir lá.
+Fica na mesma cena, longe ao norte (`EGITO` em `src/world/terrain.ts`, x 0, z -400), em `src/world/egito.ts`:
+o Nilo a oeste (fora da área de jogo) com barcos de junco e papiros; três pirâmides de degraus na outra margem
+(na época de José elas já existiam havia séculos); o palácio de Faraó ao norte, com escadaria, pórtico de colunas
+pintadas e espelhos d'água; a casa de Potifar a leste, com jardim e piscina; os celeiros a sudeste; casas de tijolo
+cru e o mercado no meio. Sem templos, esfinge, obeliscos ou estátuas de deuses. Cenário aprovado em 13/12/2026;
+o portal de entrada vem junto com a Missão 3 (por enquanto só pela depuração, `travel('egito')`).
+
 ## Pendências
 - As vozes das falas novas são geradas pelo workflow "Vozes" depois do merge em `main`.
