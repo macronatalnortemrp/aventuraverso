@@ -42,7 +42,7 @@ dos irmãos com ovelhas a nordeste; morro a oeste (sobe pulando nas pedras); por
 
 O que fica: José com a túnica nova perto de Jacó e os molhos em roda no campo de trigo.
 
-## Missão 2: o poço e a caravana (Gn 37:12-28 e 39:2) — pronta, aguardando a conferência dos versículos
+## Missão 2: o poço e a caravana (Gn 37:12-28 e 39:2) — pronta, versículos conferidos
 `src/game/jose/mission2.ts`, cenário em `src/world/canaaDota.ts`, textos em `public/data/days/jose02.json`.
 
 Decisão do responsável (12/12/2026): na cena da cova, a criança desce pela corda um cesto com pão e água até
@@ -61,5 +61,4 @@ O que fica: José e a túnica saem dos campos; o caminho fica com os marcos aces
 O sangue na túnica e a tristeza de Jacó (Gn 37:31-35) ficam de fora; Jacó só diz que sente saudade.
 
 ## Pendências
-- Conferência de Gn 37:13, 37:15, 37:16, 37:17, 37:24, 37:28 e 39:2 pelo responsável antes do merge da Missão 2.
 - As vozes das falas novas são geradas pelo workflow "Vozes" depois do merge em `main`.
