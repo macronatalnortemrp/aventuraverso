@@ -14,30 +14,28 @@ const RED = 0xc8322e,
 
 /**
  * A túnica de várias cores (Gn 37:3), como na referência escolhida pelo responsável em 13/12/2026: manto
- * aberto na frente, listrado só de vermelho e azul com bordas douradas, sobre a túnica branca.
- * `dir` escolhe listras verticais ('v') ou horizontais ('h').
+ * aberto na frente, com listras verticais vermelhas e azuis separadas sempre por um filete dourado,
+ * bordas douradas, sobre a túnica branca (ajustes do responsável em 13/12/2026).
  */
-function coat(r: Rig, dir: 'v' | 'h') {
-  // saia do manto: cilindro aberto na frente (theta 0 = +z), em fatias ou em anéis
+function coat(r: Rig) {
+  // saia do manto: cilindro aberto na frente (theta 0 = +z), em fatias verticais com filete dourado entre as cores
   const gap = 0.55,
-    len = Math.PI * 2 - gap * 2;
-  const skirtPiece = (c: number, y: number, h: number, rt: number, rb: number, t0: number, tl: number) => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 16, 1, true, t0, tl), mat(c));
+    len = Math.PI * 2 - gap * 2,
+    n = 10,
+    fil = 0.07,
+    step = (len - fil * (n - 1)) / n;
+  const slice = (c: number, t0: number, tl: number, rough?: number) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.8, 1.24, 4, 1, true, t0, tl), mat(c, rough));
     m.material.side = THREE.DoubleSide;
-    m.position.y = y;
+    m.position.y = 0.7;
     m.castShadow = true;
     r.body.add(m);
   };
-  if (dir === 'v') {
-    const n = 10,
-      step = len / n;
-    for (let i = 0; i < n; i++) skirtPiece(i % 2 ? BLUE : RED, 0.7, 1.24, 0.6, 0.8, gap + i * step, step);
-  } else {
-    for (let i = 0; i < 7; i++) {
-      const y = 0.17 + i * 0.18,
-        rb = 0.8 - i * 0.028;
-      skirtPiece(i % 2 ? BLUE : RED, y, 0.19, rb - 0.028, rb, gap, len);
-    }
+  for (let i = 0, t = gap; i < n; i++) {
+    slice(i % 2 ? BLUE : RED, t, step);
+    t += step;
+    if (i < n - 1) slice(GOLD, t, fil, 0.4);
+    t += fil;
   }
   for (const s of [-1, 1]) {
     // bordas douradas na abertura da frente
@@ -49,22 +47,22 @@ function coat(r: Rig, dir: 'v' | 'h') {
   // corpo do manto: costas e lados por trás da túnica branca, painéis abertos na frente
   part(r.torso, 1.06, 0.88, 0.5, RED, 0, 0.36, -0.07, 0.1);
   for (const s of [-1, 1]) {
-    if (dir === 'v') {
-      part(r.torso, 0.14, 0.88, 0.06, RED, s * 0.42, 0.36, 0.3, 0.03);
-      part(r.torso, 0.12, 0.88, 0.06, BLUE, s * 0.29, 0.36, 0.3, 0.03);
-    } else {
-      for (let i = 0; i < 4; i++) part(r.torso, 0.26, 0.22, 0.06, i % 2 ? BLUE : RED, s * 0.36, 0.69 - i * 0.22, 0.3, 0.03);
-    }
+    part(r.torso, 0.14, 0.88, 0.06, RED, s * 0.43, 0.36, 0.3, 0.03);
+    part(r.torso, 0.04, 0.88, 0.07, GOLD, s * 0.35, 0.36, 0.305, 0.015, 0.4);
+    part(r.torso, 0.1, 0.88, 0.06, BLUE, s * 0.28, 0.36, 0.3, 0.03);
     part(r.torso, 0.07, 0.9, 0.08, GOLD, s * 0.2, 0.36, 0.32, 0.03, 0.4); // borda dourada
   }
-  if (dir === 'v') for (const x of [-0.3, 0, 0.3]) part(r.torso, 0.14, 0.88, 0.06, BLUE, x, 0.36, -0.33, 0.03);
-  else for (const y of [0.14, 0.58]) part(r.torso, 1.08, 0.2, 0.52, BLUE, 0, y, -0.07, 0.05);
-  // mangas compridas listradas, com punho dourado
+  for (const x of [-0.3, 0, 0.3]) {
+    part(r.torso, 0.12, 0.88, 0.06, BLUE, x, 0.36, -0.33, 0.03);
+    for (const s of [-1, 1]) part(r.torso, 0.035, 0.88, 0.07, GOLD, x + s * 0.075, 0.36, -0.335, 0.015, 0.4);
+  }
+  // mangas compridas listradas, com filetes e punho dourados
   for (const a of r.arms) {
     part(a, 0.34, 0.38, 0.36, RED, 0, -0.17, 0, 0.08);
-    part(a, 0.32, 0.12, 0.34, BLUE, 0, -0.32, 0, 0.04);
-    part(a, 0.3, 0.2, 0.32, RED, 0, -0.46, 0, 0.06);
-    part(a, 0.32, 0.08, 0.34, GOLD, 0, -0.58, 0, 0.03, 0.4);
+    for (const y of [-0.255, -0.385]) part(a, 0.33, 0.035, 0.35, GOLD, 0, y, 0, 0.015, 0.4);
+    part(a, 0.32, 0.1, 0.34, BLUE, 0, -0.32, 0, 0.04);
+    part(a, 0.3, 0.2, 0.32, RED, 0, -0.48, 0, 0.06);
+    part(a, 0.32, 0.08, 0.34, GOLD, 0, -0.6, 0, 0.03, 0.4);
   }
   // cinto vermelho com faixa dourada, por cima da túnica branca
   part(r.torso, 1.04, 0.18, 0.62, RED, 0, 0.05, 0, 0.05);
@@ -82,9 +80,9 @@ const FAMILY_SKIN = 0xc68a62;
 
 /** José jovem, 17 anos (Gn 37:2): sem barba, cabelo curto e a túnica de várias cores. */
 export const JOSE_LOOK: Look = { n: 'José', skin: FAMILY_SKIN, hair: 0x3a2414, style: 'short', eye: '#3a2a1a', scale: 1.12 };
-export function makeJose(dir: 'v' | 'h' = 'v'): Rig {
+export function makeJose(): Rig {
   const r = robed(JOSE_LOOK, 0xf6f1e4, RED);
-  coat(r, dir);
+  coat(r);
   part(r.torso, 0.4, 0.08, 0.04, GOLD, 0, 0.8, 0.31, 0.02, 0.4); // gola dourada da túnica branca
   return r;
 }
