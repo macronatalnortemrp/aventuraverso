@@ -54,6 +54,7 @@ import { ArcaMission6 } from './game/arca/mission6';
 import { ArcaMission7 } from './game/arca/mission7';
 import { buildArkInside } from './world/arkInside';
 import { buildCanaa } from './world/canaa';
+import { EGITO_ARRIVE, buildEgito } from './world/egito';
 import { CANAA_ARRIVE, JACO_SPOT } from './world/canaaLayout';
 import { JoseMission1 } from './game/jose/mission1';
 import { JoseMission2 } from './game/jose/mission2';
@@ -96,7 +97,9 @@ const arkInside = buildArkInside(scene, camp.col);
 /* Mundo 3: os Campos de Canaã, longe ao sul; só aparecem quando a criança está lá */
 const canaa = buildCanaa(scene, fx, camp.col);
 canaa.group.visible = false;
-let where: 'camp' | 'vale' | 'canaa' = 'camp';
+const egito = buildEgito(scene, fx, camp.col);
+egito.group.visible = false;
+let where: 'camp' | 'vale' | 'canaa' | 'egito' = 'camp';
 const music = new Music();
 let musicCtx: 'normal' | 'speech' | 'reading' = 'normal';
 /* aba escondida: a trilha pausa junto com o jogo */
@@ -338,7 +341,7 @@ function tap(cx: number, cy: number) {
     }
     return;
   }
-  const g = ray.intersectObjects(where === 'vale' ? [...vale.tap, vale.terrain, vale.water] : where === 'canaa' ? [canaa.terrain] : [camp.terrain, camp.water], false)[0];
+  const g = ray.intersectObjects(where === 'vale' ? [...vale.tap, vale.terrain, vale.water] : where === 'canaa' ? [canaa.terrain] : where === 'egito' ? [egito.terrain] : [camp.terrain, camp.water], false)[0];
   if (g) {
     pendingInter = null;
     target = { x: g.point.x, z: g.point.z };
@@ -654,7 +657,7 @@ function startArca() {
 
 /** Troca de mundo pelos portais: o acampamento e o Vale da Arca ficam na mesma cena, um escondido do outro. */
 let traveling = false;
-async function travel(to: 'camp' | 'vale' | 'canaa', msg?: string) {
+async function travel(to: 'camp' | 'vale' | 'canaa' | 'egito', msg?: string) {
   if (traveling || where === to) return;
   traveling = true;
   const m = cur();
@@ -667,15 +670,18 @@ async function travel(to: 'camp' | 'vale' | 'canaa', msg?: string) {
   for (const o of campParts) o.visible = to === 'camp';
   vale.group.visible = to === 'vale';
   canaa.group.visible = to === 'canaa';
+  egito.group.visible = to === 'egito';
   coins.im.visible = to === 'camp' && coinsOpen();
   hud.show('coins', to === 'camp' && coinsOpen()); // as moedas são do acampamento
-  const from = cameFrom === 'canaa' ? WORLD3 : WORLD2;
+  const from = cameFrom === 'canaa' || cameFrom === 'egito' ? WORLD3 : WORLD2;
   const spot =
     to === 'vale'
       ? { x: VALE_ARRIVE.x, z: VALE_ARRIVE.z, face: VALE_ARRIVE.ry ?? Math.PI }
       : to === 'canaa'
         ? { x: CANAA_ARRIVE.x, z: CANAA_ARRIVE.z, face: CANAA_ARRIVE.ry ?? Math.PI }
-        : { x: from.x, z: from.z + 3.4, face: 0 };
+        : to === 'egito'
+          ? { x: EGITO_ARRIVE.x, z: EGITO_ARRIVE.z, face: EGITO_ARRIVE.ry }
+          : { x: from.x, z: from.z + 3.4, face: 0 };
   Object.assign(P, { x: spot.x, z: spot.z, vx: 0, vz: 0, vy: 0, st: 'ground', boost: null, face: spot.face });
   P.y = col.groundAt(P.x, P.z, 99);
   Object.assign(TICO, { x: P.x + 1.2, z: P.z + 1, y: P.y });
@@ -696,6 +702,9 @@ async function travel(to: 'camp' | 'vale' | 'canaa', msg?: string) {
     sfx('yay');
     if (nextJose()) startJose();
     else hud.say('Bem-vindo aos Campos de Canaã!', 5000);
+  } else if (to === 'egito') {
+    sfx('yay');
+    hud.say('Bem-vindo ao Egito!', 5000);
   } else hud.say(msg ?? 'De volta ao acampamento!', msg ? 7000 : 4000);
 }
 
@@ -788,7 +797,7 @@ function step(dt: number) {
 
   WORLD2.setOpen(worldProgress(progress()).nextWorldOpen);
   WORLD3.setOpen(arcaDone());
-  for (const [w, back] of [['vale', vale.portal], ['canaa', canaa.portal]] as const) {
+  for (const [w, back] of [['vale', vale.portal], ['canaa', canaa.portal], ['egito', egito.portal]] as const) {
     if (where !== w || paused() || dist(back) >= 1.8 || Math.abs(P.y - back.y) >= 2) continue;
     P.z = back.z - 3.2;
     P.vx = P.vz = 0;
@@ -898,6 +907,7 @@ function draw(dt: number, t: number) {
     for (const m of joses) m.update(dt, t);
     canaa.update(dt, t);
   }
+  if (where === 'egito') egito.update(dt, t);
   if (day2) day2.away = !!later.find((m) => m.n === 5)?.active; // no Dia 5, a Capitã Marina espera na praia do recife
   daylight.update(dt, P.x, P.y, P.z, P.face);
   ambient.enabled = sound;
@@ -1205,6 +1215,7 @@ if (import.meta.env?.DEV || new URLSearchParams(location.search).has('debug')) {
     PORT: portals,
     vale,
     canaa,
+    egito,
     travel,
     COINS: coins.list,
     STUMPS: stumps,

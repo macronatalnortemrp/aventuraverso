@@ -64,6 +64,19 @@ export const COVA = { x: CANAA.x + 42, z: CANAA.z + 32, r: 1.45, depth: 2.1 };
 /** os campos começam depois desta coordenada z */
 const CANAA_Z0 = 250;
 
+/*
+ * Mundo 3, o Egito (docs/MUNDO_3.md): na mesma cena, longe ao norte. Areia dourada, o rio Nilo a oeste
+ * (fora da área de jogo, com as pirâmides na outra margem), o palácio ao norte, a casa de Potifar a leste,
+ * os celeiros a sudeste e a cidade de casas de tijolo cru no meio. Nada de templos ou estátuas de deuses.
+ */
+export const EGITO = { x: 0, z: -400 };
+/** área de jogo do Egito (a margem leste do Nilo é a borda oeste) */
+export const EGITO_E: Ell = { x: EGITO.x, z: EGITO.z, rx: 72, rz: 58 };
+/** leito do Nilo: x do meio do rio em cada z */
+export const nileX = (z: number) => EGITO.x - 84 + 4 * Math.sin((z - EGITO.z) * 0.04);
+/** o Egito começa antes desta coordenada z */
+const EGITO_Z0 = -250;
+
 /** distância aproximada (m) até a borda da elipse: negativa dentro */
 export function ellD(x: number, z: number, e: Ell) {
   return (Math.hypot((x - e.x) / e.rx, (z - e.z) / e.rz) - 1) * Math.min(e.rx, e.rz);
@@ -73,6 +86,7 @@ export function ellD(x: number, z: number, e: Ell) {
 export function worldOut(x: number, z: number) {
   if (x > VALE_X0) return ellD(x, z, VALE_E);
   if (z > CANAA_Z0) return ellD(x, z, CANAA_E);
+  if (z < EGITO_Z0) return ellD(x, z, EGITO_E);
   return Math.min(Math.hypot(x, z) - EDGE, ellD(x, z, SHORE));
 }
 
@@ -105,6 +119,21 @@ function canaaH(x: number, z: number) {
   return h + sm(-3, 12, ellD(x, z, CANAA_E)) * 8;
 }
 
+/** Altura do Egito: areia quase plana, dunas na borda leste e sul, e o vale do Nilo a oeste. */
+function egitoH(x: number, z: number) {
+  let h = 0.35 + 0.25 * Math.sin(x * 0.07 + 0.3) * Math.cos(z * 0.06) + 0.08 * Math.sin(x * 0.4 - z * 0.33);
+  // a cidade é plana
+  h *= sm(30, 46, Math.hypot(x - EGITO.x, z - EGITO.z));
+  const out = ellD(x, z, EGITO_E);
+  // a oeste a margem desce até o Nilo; nos outros lados sobem dunas
+  const dn = x - nileX(z);
+  if (dn < 26) {
+    const bank = lerp(-2.6, h, sm(4, 22, Math.abs(dn)));
+    return dn < 0 ? lerp(bank, 1.2 + 0.6 * Math.sin(z * 0.05), sm(-6, -30, dn)) : bank;
+  }
+  return h + sm(-3, 14, out) * (6 + 2 * Math.sin(x * 0.11 + z * 0.07));
+}
+
 /** Trilhas de terra: [x1, z1, x2, z2] */
 export const PATHS: [number, number, number, number][] = [
   [0, 40, 0, 6],
@@ -133,6 +162,7 @@ export function pathD(x: number, z: number) {
 export function H(x: number, z: number) {
   if (x > VALE_X0) return valeH(x, z);
   if (z > CANAA_Z0) return canaaH(x, z);
+  if (z < EGITO_Z0) return egitoH(x, z);
   let n =
     0.32 * Math.sin(x * 0.21 + 1.3) * Math.cos(z * 0.17) +
     0.22 * Math.sin(x * 0.07 - z * 0.11 + 0.5) +
