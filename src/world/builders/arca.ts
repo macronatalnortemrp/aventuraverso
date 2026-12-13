@@ -10,7 +10,7 @@ import { Look, Rig, makeKid, mat, part } from './kid';
 const SANDAL = 0x7a5232;
 
 /** Túnica até o tornozelo, cinto de pano e sandálias no lugar das meias e sapatos do uniforme. */
-function robed(look: Look, robe: number, sash: number): Rig {
+export function robed(look: Look, robe: number, sash: number): Rig {
   const r = makeKid({ ...look, bare: true, skirt: true, shirt: robe, pants: robe });
   for (const l of r.legs) {
     const [, sock, shoe] = l.children as THREE.Mesh[];
@@ -29,14 +29,14 @@ function robed(look: Look, robe: number, sash: number): Rig {
   return r;
 }
 
-function beard(r: Rig, c: number, long = false) {
+export function beard(r: Rig, c: number, long = false) {
   part(r.head, 0.96, long ? 0.62 : 0.32, 0.24, c, 0, long ? -0.56 : -0.42, 0.42, 0.12);
   part(r.head, 0.54, 0.12, 0.08, c, 0, -0.18, 0.5, 0.04); // bigode
   for (const s of [-1, 1]) part(r.head, 0.14, 0.5, 0.3, c, s * 0.5, -0.22, 0.28, 0.05); // costeletas
 }
 
 /** Lenço de cabeça (véu) que cai até os ombros. */
-function veil(r: Rig, c: number, band?: number) {
+export function veil(r: Rig, c: number, band?: number) {
   part(r.head, 1.18, 0.3, 1.1, c, 0, 0.5, -0.02, 0.14);
   part(r.head, 1.16, 1.0, 0.3, c, 0, 0.02, -0.46, 0.12);
   for (const s of [-1, 1]) part(r.head, 0.14, 0.96, 0.7, c, s * 0.6, 0.02, -0.12, 0.06);

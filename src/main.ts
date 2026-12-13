@@ -53,8 +53,11 @@ import { ArcaMission5 } from './game/arca/mission5';
 import { ArcaMission6 } from './game/arca/mission6';
 import { ArcaMission7 } from './game/arca/mission7';
 import { buildArkInside } from './world/arkInside';
+import { buildCanaa } from './world/canaa';
+import { CANAA_ARRIVE, JACO_SPOT } from './world/canaaLayout';
+import { JoseMission1 } from './game/jose/mission1';
 
-/* aventuráVerso: Mundo 1, o Acampamento do Livro Aberto, e Mundo 2, o Vale da Arca (docs/MUNDO_2.md). */
+/* aventuráVerso: Mundo 1, o Acampamento do Livro Aberto; Mundo 2, o Vale da Arca (docs/MUNDO_2.md); Mundo 3, os Campos de Canaã (docs/MUNDO_3.md). */
 
 try {
   await Promise.race([Promise.all([document.fonts.load('40px "Lilita One"'), document.fonts.load('800 20px Nunito')]), new Promise((r) => setTimeout(r, 2000))]);
@@ -89,7 +92,10 @@ const vale = buildVale(scene, fx, camp.col);
 vale.group.visible = false;
 /* o interior da arca (Missão 4 em diante): no alto, escondido até a criança entrar */
 const arkInside = buildArkInside(scene, camp.col);
-let where: 'camp' | 'vale' = 'camp';
+/* Mundo 3: os Campos de Canaã, longe ao sul; só aparecem quando a criança está lá */
+const canaa = buildCanaa(scene, fx, camp.col);
+canaa.group.visible = false;
+let where: 'camp' | 'vale' | 'canaa' = 'camp';
 const music = new Music();
 let musicCtx: 'normal' | 'speech' | 'reading' = 'normal';
 /* aba escondida: a trilha pausa junto com o jogo */
@@ -233,6 +239,8 @@ const GUIDE = newGuide();
 const OBJ = portals[0];
 /** portal do Mundo 2, ao lado do portal dos sete dias */
 const WORLD2 = portals[1];
+/** portal do Mundo 3 (José do Egito), depois do portal da arca */
+const WORLD3 = portals[2];
 let day1: Day01Mission | null = null;
 let day2: Day02Mission | null = null;
 /** Dias 3 a 7 (src/game/days) */
@@ -242,7 +250,11 @@ let arca: ArcaMission1 | null = null;
 const arcas: DayMission[] = [];
 /** a próxima missão da arca que a criança pode fazer */
 const nextArca = () => arcas.find((m) => !m.done && m.available) ?? null;
-const missions = () => [day1, day2, ...later, ...arcas].filter((m): m is NonNullable<typeof m> => !!m);
+/** Mundo 3 (Campos de Canaã): as missões de José, uma depois da outra */
+const joses: DayMission[] = [];
+const nextJose = () => joses.find((m) => !m.done && m.available) ?? null;
+const arcaDone = () => SAVE.data.arca07?.step === 'done';
+const missions = () => [day1, day2, ...later, ...arcas, ...joses].filter((m): m is NonNullable<typeof m> => !!m);
 /** a missão (dia) em andamento, se houver */
 const cur = () => missions().find((m) => m.active) ?? null;
 const progress = () => ({
@@ -265,6 +277,8 @@ function objective(): { x: number; z: number; hint: string } | null {
   if (m) return m.objective();
   if (day2?.riding) return null; // passeio livre de barco
   if (where === 'vale') return nextArca() ? { x: NOE_SPOT.x, z: NOE_SPOT.z, hint: 'Noé está do lado da arca. Vamos falar com ele!' } : null;
+  if (where === 'canaa') return nextJose() ? { x: JACO_SPOT.x, z: JACO_SPOT.z, hint: 'Jacó está na frente das tendas. Vamos falar com ele!' } : null;
+  if (readyDone() && arcaDone() && nextJose()) return { x: WORLD3.x, z: WORLD3.z, hint: 'O portal de José do Egito está aberto. Siga a luz!' };
   if (readyDone()) return nextArca() ? { x: WORLD2.x, z: WORLD2.z, hint: 'O portal da Arca de Noé está aberto. Siga a luz!' } : null;
   return { x: OBJ.x, z: OBJ.z, hint: 'O portal dos sete dias fica na colina. Siga a luz!' };
 }
@@ -292,6 +306,8 @@ function interact(o: Interactable) {
   if (!cur() && later.some((m) => m.onInteract(o))) return; // personagens dos Dias 3 a 7 fora da missão
   if (!cur() && o.npc === 'arca01' && nextArca()) return void startArca(); // conversar com Noé começa a próxima missão da arca
   if (!cur() && arcas.some((m) => m.onInteract(o))) return;
+  if (!cur() && o.npc === 'jose01' && nextJose()) return void startJose(); // conversar com Jacó começa a próxima missão de José
+  if (!cur() && joses.some((m) => m.onInteract(o))) return;
   const lines = o.lines && o.npc === 'pedrito' && !coinsOpen() ? o.lines.slice(0, 1) : o.lines; // a dica das moedas só depois do Dia 1
   hud.dialog(o.who, o.name, lines || [o.text ?? '']);
 }
@@ -321,7 +337,7 @@ function tap(cx: number, cy: number) {
     }
     return;
   }
-  const g = ray.intersectObjects(where === 'vale' ? [...vale.tap, vale.terrain, vale.water] : [camp.terrain, camp.water], false)[0];
+  const g = ray.intersectObjects(where === 'vale' ? [...vale.tap, vale.terrain, vale.water] : where === 'canaa' ? [canaa.terrain] : [camp.terrain, camp.water], false)[0];
   if (g) {
     pendingInter = null;
     target = { x: g.point.x, z: g.point.z };
@@ -601,6 +617,32 @@ function arcaDeps(): MissionDeps {
     },
   };
 }
+/** O que as missões do Mundo 3 usam: o mesmo da arca (o fim fica nos Campos de Canaã). */
+function joseDeps(): MissionDeps {
+  return {
+    ...arcaDeps(),
+    goCamp: (msg) => void travel('camp', msg),
+    onExit(done, _wantsNext, msg) {
+      ped.root.position.set(PED_HOME.x, PED_HOME.y, PED_HOME.z);
+      ped.root.rotation.y = PED_HOME.ry;
+      const pi = inter.byId('pedrito-npc');
+      if (pi) {
+        Object.assign(pi, { x: PED_HOME.x, z: PED_HOME.z, y: PED_HOME.y, off: false });
+        pi.mesh?.position.set(PED_HOME.x, PED_HOME.y + 1.7, PED_HOME.z);
+      }
+      guideReset(GUIDE);
+      clearHelp();
+      hud.say(done ? (msg ?? 'Parabéns!') : 'Tudo bem! Seu progresso ficou salvo. Fale com Jacó quando quiser continuar.', 7000);
+    },
+  };
+}
+function startJose() {
+  const m = nextJose();
+  if (!m || cur()) return;
+  m.start(false);
+  guideReset(GUIDE);
+  clearHelp();
+}
 function startArca() {
   const m = nextArca();
   if (!m || cur()) return;
@@ -611,7 +653,7 @@ function startArca() {
 
 /** Troca de mundo pelos portais: o acampamento e o Vale da Arca ficam na mesma cena, um escondido do outro. */
 let traveling = false;
-async function travel(to: 'camp' | 'vale', msg?: string) {
+async function travel(to: 'camp' | 'vale' | 'canaa', msg?: string) {
   if (traveling || where === to) return;
   traveling = true;
   const m = cur();
@@ -619,12 +661,20 @@ async function travel(to: 'camp' | 'vale', msg?: string) {
   input.clearMove();
   hud.fade(true);
   await new Promise((r) => setTimeout(r, REDUCED_MOTION ? 0 : 480));
+  const cameFrom = where;
   where = to;
   for (const o of campParts) o.visible = to === 'camp';
   vale.group.visible = to === 'vale';
+  canaa.group.visible = to === 'canaa';
   coins.im.visible = to === 'camp' && coinsOpen();
   hud.show('coins', to === 'camp' && coinsOpen()); // as moedas são do acampamento
-  const spot = to === 'vale' ? { x: VALE_ARRIVE.x, z: VALE_ARRIVE.z, face: VALE_ARRIVE.ry ?? Math.PI } : { x: WORLD2.x, z: WORLD2.z + 3.4, face: 0 };
+  const from = cameFrom === 'canaa' ? WORLD3 : WORLD2;
+  const spot =
+    to === 'vale'
+      ? { x: VALE_ARRIVE.x, z: VALE_ARRIVE.z, face: VALE_ARRIVE.ry ?? Math.PI }
+      : to === 'canaa'
+        ? { x: CANAA_ARRIVE.x, z: CANAA_ARRIVE.z, face: CANAA_ARRIVE.ry ?? Math.PI }
+        : { x: from.x, z: from.z + 3.4, face: 0 };
   Object.assign(P, { x: spot.x, z: spot.z, vx: 0, vz: 0, vy: 0, st: 'ground', boost: null, face: spot.face });
   P.y = col.groundAt(P.x, P.z, 99);
   Object.assign(TICO, { x: P.x + 1.2, z: P.z + 1, y: P.y });
@@ -641,6 +691,10 @@ async function travel(to: 'camp' | 'vale', msg?: string) {
     sfx('yay');
     if (nextArca()) startArca();
     else hud.say(arca?.done ? 'Bem-vindo de volta ao Vale da Arca!' : 'Bem-vindo ao Vale da Arca!', 5000);
+  } else if (to === 'canaa') {
+    sfx('yay');
+    if (nextJose()) startJose();
+    else hud.say('Bem-vindo aos Campos de Canaã!', 5000);
   } else hud.say(msg ?? 'De volta ao acampamento!', msg ? 7000 : 4000);
 }
 
@@ -679,7 +733,12 @@ const missionReady = Promise.all([loadDay01(), loadDay02().catch(() => null)])
         const c7 = c6 && (await loadDay('arca07').catch(() => null));
         if (c7) arcas.push(new ArcaMission7(arcaDeps(), c7, r.bible, r.club, vale, arkInside, arca.noe));
       })
-      .catch((e) => console.error('arca', e)); // sem a missão, o vale continua aberto para passear
+      .catch((e) => console.error('arca', e)) // sem a missão, o vale continua aberto para passear
+      .then(() => loadDay('jose01'))
+      .then((c) => {
+        if (c) joses.push(new JoseMission1(joseDeps(), c, r.bible, r.club, canaa));
+      })
+      .catch((e) => console.error('jose', e)); // sem a missão, os campos continuam abertos para passear
   })
   .catch(() => {
     /* sem a missão, o acampamento continua jogável */
@@ -723,8 +782,10 @@ function step(dt: number) {
   if (coinsOpen()) coins.step(dt, col, P.x, P.y, P.z, onCollect);
 
   WORLD2.setOpen(worldProgress(progress()).nextWorldOpen);
-  if (where === 'vale' && !paused() && dist(vale.portal) < 1.8 && Math.abs(P.y - vale.portal.y) < 2) {
-    P.z = vale.portal.z - 3.2;
+  WORLD3.setOpen(arcaDone());
+  for (const [w, back] of [['vale', vale.portal], ['canaa', canaa.portal]] as const) {
+    if (where !== w || paused() || dist(back) >= 1.8 || Math.abs(P.y - back.y) >= 2) continue;
+    P.z = back.z - 3.2;
     P.vx = P.vz = 0;
     target = null;
     void travel('camp');
@@ -735,6 +796,8 @@ function step(dt: number) {
     P.vx = P.vz = 0;
     target = null;
     if (p === WORLD2 && p.open) void travel('vale');
+    else if (p === WORLD3 && p.open) void travel('canaa');
+    else if (p === WORLD3) hud.dialog('Tico', 'Portal trancado', ['Este portal leva aos campos de José, filho de Jacó.', 'Ele abre quando você terminar a Arca de Noé!']);
     else if (p.open) void enterPortal();
     else {
       const w = worldProgress(progress());
@@ -825,6 +888,10 @@ function draw(dt: number, t: number) {
   if (where === 'vale') {
     for (const m of arcas) m.update(dt, t);
     vale.update(dt, t);
+  }
+  if (where === 'canaa') {
+    for (const m of joses) m.update(dt, t);
+    canaa.update(dt, t);
   }
   if (day2) day2.away = !!later.find((m) => m.n === 5)?.active; // no Dia 5, a Capitã Marina espera na praia do recife
   daylight.update(dt, P.x, P.y, P.z, P.face);
@@ -1132,6 +1199,7 @@ if (import.meta.env?.DEV || new URLSearchParams(location.search).has('debug')) {
     CAM: orbit,
     PORT: portals,
     vale,
+    canaa,
     travel,
     COINS: coins.list,
     STUMPS: stumps,
@@ -1155,5 +1223,6 @@ if (import.meta.env?.DEV || new URLSearchParams(location.search).has('debug')) {
   Object.defineProperty(window, 'intro', { get: () => intro });
   Object.defineProperty(window, 'arca', { get: () => arca });
   Object.defineProperty(window, 'arcas', { get: () => arcas });
+  Object.defineProperty(window, 'joses', { get: () => joses });
   Object.defineProperty(window, 'where', { get: () => where });
 }

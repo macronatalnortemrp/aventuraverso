@@ -84,6 +84,24 @@
   "file": "acampante/fd6e5771.mp3"
  },
  {
+  "voice": "benjamim",
+  "key": "oi!",
+  "text": "Oi!",
+  "file": "benjamim/12a3aad7.mp3"
+ },
+ {
+  "voice": "benjamim",
+  "key": "eu sou benjamim, o irmão mais novo",
+  "text": "Eu sou Benjamim, o irmão mais novo.",
+  "file": "benjamim/785c18cb.mp3"
+ },
+ {
+  "voice": "benjamim",
+  "key": "o josé é o meu irmão favorito!",
+  "text": "O José é o meu irmão favorito!",
+  "file": "benjamim/c4ffcade.mp3"
+ },
+ {
   "voice": "esposas",
   "key": "cuidado para não cair!",
   "text": "Cuidado para não cair!",
@@ -346,6 +364,156 @@
   "key": "um canteiro da horta",
   "text": "Um canteiro da horta.",
   "file": "flora/f4bb1049.mp3"
+ },
+ {
+  "voice": "irmaos",
+  "key": "hum",
+  "text": "Hum...",
+  "file": "irmaos/086f06e8.mp3"
+ },
+ {
+  "voice": "irmaos",
+  "key": "nós somos doze irmãos!",
+  "text": "Nós somos doze irmãos!",
+  "file": "irmaos/20e67067.mp3"
+ },
+ {
+  "voice": "irmaos",
+  "key": "cuidamos das ovelhas do nosso pai",
+  "text": "Cuidamos das ovelhas do nosso pai.",
+  "file": "irmaos/337495a4.mp3"
+ },
+ {
+  "voice": "irmaos",
+  "key": "por que só o josé ganhou uma túnica tão bonita?",
+  "text": "por que só o José ganhou uma túnica tão bonita?",
+  "file": "irmaos/590dc446.mp3"
+ },
+ {
+  "voice": "irmaos",
+  "key": "muita gente, né?",
+  "text": "Muita gente, né?",
+  "file": "irmaos/796b5e99.mp3"
+ },
+ {
+  "voice": "irmaos",
+  "key": "eu sou rúben, o irmão mais velho",
+  "text": "Eu sou Rúben, o irmão mais velho.",
+  "file": "irmaos/797c357f.mp3"
+ },
+ {
+  "voice": "irmaos",
+  "key": "eu sou judá",
+  "text": "Eu sou Judá.",
+  "file": "irmaos/bb97f141.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "estou fazendo uma túnica especial para ele, de várias cores",
+  "text": "Estou fazendo uma túnica especial para ele, de várias cores.",
+  "file": "jaco/2a8d7ba8.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "jacó",
+  "text": "Jacó",
+  "file": "jaco/3910e335.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "olá!",
+  "text": "Olá!",
+  "file": "jaco/3acc1c47.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "os panos estão no varal das tendas, no poço e no alto do morro!",
+  "text": "Os panos estão no varal das tendas, no poço e no alto do morro!",
+  "file": "jaco/55718b62.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "eu sou jacó",
+  "text": "Eu sou Jacó.",
+  "file": "jaco/6e76fee4.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "tenho doze filhos!",
+  "text": "Tenho doze filhos!",
+  "file": "jaco/7c0854ce.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "o meu filho josé é um rapaz muito bom",
+  "text": "O meu filho José é um rapaz muito bom.",
+  "file": "jaco/8e95cfa8.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "você me ajuda a buscar os panos coloridos?",
+  "text": "Você me ajuda a buscar os panos coloridos?",
+  "file": "jaco/9b0aefd8.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "obrigado!",
+  "text": "Obrigado!",
+  "file": "jaco/9bbb57ee.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "logo, logo vamos trabalhar juntos",
+  "text": "Logo, logo vamos trabalhar juntos.",
+  "file": "jaco/c194ff50.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "deus cuida da nossa família",
+  "text": "Deus cuida da nossa família.",
+  "file": "jaco/cdb2bfab.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "a túnica ficou linda",
+  "text": "A túnica ficou linda.",
+  "file": "jaco/e2268a56.mp3"
+ },
+ {
+  "voice": "jose",
+  "key": "oi!",
+  "text": "Oi!",
+  "file": "jose/0071b5d5.mp3"
+ },
+ {
+  "voice": "jose",
+  "key": "pai, eu tive outro sonho!",
+  "text": "Pai, eu tive outro sonho!",
+  "file": "jose/632156bd.mp3"
+ },
+ {
+  "voice": "jose",
+  "key": "eis que o sol, e a lua, e onze estrelas se inclinavam a mim",
+  "text": "Eis que o sol, e a lua, e onze estrelas se inclinavam a mim.",
+  "file": "jose/7ab20b51.mp3"
+ },
+ {
+  "voice": "jose",
+  "key": "eu tive uns sonhos tão diferentes",
+  "text": "Eu tive uns sonhos tão diferentes...",
+  "file": "jose/c0cc2c77.mp3"
+ },
+ {
+  "voice": "jose",
+  "key": "eu sou josé",
+  "text": "Eu sou José.",
+  "file": "jose/d468fe14.mp3"
+ },
+ {
+  "voice": "jose",
+  "key": "obrigado por ajudar o meu pai!",
+  "text": "Obrigado por ajudar o meu pai!",
+  "file": "jose/fdd716c0.mp3"
  },
  {
   "voice": "marina",
@@ -634,6 +802,12 @@
   "key": "e a arca repousou no sétimo mês, no dia dezessete do mês, sobre os montes de ararate",
   "text": "E a arca repousou no sétimo mês, no dia dezessete do mês, sobre os montes de Ararate.",
   "file": "narrador/270e979b.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "mundo 3, missão 1: a túnica e os sonhos",
+  "text": "Mundo 3, Missão 1: a túnica e os sonhos",
+  "file": "narrador/29393ed6.mp3"
  },
  {
   "voice": "narrador",
@@ -949,6 +1123,24 @@
  },
  {
   "voice": "narrador",
+  "key": "e israel amava a josé mais do que a todos os seus filhos, porque era filho da sua velhice; e fez-lhe uma túnica de várias cores",
+  "text": "E Israel amava a José mais do que a todos os seus filhos, porque era filho da sua velhice; e fez-lhe uma túnica de várias cores.",
+  "file": "narrador/7c1c8846.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "eis que estávamos atando molhos no meio do campo, e eis que o meu molho se levantava, e também ficava em pé, e eis que os vossos molhos o rodeavam, e se inclinavam ao meu molho",
+  "text": "Eis que estávamos atando molhos no meio do campo, e eis que o meu molho se levantava, e também ficava em pé, e eis que os vossos molhos o rodeavam, e se inclinavam ao meu molho.",
+  "file": "narrador/7d1e19ad.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "e teve josé outro sonho, e o contou a seus irmãos, e disse: eis que tive ainda outro sonho; e eis que o sol, e a lua, e onze estrelas se inclinavam a mim",
+  "text": "E teve José outro sonho, e o contou a seus irmãos, e disse: Eis que tive ainda outro sonho; e eis que o sol, e a lua, e onze estrelas se inclinavam a mim.",
+  "file": "narrador/7e809a49.mp3"
+ },
+ {
+  "voice": "narrador",
   "key": "pegue uma bíblia e leia, com a ajuda de um adulto, gênesis 8:2",
   "text": "Pegue uma Bíblia e leia, com a ajuda de um adulto, Gênesis 8:2.",
   "file": "narrador/7f239c96.mp3"
@@ -1261,6 +1453,12 @@
  },
  {
   "voice": "narrador",
+  "key": "gênesis 37:7",
+  "text": "Gênesis 37:7.",
+  "file": "narrador/c281c886.mp3"
+ },
+ {
+  "voice": "narrador",
   "key": "pegue uma bíblia e leia, com a ajuda de um adulto, gênesis 1:21",
   "text": "Pegue uma Bíblia e leia, com a ajuda de um adulto, Gênesis 1:21.",
   "file": "narrador/c2909304.mp3"
@@ -1294,6 +1492,12 @@
   "key": "e havendo deus acabado no dia sétimo a obra que fizera, descansou no sétimo dia de toda a sua obra, que tinha feito",
   "text": "E havendo Deus acabado no dia sétimo a obra que fizera, descansou no sétimo dia de toda a sua obra, que tinha feito.",
   "file": "narrador/c63c0a39.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "gênesis 37:3",
+  "text": "Gênesis 37:3.",
+  "file": "narrador/c681ced2.mp3"
  },
  {
   "voice": "narrador",
@@ -1387,6 +1591,12 @@
  },
  {
   "voice": "narrador",
+  "key": "pegue uma bíblia e leia, com a ajuda de um adulto, gênesis 37:7",
+  "text": "Pegue uma Bíblia e leia, com a ajuda de um adulto, Gênesis 37:7.",
+  "file": "narrador/e4e96c93.mp3"
+ },
+ {
+  "voice": "narrador",
   "key": "gênesis 1:12-13",
   "text": "Gênesis 1:12-13.",
   "file": "narrador/e6857422.mp3"
@@ -1396,6 +1606,12 @@
   "key": "quase!",
   "text": "Quase!",
   "file": "narrador/e835b214.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "pegue uma bíblia e leia, com a ajuda de um adulto, gênesis 37:3",
+  "text": "Pegue uma Bíblia e leia, com a ajuda de um adulto, Gênesis 37:3.",
+  "file": "narrador/e8e972df.mp3"
  },
  {
   "voice": "narrador",
@@ -1975,6 +2191,12 @@
  },
  {
   "voice": "pedrito",
+  "key": "os molhos se inclinaram ao molho de josé",
+  "text": "Os molhos se inclinaram ao molho de José.",
+  "file": "pedrito/34ff7003.mp3"
+ },
+ {
+  "voice": "pedrito",
   "key": "um bem-te-vi!",
   "text": "Um bem-te-vi!",
   "file": "pedrito/385f8d6d.mp3"
@@ -1996,6 +2218,12 @@
   "key": "pense em jesus, que nos ama muito",
   "text": "Pense em Jesus, que nos ama muito.",
   "file": "pedrito/3e34ec19.mp3"
+ },
+ {
+  "voice": "pedrito",
+  "key": "igualzinho ao sonho!",
+  "text": "Igualzinho ao sonho!",
+  "file": "pedrito/3e5b2c18.mp3"
  },
  {
   "voice": "pedrito",
@@ -2155,6 +2383,12 @@
  },
  {
   "voice": "pedrito",
+  "key": "josé me contou um sonho muito diferente!",
+  "text": "José me contou um sonho muito diferente!",
+  "file": "pedrito/6f506bc1.mp3"
+ },
+ {
+  "voice": "pedrito",
   "key": "agora eu lembro tudo!",
   "text": "Agora eu lembro tudo!",
   "file": "pedrito/6fa7c832.mp3"
@@ -2257,6 +2491,12 @@
  },
  {
   "voice": "pedrito",
+  "key": "no sonho, eles estavam amarrando molhos de trigo no campo",
+  "text": "No sonho, eles estavam amarrando molhos de trigo no campo.",
+  "file": "pedrito/8dcf10fa.mp3"
+ },
+ {
+  "voice": "pedrito",
   "key": "pegue o binóculo",
   "text": "Pegue o binóculo.",
   "file": "pedrito/8e1b700c.mp3"
@@ -2272,6 +2512,12 @@
   "key": "este é o último quadro apagado",
   "text": "Este é o último quadro apagado.",
   "file": "pedrito/90d10c5d.mp3"
+ },
+ {
+  "voice": "pedrito",
+  "key": "ajude o pedrito no campo de trigo",
+  "text": "Ajude o Pedrito no campo de trigo",
+  "file": "pedrito/93a07af8.mp3"
  },
  {
   "voice": "pedrito",
@@ -2443,6 +2689,12 @@
  },
  {
   "voice": "pedrito",
+  "key": "vamos fazer igual ao sonho?",
+  "text": "Vamos fazer igual ao sonho?",
+  "file": "pedrito/c3d82b7a.mp3"
+ },
+ {
+  "voice": "pedrito",
   "key": "um tucano!",
   "text": "Um tucano!",
   "file": "pedrito/c5522df3.mp3"
@@ -2566,6 +2818,12 @@
   "key": "que lenço é esse?",
   "text": "Que lenço é esse?",
   "file": "pedrito/f85aa740.mp3"
+ },
+ {
+  "voice": "pedrito",
+  "key": "josé contou o sonho do jeito que foi, sem inventar nada",
+  "text": "José contou o sonho do jeito que foi, sem inventar nada.",
+  "file": "pedrito/f869e55a.mp3"
  },
  {
   "voice": "pedrito",
@@ -2863,6 +3121,12 @@
  },
  {
   "voice": "tico",
+  "key": "no outro sonho, o sol, a lua e onze estrelas se inclinavam a josé",
+  "text": "No outro sonho, o sol, a lua e onze estrelas se inclinavam a José.",
+  "file": "tico/032b8767.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "a arca está toda arrumada",
   "text": "A arca está toda arrumada.",
   "file": "tico/033a3478.mp3"
@@ -2911,6 +3175,12 @@
  },
  {
   "voice": "tico",
+  "key": "josé sonhou que os molhos dos irmãos se inclinavam ao molho dele",
+  "text": "José sonhou que os molhos dos irmãos se inclinavam ao molho dele.",
+  "file": "tico/04ef75a6.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "leve até a marca amarela, na arca",
   "text": "Leve até a marca amarela, na arca.",
   "file": "tico/0550d95e.mp3"
@@ -2926,6 +3196,12 @@
   "key": "fale com noé, do lado da arca",
   "text": "Fale com Noé, do lado da arca",
   "file": "tico/0561539c.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "o dourado aparece entre as cores",
+  "text": "O dourado aparece entre as cores.",
+  "file": "tico/05cffbf4.mp3"
  },
  {
   "voice": "tico",
@@ -2959,9 +3235,21 @@
  },
  {
   "voice": "tico",
+  "key": "que lindo!",
+  "text": "Que lindo!",
+  "file": "tico/06c6f476.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "jesus me ajuda a ser colaborador, como a família de noé",
   "text": "Jesus me ajuda a ser colaborador, como a família de Noé.",
   "file": "tico/06e140e7.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "coração sincero",
+  "text": "Coração Sincero",
+  "file": "tico/0767fe9b.mp3"
  },
  {
   "voice": "tico",
@@ -3163,6 +3451,12 @@
  },
  {
   "voice": "tico",
+  "key": "arraste o vermelho e o azul até as faixas!",
+  "text": "Arraste o vermelho e o azul até as faixas!",
+  "file": "tico/0dd50b6c.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "plantas",
   "text": "Plantas",
   "file": "tico/0e5bf5b9.mp3"
@@ -3178,6 +3472,12 @@
   "key": "agora o altar: traga as pedras, uma de cada vez",
   "text": "Agora o altar: traga as pedras, uma de cada vez.",
   "file": "tico/0f669515.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "hoje, fale sempre a verdade, mesmo quando for difícil, como josé contou os sonhos do jeito que foram",
+  "text": "Hoje, fale sempre a verdade, mesmo quando for difícil, como José contou os sonhos do jeito que foram.",
+  "file": "tico/0f79c679.mp3"
  },
  {
   "voice": "tico",
@@ -3256,6 +3556,18 @@
   "key": "você achou a sexta página do livro dos sete dias!",
   "text": "Você achou a sexta página do Livro dos Sete Dias!",
   "file": "tico/137788fc.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "falta só um pano!",
+  "text": "Falta só um pano!",
+  "file": "tico/138404e7.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "que campo bonito!",
+  "text": "Que campo bonito!",
+  "file": "tico/1417c9b9.mp3"
  },
  {
   "voice": "tico",
@@ -3421,6 +3733,12 @@
  },
  {
   "voice": "tico",
+  "key": "você ajudou jacó com a túnica",
+  "text": "Você ajudou Jacó com a túnica",
+  "file": "tico/19f2df74.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "maçã",
   "text": "Maçã",
   "file": "tico/1a339ea0.mp3"
@@ -3448,6 +3766,12 @@
   "key": "o quadro do voto à bíblia acendeu!",
   "text": "O Quadro do Voto à Bíblia acendeu!",
   "file": "tico/1bc9ce1f.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "fale com jacó quando quiser continuar",
+  "text": "Fale com Jacó quando quiser continuar.",
+  "file": "tico/1bd151c6.mp3"
  },
  {
   "voice": "tico",
@@ -3502,6 +3826,12 @@
   "key": "haja",
   "text": "Haja",
   "file": "tico/1f5a8052.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "mas jacó guardou tudo isso no coração",
+  "text": "Mas Jacó guardou tudo isso no coração.",
+  "file": "tico/1f9e0838.mp3"
  },
  {
   "voice": "tico",
@@ -3925,6 +4255,12 @@
  },
  {
   "voice": "tico",
+  "key": "agora busque mais 2 panos",
+  "text": "Agora busque mais 2 panos.",
+  "file": "tico/300fbbfc.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "a água está baixando",
   "text": "A água está baixando.",
   "file": "tico/3075e230.mp3"
@@ -4015,9 +4351,21 @@
  },
  {
   "voice": "tico",
+  "key": "estamos em canaã",
+  "text": "Estamos em Canaã.",
+  "file": "tico/34a3d7b0.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "sete dias depois, a pomba sai de novo",
   "text": "Sete dias depois, a pomba sai de novo.",
   "file": "tico/34bc7ff4.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "josé ganhou a túnica nova nos campos de canaã!",
+  "text": "José ganhou a túnica nova nos Campos de Canaã!",
+  "file": "tico/3536da5e.mp3"
  },
  {
   "voice": "tico",
@@ -4081,6 +4429,12 @@
  },
  {
   "voice": "tico",
+  "key": "a túnica está pronta!",
+  "text": "A túnica está pronta!",
+  "file": "tico/374b5126.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "regue e veja crescer!",
   "text": "Regue e veja crescer!",
   "file": "tico/3764be73.mp3"
@@ -4090,6 +4444,12 @@
   "key": "cheio de flores",
   "text": "Cheio de flores",
   "file": "tico/3773f858.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "chegue perto do pano e toque no botão de ação",
+  "text": "Chegue perto do pano e toque no botão de ação.",
+  "file": "tico/37b028e0.mp3"
  },
  {
   "voice": "tico",
@@ -4180,6 +4540,12 @@
   "key": "siga a luz até a pomba e depois até a janela",
   "text": "Siga a luz até a pomba e depois até a janela.",
   "file": "tico/3bb096b9.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "tente a outra cor!",
+  "text": "Tente a outra cor!",
+  "file": "tico/3c388511.mp3"
  },
  {
   "voice": "tico",
@@ -4294,6 +4660,12 @@
   "key": "essa tenda tem outra cor",
   "text": "Essa tenda tem outra cor.",
   "file": "tico/3f8a905b.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "um pano para a túnica",
+  "text": "Um pano para a túnica.",
+  "file": "tico/3fb61f26.mp3"
  },
  {
   "voice": "tico",
@@ -4477,6 +4849,12 @@
  },
  {
   "voice": "tico",
+  "key": "arraste cada cor até a faixa da mesma cor",
+  "text": "Arraste cada cor até a faixa da mesma cor.",
+  "file": "tico/47a3f003.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "tábuas para a arca",
   "text": "Tábuas para a arca.",
   "file": "tico/47ad1176.mp3"
@@ -4558,6 +4936,12 @@
   "key": "antes, ainda não havia a expansão no meio das águas",
   "text": "Antes, ainda não havia a expansão no meio das águas.",
   "file": "tico/4bcf93bd.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "o portal para o acampamento fica no sul dos campos",
+  "text": "O portal para o acampamento fica no sul dos campos.",
+  "file": "tico/4cb7ebdb.mp3"
  },
  {
   "voice": "tico",
@@ -4693,6 +5077,12 @@
  },
  {
   "voice": "tico",
+  "key": "se inclinavam ao molho de josé",
+  "text": "Se inclinavam ao molho de José",
+  "file": "tico/530b2231.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "siga a bússola e a trilha de faíscas!",
   "text": "Siga a bússola e a trilha de faíscas!",
   "file": "tico/53538a91.mp3"
@@ -4714,6 +5104,12 @@
   "key": "você achou os pares com o pedrito",
   "text": "Você achou os pares com o Pedrito",
   "file": "tico/53b77672.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "você já está levando um pano!",
+  "text": "Você já está levando um pano!",
+  "file": "tico/53cdb950.mp3"
  },
  {
   "voice": "tico",
@@ -4777,6 +5173,18 @@
  },
  {
   "voice": "tico",
+  "key": "os irmãos ficaram com inveja",
+  "text": "Os irmãos ficaram com inveja.",
+  "file": "tico/58099730.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "leve os panos até a túnica",
+  "text": "Leve os panos até a túnica",
+  "file": "tico/5847a139.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "deus deu chances a todos",
   "text": "Deus deu chances a todos.",
   "file": "tico/58c52cb2.mp3"
@@ -4798,6 +5206,12 @@
   "key": "não mandar mais dilúvio",
   "text": "Não mandar mais dilúvio",
   "file": "tico/598a864a.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "jacó está na frente das tendas",
+  "text": "Jacó está na frente das tendas.",
+  "file": "tico/59e075e6.mp3"
  },
  {
   "voice": "tico",
@@ -4840,6 +5254,12 @@
   "key": "construtor obediente",
   "text": "Construtor Obediente",
   "file": "tico/5b579120.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "ele abre quando você terminar a arca de noé!",
+  "text": "Ele abre quando você terminar a Arca de Noé!",
+  "file": "tico/5b6cab94.mp3"
  },
  {
   "voice": "tico",
@@ -4924,6 +5344,12 @@
   "key": "pegue a folha da oliveira com o bico!",
   "text": "Pegue a folha da oliveira com o bico!",
   "file": "tico/60438f43.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "siga a luz até o próximo pano",
+  "text": "Siga a luz até o próximo pano.",
+  "file": "tico/605c329b.mp3"
  },
  {
   "voice": "tico",
@@ -5125,6 +5551,12 @@
  },
  {
   "voice": "tico",
+  "key": "primeiro pegue um pano colorido",
+  "text": "Primeiro pegue um pano colorido.",
+  "file": "tico/67a47394.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "faltam duas luzes!",
   "text": "Faltam duas luzes!",
   "file": "tico/67d776f4.mp3"
@@ -5140,6 +5572,12 @@
   "key": "a pomba volta para a arca",
   "text": "A pomba volta para a arca.",
   "file": "tico/67ec4410.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "os irmãos dele",
+  "text": "Os irmãos dele",
+  "file": "tico/6800c7ad.mp3"
  },
  {
   "voice": "tico",
@@ -5161,6 +5599,12 @@
  },
  {
   "voice": "tico",
+  "key": "josé chegou!",
+  "text": "José chegou!",
+  "file": "tico/6999816d.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "sobre os montes",
   "text": "Sobre os montes",
   "file": "tico/6a190829.mp3"
@@ -5173,9 +5617,27 @@
  },
  {
   "voice": "tico",
+  "key": "monte a túnica de josé",
+  "text": "Monte a túnica de José",
+  "file": "tico/6ac1e127.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "jacó, que também se chama israel, amava josé e fez para ele uma túnica de várias cores",
+  "text": "Jacó, que também se chama Israel, amava José e fez para ele uma túnica de várias cores.",
+  "file": "tico/6ae287f8.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "deus deu toda a erva que dá semente e toda a árvore em que há fruto que dá semente para mantimento",
   "text": "Deus deu toda a erva que dá semente e toda a árvore em que há fruto que dá semente para mantimento.",
   "file": "tico/6ae6e537.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "a túnica de josé",
+  "text": "A túnica de José.",
+  "file": "tico/6af666f0.mp3"
  },
  {
   "voice": "tico",
@@ -5224,6 +5686,12 @@
   "key": "agora leve os pedaços de luz ao globo, na colina!",
   "text": "Agora leve os pedaços de luz ao Globo, na colina!",
   "file": "tico/6d3f2c3a.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "todos os molhos estão em roda",
+  "text": "Todos os molhos estão em roda.",
+  "file": "tico/6d700b31.mp3"
  },
  {
   "voice": "tico",
@@ -5311,6 +5779,12 @@
  },
  {
   "voice": "tico",
+  "key": "caíam no rio",
+  "text": "Caíam no rio",
+  "file": "tico/70e93fc6.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "assim foi o segundo dia",
   "text": "Assim foi o segundo dia.",
   "file": "tico/728bb279.mp3"
@@ -5344,6 +5818,12 @@
   "key": "um",
   "text": "Um",
   "file": "tico/737d9842.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "volte até jacó, nas tendas",
+  "text": "Volte até Jacó, nas tendas",
+  "file": "tico/73a656be.mp3"
  },
  {
   "voice": "tico",
@@ -5731,6 +6211,12 @@
  },
  {
   "voice": "tico",
+  "key": "josé contou os sonhos com sinceridade",
+  "text": "José contou os sonhos com sinceridade",
+  "file": "tico/81a2eacf.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "jornada do éden",
   "text": "Jornada do Éden.",
   "file": "tico/820bcd64.mp3"
@@ -5791,6 +6277,12 @@
  },
  {
   "voice": "tico",
+  "key": "deus tinha um plano para josé!",
+  "text": "Deus tinha um plano para José!",
+  "file": "tico/84ba9331.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "a diretora cecília chama você na clareira!",
   "text": "A Diretora Cecília chama você na clareira!",
   "file": "tico/84c58718.mp3"
@@ -5812,6 +6304,12 @@
   "key": "este é o vale da arca",
   "text": "Este é o Vale da Arca.",
   "file": "tico/854beb87.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "corra pelo campo e encoste nos molhos caídos!",
+  "text": "Corra pelo campo e encoste nos molhos caídos!",
+  "file": "tico/85608df7.mp3"
  },
  {
   "voice": "tico",
@@ -5989,6 +6487,12 @@
  },
  {
   "voice": "tico",
+  "key": "você pegou o pano!",
+  "text": "Você pegou o pano!",
+  "file": "tico/89d19ba8.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "leve a pedra até o altar",
   "text": "Leve a pedra até o altar.",
   "file": "tico/89dc249c.mp3"
@@ -6052,6 +6556,12 @@
   "key": "eu sou o tico",
   "text": "Eu sou o Tico.",
   "file": "tico/8bde9783.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "no sonho de josé, o que os molhos dos irmãos faziam?",
+  "text": "No sonho de José, o que os molhos dos irmãos faziam?",
+  "file": "tico/8c166170.mp3"
  },
  {
   "voice": "tico",
@@ -6187,6 +6697,12 @@
  },
  {
   "voice": "tico",
+  "key": "um molho foi para a roda!",
+  "text": "Um molho foi para a roda!",
+  "file": "tico/92a800fd.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "corra até a outra estaca",
   "text": "Corra até a outra estaca.",
   "file": "tico/92c3cda2.mp3"
@@ -6232,6 +6748,12 @@
   "key": "três pedaços de luz!",
   "text": "Três pedaços de luz!",
   "file": "tico/941eab35.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "você viu o sonho das estrelas",
+  "text": "Você viu o sonho das estrelas",
+  "file": "tico/946a24d5.mp3"
  },
  {
   "voice": "tico",
@@ -6409,6 +6931,12 @@
  },
  {
   "voice": "tico",
+  "key": "os molhos dos irmãos rodeavam o molho de josé e se inclinavam a ele",
+  "text": "Os molhos dos irmãos rodeavam o molho de José e se inclinavam a ele.",
+  "file": "tico/9e7a3910.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "falta só uma estrela!",
   "text": "Falta só uma estrela!",
   "file": "tico/9eb86a9c.mp3"
@@ -6511,6 +7039,12 @@
  },
  {
   "voice": "tico",
+  "key": "você juntou os molhos em roda",
+  "text": "Você juntou os molhos em roda",
+  "file": "tico/a4616fd7.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "o próximo mundo ainda está sendo preparado",
   "text": "O próximo mundo ainda está sendo preparado.",
   "file": "tico/a4665957.mp3"
@@ -6556,6 +7090,12 @@
   "key": "de dois em dois",
   "text": "De dois em dois",
   "file": "tico/a6682e27.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "quem fez a túnica de várias cores para josé?",
+  "text": "Quem fez a túnica de várias cores para José?",
+  "file": "tico/a6a06aaa.mp3"
  },
  {
   "voice": "tico",
@@ -6622,6 +7162,12 @@
   "key": "brinquedos",
   "text": "Brinquedos",
   "file": "tico/a83f9fce.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "o que você fez hoje conta o começo da história de josé (gênesis 37)",
+  "text": "O que você fez hoje conta o começo da história de José (Gênesis 37).",
+  "file": "tico/a84b7cc5.mp3"
  },
  {
   "voice": "tico",
@@ -6763,6 +7309,12 @@
  },
  {
   "voice": "tico",
+  "key": "o que será que vai acontecer?",
+  "text": "O que será que vai acontecer?",
+  "file": "tico/ad170749.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "quando acender, você poderá ler e ouvir o texto aqui",
   "text": "Quando acender, você poderá ler e ouvir o texto aqui.",
   "file": "tico/ad537505.mp3"
@@ -6772,6 +7324,12 @@
   "key": "falta só um animal!",
   "text": "Falta só um animal!",
   "file": "tico/add092b7.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "volte até jacó, nas tendas!",
+  "text": "Volte até Jacó, nas tendas!",
+  "file": "tico/adda5c4d.mp3"
  },
  {
   "voice": "tico",
@@ -6829,6 +7387,12 @@
  },
  {
   "voice": "tico",
+  "key": "olhe a túnica nova dele!",
+  "text": "Olhe a túnica nova dele!",
+  "file": "tico/b1b84543.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "frutas guardadas!",
   "text": "Frutas guardadas!",
   "file": "tico/b1c7b5f8.mp3"
@@ -6850,6 +7414,12 @@
   "key": "noé e a família obedeceram e foram salvos",
   "text": "Noé e a família obedeceram e foram salvos.",
   "file": "tico/b2ac6e2c.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "o pedrito chama você na beira do campo de trigo!",
+  "text": "O Pedrito chama você na beira do campo de trigo!",
+  "file": "tico/b2de880a.mp3"
  },
  {
   "voice": "tico",
@@ -6943,6 +7513,12 @@
  },
  {
   "voice": "tico",
+  "key": "fale com jacó, nas tendas",
+  "text": "Fale com Jacó, nas tendas",
+  "file": "tico/b6ba7b59.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "o farol ajuda os barcos a acharem o caminho",
   "text": "O farol ajuda os barcos a acharem o caminho.",
   "file": "tico/b7134102.mp3"
@@ -6982,6 +7558,12 @@
   "key": "plante e regue os canteiros",
   "text": "Plante e regue os canteiros",
   "file": "tico/b915ed47.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "josé ganhou a túnica nova",
+  "text": "José ganhou a túnica nova.",
+  "file": "tico/b93e0277.mp3"
  },
  {
   "voice": "tico",
@@ -7111,6 +7693,12 @@
  },
  {
   "voice": "tico",
+  "key": "a túnica e os sonhos de josé",
+  "text": "A túnica e os sonhos de José",
+  "file": "tico/bd32a54f.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "falta só um andar!",
   "text": "Falta só um andar!",
   "file": "tico/bd7cc5f1.mp3"
@@ -7186,6 +7774,12 @@
   "key": "o maior é para o dia",
   "text": "O maior é para o dia.",
   "file": "tico/c0f5d9db.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "é jacó",
+  "text": "É Jacó.",
+  "file": "tico/c0fd686a.mp3"
  },
  {
   "voice": "tico",
@@ -7285,9 +7879,21 @@
  },
  {
   "voice": "tico",
+  "key": "bem-vindo aos campos de canaã!",
+  "text": "Bem-vindo aos Campos de Canaã!",
+  "file": "tico/c5c8fe4f.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "agora ande bem pertinho da arca",
   "text": "Agora ande bem pertinho da arca.",
   "file": "tico/c5e9fcf5.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "costurar",
+  "text": "Costurar",
+  "file": "tico/c6ad4129.mp3"
  },
  {
   "voice": "tico",
@@ -7483,6 +8089,12 @@
  },
  {
   "voice": "tico",
+  "key": "os irmãos de josé ficaram com inveja",
+  "text": "Os irmãos de José ficaram com inveja.",
+  "file": "tico/ce749d1a.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "ainda não havia vida nas águas nem aves no céu",
   "text": "Ainda não havia vida nas águas nem aves no céu.",
   "file": "tico/cebd0968.mp3"
@@ -7537,6 +8149,12 @@
  },
  {
   "voice": "tico",
+  "key": "saíam voando",
+  "text": "Saíam voando",
+  "file": "tico/d0856e9a.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "virou neve",
   "text": "Virou neve",
   "file": "tico/d085ee6f.mp3"
@@ -7576,6 +8194,12 @@
   "key": "as bandeirinhas ficaram nas tendas!",
   "text": "As bandeirinhas ficaram nas tendas!",
   "file": "tico/d1287587.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "jacó amava josé e fez para ele uma túnica de várias cores",
+  "text": "Jacó amava José e fez para ele uma túnica de várias cores.",
+  "file": "tico/d14be373.mp3"
  },
  {
   "voice": "tico",
@@ -7681,6 +8305,12 @@
  },
  {
   "voice": "tico",
+  "key": "o portal de josé do egito está aberto",
+  "text": "O portal de José do Egito está aberto.",
+  "file": "tico/d500b41e.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "quer jogar o próximo dia?",
   "text": "Quer jogar o próximo dia?",
   "file": "tico/d50262e2.mp3"
@@ -7714,6 +8344,12 @@
   "key": "lembre da tábua que você carregou!",
   "text": "Lembre da tábua que você carregou!",
   "file": "tico/d5fb957d.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "leve até a túnica, na marca amarela",
+  "text": "Leve até a túnica, na marca amarela.",
+  "file": "tico/d64dbad2.mp3"
  },
  {
   "voice": "tico",
@@ -7771,6 +8407,12 @@
  },
  {
   "voice": "tico",
+  "key": "lembre quem pediu a sua ajuda!",
+  "text": "Lembre quem pediu a sua ajuda!",
+  "file": "tico/d93714c0.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "por amor a jesus, farei sempre o meu melhor",
   "text": "Por amor a Jesus, farei sempre o meu melhor.",
   "file": "tico/d9419f5f.mp3"
@@ -7792,6 +8434,12 @@
   "key": "deus cuida de quem obedece!",
   "text": "Deus cuida de quem obedece!",
   "file": "tico/da206764.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "olhe aquele senhor de barba!",
+  "text": "Olhe aquele senhor de barba!",
+  "file": "tico/dafa3b70.mp3"
  },
  {
   "voice": "tico",
@@ -7849,6 +8497,12 @@
  },
  {
   "voice": "tico",
+  "key": "jacó costurou o pano na túnica!",
+  "text": "Jacó costurou o pano na túnica!",
+  "file": "tico/dcce4371.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "uma estaca para a corda",
   "text": "Uma estaca para a corda.",
   "file": "tico/dcd15aba.mp3"
@@ -7864,6 +8518,12 @@
   "key": "o que você fez hoje conta o começo da história de noé (gênesis 6)",
   "text": "O que você fez hoje conta o começo da história de Noé (Gênesis 6).",
   "file": "tico/dd12298c.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "um rei",
+  "text": "Um rei",
+  "file": "tico/dd200916.mp3"
  },
  {
   "voice": "tico",
@@ -8017,6 +8677,18 @@
  },
  {
   "voice": "tico",
+  "key": "aqui mora uma família muito grande",
+  "text": "Aqui mora uma família muito grande.",
+  "file": "tico/e6b70d04.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "jesus me ajuda a ser sincero e falar sempre a verdade",
+  "text": "Jesus me ajuda a ser sincero e falar sempre a verdade.",
+  "file": "tico/e6c5fb04.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "ovelhas, girafas e elefantes",
   "text": "Ovelhas, girafas e elefantes.",
   "file": "tico/e7442741.mp3"
@@ -8050,6 +8722,12 @@
   "key": "a diretora cecília chama você!",
   "text": "A Diretora Cecília chama você!",
   "file": "tico/e78359cc.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "este portal leva aos campos de josé, filho de jacó",
+  "text": "Este portal leva aos campos de José, filho de Jacó.",
+  "file": "tico/e7b86c49.mp3"
  },
  {
   "voice": "tico",
@@ -8116,6 +8794,12 @@
   "key": "e deus prometeu: nunca mais um dilúvio vai cobrir a terra",
   "text": "E Deus prometeu: nunca mais um dilúvio vai cobrir a terra.",
   "file": "tico/eb0f23d9.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "o pai dele, jacó",
+  "text": "O pai dele, Jacó",
+  "file": "tico/eb50d9fa.mp3"
  },
  {
   "voice": "tico",
@@ -8539,6 +9223,12 @@
  },
  {
   "voice": "tico",
+  "key": "pegue um pano e leve até a túnica, do lado de jacó!",
+  "text": "Pegue um pano e leve até a túnica, do lado de Jacó!",
+  "file": "tico/fd0cf8b5.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "três fileiras!",
   "text": "Três fileiras!",
   "file": "tico/fd5e2909.mp3"
@@ -8635,6 +9325,12 @@
  },
  {
   "voice": "ze",
+  "key": "o portal de josé do egito está aberto",
+  "text": "O portal de José do Egito está aberto.",
+  "file": "ze/6334499e.mp3"
+ },
+ {
+  "voice": "ze",
   "key": "vamos falar com ele!",
   "text": "Vamos falar com ele!",
   "file": "ze/648d893e.mp3"
@@ -8650,6 +9346,12 @@
   "key": "todos em casa!",
   "text": "Todos em casa!",
   "file": "ze/727583de.mp3"
+ },
+ {
+  "voice": "ze",
+  "key": "jacó está na frente das tendas",
+  "text": "Jacó está na frente das tendas.",
+  "file": "ze/75396266.mp3"
  },
  {
   "voice": "ze",

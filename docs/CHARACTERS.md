@@ -45,3 +45,6 @@ Parado (respirar), andar, falar (cabeça e boca/olhos), acenar, comemorar, pensa
 
 ## Mundo 2: Noé e a família
 Noé (idoso, barba branca, cajado), a esposa de Noé, Sem, Cam, Jafé e as três esposas dos filhos, com túnicas longas, sandálias e véus, sem lenço (`src/world/builders/arca.ts`, aprovados em 11/12/2026). As esposas não têm nome inventado. Vozes: `noe`, `filhos` e `esposas` em `scripts/voices/voices.json`. Detalhes em `MUNDO_2.md`.
+
+## Mundo 3: José e a família
+José jovem (17 anos, Gn 37:2) com a túnica de várias cores: manto aberto de listras verticais vermelhas e azuis, sempre com um filete dourado entre elas, sobre túnica branca com cinto vermelho (escolha do responsável em 13/12/2026, para não lembrar uma bandeira de arco-íris). José governador (Gn 41:42: linho fino, colar de ouro e anel, barbeado como em Gn 41:14), Jacó idoso com cajado, os dez irmãos mais velhos (nomes da ACF, Gn 35:23-26; só Rúben, Simeão e Judá falam na Missão 1), Benjamim (o caçula), Potifar (oficial de Faraó, capitão da guarda) e Faraó (lenço real azul e ouro, sem serpente, cajado ou mangual). Bonecos em `src/world/builders/jose.ts`, aprovados em 13/12/2026. Vozes: `jose`, `jaco`, `irmaos` e `benjamim`. Detalhes em `MUNDO_3.md`.

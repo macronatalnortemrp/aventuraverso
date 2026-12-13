@@ -46,6 +46,22 @@ export const creekZ = (x: number) => VALE.z - 34 + 5 * Math.sin((x - VALE.x) * 0
 /** o vale começa depois desta coordenada x */
 const VALE_X0 = 250;
 
+/*
+ * Mundo 3, os Campos de Canaã (docs/MUNDO_3.md): na mesma cena, longe ao sul, e só se chega pelo portal.
+ * Morros suaves, o acampamento de tendas de Jacó no meio, um campo de trigo ao norte e um morro a oeste.
+ */
+export const CANAA = { x: 0, z: 400 };
+/** área de jogo dos campos */
+export const CANAA_E: Ell = { x: CANAA.x, z: CANAA.z, rx: 70, rz: 56 };
+/** acampamento de tendas de Jacó (plano) */
+export const TENTS = { x: CANAA.x, z: CANAA.z + 8, r: 15 };
+/** campo de trigo, ao norte (plano): centro e meias medidas */
+export const WHEAT = { x: CANAA.x, z: CANAA.z - 26, hx: 22, hz: 10 };
+/** morro a oeste, com o pano dourado no alto */
+export const MOUND = { x: CANAA.x - 42, z: CANAA.z - 14, r: 7, h: 4.6 };
+/** os campos começam depois desta coordenada z */
+const CANAA_Z0 = 250;
+
 /** distância aproximada (m) até a borda da elipse: negativa dentro */
 export function ellD(x: number, z: number, e: Ell) {
   return (Math.hypot((x - e.x) / e.rx, (z - e.z) / e.rz) - 1) * Math.min(e.rx, e.rz);
@@ -54,6 +70,7 @@ export function ellD(x: number, z: number, e: Ell) {
 /** distância (m) para fora da área de jogo (acampamento + margem do Lago Grande): negativa dentro */
 export function worldOut(x: number, z: number) {
   if (x > VALE_X0) return ellD(x, z, VALE_E);
+  if (z > CANAA_Z0) return ellD(x, z, CANAA_E);
   return Math.min(Math.hypot(x, z) - EDGE, ellD(x, z, SHORE));
 }
 
@@ -71,6 +88,17 @@ function valeH(x: number, z: number) {
   const dl = Math.hypot(x - LEDGE.x, z - LEDGE.z);
   if (dl < LEDGE.r + 0.6) h = Math.max(h, LEDGE.h * (1 - sm(LEDGE.r - 0.6, LEDGE.r + 0.6, dl)));
   return h + sm(-3, 12, ellD(x, z, VALE_E)) * 8;
+}
+
+/** Altura dos Campos de Canaã: morros suaves, tendas e trigo no plano, o morro do pano dourado e morros na borda. */
+function canaaH(x: number, z: number) {
+  let h = 0.7 + 0.55 * Math.sin(x * 0.09 + 0.4) * Math.cos(z * 0.08) + 0.3 * Math.sin(x * 0.04 + z * 0.05) + 0.08 * Math.sin(x * 0.5 - z * 0.41);
+  h *= sm(TENTS.r - 2, TENTS.r + 6, Math.hypot(x - TENTS.x, z - TENTS.z));
+  const field = Math.max(Math.abs(x - WHEAT.x) - WHEAT.hx, Math.abs(z - WHEAT.z) - WHEAT.hz);
+  h *= sm(-1, 6, field);
+  const dm = Math.hypot(x - MOUND.x, z - MOUND.z);
+  if (dm < MOUND.r + 0.6) h = Math.max(h, MOUND.h * (1 - sm(MOUND.r - 0.6, MOUND.r + 0.6, dm)));
+  return h + sm(-3, 12, ellD(x, z, CANAA_E)) * 8;
 }
 
 /** Trilhas de terra: [x1, z1, x2, z2] */
@@ -100,6 +128,7 @@ export function pathD(x: number, z: number) {
 /** Altura do terreno: ondulação suave, clareira plana, colina, bacia do lago e borda elevada. */
 export function H(x: number, z: number) {
   if (x > VALE_X0) return valeH(x, z);
+  if (z > CANAA_Z0) return canaaH(x, z);
   let n =
     0.32 * Math.sin(x * 0.21 + 1.3) * Math.cos(z * 0.17) +
     0.22 * Math.sin(x * 0.07 - z * 0.11 + 0.5) +
