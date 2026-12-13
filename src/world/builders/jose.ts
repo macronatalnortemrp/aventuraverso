@@ -87,6 +87,13 @@ export function makeJose(): Rig {
   return r;
 }
 
+/** José sem a túnica de várias cores, que os irmãos tiraram (Gn 37:23): só a túnica branca e o cinto vermelho. */
+export function makeJoseSemTunica(): Rig {
+  const r = robed(JOSE_LOOK, 0xf6f1e4, RED);
+  part(r.torso, 0.4, 0.08, 0.04, GOLD, 0, 0.8, 0.31, 0.02, 0.4);
+  return r;
+}
+
 /** José governador do Egito (Gn 41:14, 42): barbeado, linho fino, colar de ouro e o anel de Faraó. */
 export const JOSE_GOV_LOOK: Look = { n: 'José governador', skin: FAMILY_SKIN, hair: 0x1a120c, style: 'short', eye: '#3a2a1a', scale: 1.26 };
 export function makeJoseGovernador(): Rig {
@@ -144,6 +151,33 @@ export function makeBenjamim(): Rig {
   return r;
 }
 
+/** O homem que acha José andando pelo campo (Gn 37:15): pastor simples, sem nome na Bíblia. */
+export const HOMEM_LOOK: Look = { n: 'Homem no campo', skin: 0xb07048, hair: 0x6a6a6a, style: 'short', eye: '#2a1a12', scale: 1.22 };
+export function makeHomemCampo(): Rig {
+  const r = robed(HOMEM_LOOK, 0x8a7a5a, 0x5a3a22);
+  beard(r, 0x7a7a7a);
+  veil(r, 0xd8c8a0);
+  const staff = part(r.arms[1], 0.12, 2.6, 0.12, 0x8a6238, 0, -0.4, 0.18, 0.05);
+  part(staff, 0.24, 0.26, 0.24, 0x6e4a2a, 0, 1.26, 0, 0.1);
+  return r;
+}
+
+/** Mercadores da caravana de Gileade (Gn 37:25): turbante, manto listrado de viagem, sem nome. */
+const MERCADORES = [
+  { skin: 0x9a6038, robe: 0xd8b878, band: 0x8a3b2a, turban: 0xf1e6cc },
+  { skin: 0x8a5432, robe: 0x6a5a8a, band: 0xe9c46a, turban: 0xc8322e },
+  { skin: 0xa86a44, robe: 0x4f7a6a, band: 0xd9c27a, turban: 0xe8dcc0 },
+];
+export function makeMercador(i: number): Rig {
+  const d = MERCADORES[i % MERCADORES.length];
+  const r = robed({ n: 'Mercador', skin: d.skin, hair: 0x141414, style: 'short', eye: '#1e120a', scale: 1.22 }, d.robe, d.band);
+  beard(r, 0x1a120c);
+  part(r.head, 1.16, 0.42, 1.1, d.turban, 0, 0.5, -0.02, 0.18); // turbante
+  part(r.head, 1.2, 0.12, 1.14, d.band, 0, 0.4, -0.02, 0.05);
+  for (const x of [-0.3, 0.3]) part(r.torso, 0.08, 0.88, 0.64, d.band, x, 0.36, 0, 0.02); // listras do manto
+  return r;
+}
+
 /** Potifar, oficial de Faraó, capitão da guarda (Gn 39:1): linho branco, faixa vermelha e bastão de comando. */
 export const POTIFAR_LOOK: Look = { n: 'Potifar', skin: 0x9a6038, hair: 0x141414, style: 'long', eye: '#1e120a', scale: 1.3 };
 export function makePotifar(): Rig {
@@ -195,4 +229,5 @@ export const RETRATOS_JOSE = [
   { nome: 'Simeão', make: () => makeIrmao(1) },
   { nome: 'Judá', make: () => makeIrmao(3) },
   { nome: 'Benjamim', make: makeBenjamim },
+  { nome: 'Homem no campo', make: makeHomemCampo },
 ];

@@ -199,6 +199,12 @@
  },
  {
   "voice": "estrelino",
+  "key": "que procuras?",
+  "text": "Que procuras?",
+  "file": "estrelino/683b66d7.mp3"
+ },
+ {
+  "voice": "estrelino",
   "key": "olá!",
   "text": "Olá!",
   "file": "estrelino/82cc30cb.mp3"
@@ -232,6 +238,12 @@
   "key": "obrigado pela ajuda",
   "text": "Obrigado pela ajuda.",
   "file": "estrelino/d655b4e8.mp3"
+ },
+ {
+  "voice": "estrelino",
+  "key": "foram-se daqui; porque ouvi-os dizer: vamos a dotã",
+  "text": "Foram-se daqui; porque ouvi-os dizer: Vamos a Dotã.",
+  "file": "estrelino/e5151044.mp3"
  },
  {
   "voice": "estrelino",
@@ -379,6 +391,24 @@
  },
  {
   "voice": "irmaos",
+  "key": "eu queria levar josé de volta para o nosso pai",
+  "text": "Eu queria levar José de volta para o nosso pai.",
+  "file": "irmaos/22878c1a.mp3"
+ },
+ {
+  "voice": "irmaos",
+  "key": "vamos vendê-lo a estes mercadores",
+  "text": "Vamos vendê-lo a estes mercadores.",
+  "file": "irmaos/2fccf4c1.mp3"
+ },
+ {
+  "voice": "irmaos",
+  "key": "lá vem o josé, o sonhador",
+  "text": "Lá vem o José, o sonhador.",
+  "file": "irmaos/30594118.mp3"
+ },
+ {
+  "voice": "irmaos",
   "key": "cuidamos das ovelhas do nosso pai",
   "text": "Cuidamos das ovelhas do nosso pai.",
   "file": "irmaos/337495a4.mp3"
@@ -403,9 +433,63 @@
  },
  {
   "voice": "irmaos",
+  "key": "eu quero levar josé de volta para o nosso pai",
+  "text": "Eu quero levar José de volta para o nosso pai.",
+  "file": "irmaos/894ab34d.mp3"
+ },
+ {
+  "voice": "irmaos",
+  "key": "e encha o odre de água no poço!",
+  "text": "E encha o odre de água no poço!",
+  "file": "irmaos/97cc222d.mp3"
+ },
+ {
+  "voice": "irmaos",
+  "key": "olhem!",
+  "text": "Olhem!",
+  "file": "irmaos/97cec4d8.mp3"
+ },
+ {
+  "voice": "irmaos",
+  "key": "coloquem o josé nesta cova",
+  "text": "Coloquem o José nesta cova.",
+  "file": "irmaos/9d652205.mp3"
+ },
+ {
+  "voice": "irmaos",
+  "key": "não façam mal a ele!",
+  "text": "Não façam mal a ele!",
+  "file": "irmaos/af2bced2.mp3"
+ },
+ {
+  "voice": "irmaos",
   "key": "eu sou judá",
   "text": "Eu sou Judá.",
   "file": "irmaos/bb97f141.mp3"
+ },
+ {
+  "voice": "irmaos",
+  "key": "que proveito haverá em fazer mal ao nosso irmão?",
+  "text": "que proveito haverá em fazer mal ao nosso irmão?",
+  "file": "irmaos/c763ac1d.mp3"
+ },
+ {
+  "voice": "irmaos",
+  "key": "leve este pão para ele, no cesto",
+  "text": "Leve este pão para ele, no cesto.",
+  "file": "irmaos/d7b24f8a.mp3"
+ },
+ {
+  "voice": "irmaos",
+  "key": "não vamos fazer mal ao nosso irmão",
+  "text": "Não vamos fazer mal ao nosso irmão.",
+  "file": "irmaos/da1f0022.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "procurem os irmãos perto do curral!",
+  "text": "Procurem os irmãos perto do curral!",
+  "file": "jaco/1efecaf3.mp3"
  },
  {
   "voice": "jaco",
@@ -424,6 +508,18 @@
   "key": "olá!",
   "text": "Olá!",
   "file": "jaco/3acc1c47.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "logo, logo vamos conversar de novo",
+  "text": "Logo, logo vamos conversar de novo.",
+  "file": "jaco/3e9ea6a4.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "que saudade do meu filho josé!",
+  "text": "Que saudade do meu filho José!",
+  "file": "jaco/46a48ab8.mp3"
  },
  {
   "voice": "jaco",
@@ -463,6 +559,18 @@
  },
  {
   "voice": "jaco",
+  "key": "os meus filhos estão longe, cuidando das ovelhas",
+  "text": "Os meus filhos estão longe, cuidando das ovelhas.",
+  "file": "jaco/b8389bed.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "josé, vá ver como estão os seus irmãos e me traga notícias",
+  "text": "José, vá ver como estão os seus irmãos e me traga notícias.",
+  "file": "jaco/baaf34bc.mp3"
+ },
+ {
+  "voice": "jaco",
   "key": "logo, logo vamos trabalhar juntos",
   "text": "Logo, logo vamos trabalhar juntos.",
   "file": "jaco/c194ff50.mp3"
@@ -472,6 +580,18 @@
   "key": "deus cuida da nossa família",
   "text": "Deus cuida da nossa família.",
   "file": "jaco/cdb2bfab.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "os irmãos de josé costumam ficar perto do curral, a leste",
+  "text": "Os irmãos de José costumam ficar perto do curral, a leste.",
+  "file": "jaco/d22ec233.mp3"
+ },
+ {
+  "voice": "jaco",
+  "key": "você vai junto com ele?",
+  "text": "Você vai junto com ele?",
+  "file": "jaco/d3f0e82e.mp3"
  },
  {
   "voice": "jaco",
@@ -496,6 +616,12 @@
   "key": "eis que o sol, e a lua, e onze estrelas se inclinavam a mim",
   "text": "Eis que o sol, e a lua, e onze estrelas se inclinavam a mim.",
   "file": "jose/7ab20b51.mp3"
+ },
+ {
+  "voice": "jose",
+  "key": "procuro meus irmãos",
+  "text": "Procuro meus irmãos.",
+  "file": "jose/b2bbb859.mp3"
  },
  {
   "voice": "jose",
@@ -871,6 +997,12 @@
  },
  {
   "voice": "narrador",
+  "key": "disse, pois, israel a josé: não apascentam os teus irmãos junto de siquém?",
+  "text": "Disse, pois, Israel a José: Não apascentam os teus irmãos junto de Siquém?",
+  "file": "narrador/381e2492.mp3"
+ },
+ {
+  "voice": "narrador",
   "key": "gênesis 1:11",
   "text": "Gênesis 1:11.",
   "file": "narrador/3af74052.mp3"
@@ -940,6 +1072,12 @@
   "key": "e foi a tarde e a manhã, o dia terceiro",
   "text": "E foi a tarde e a manhã, o dia terceiro.",
   "file": "narrador/4e42a563.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "e disse aquele homem: foram-se daqui; porque ouvi-os dizer: vamos a dotã",
+  "text": "E disse aquele homem: Foram-se daqui; porque ouvi-os dizer: Vamos a Dotã.",
+  "file": "narrador/4efff63c.mp3"
  },
  {
   "voice": "narrador",
@@ -1015,6 +1153,12 @@
  },
  {
   "voice": "narrador",
+  "key": "vem, e enviar-te-ei a eles",
+  "text": "Vem, e enviar-te-ei a eles.",
+  "file": "narrador/5d87441b.mp3"
+ },
+ {
+  "voice": "narrador",
   "key": "e criou deus o homem à sua imagem; à imagem de deus o criou; homem e mulher os criou",
   "text": "E criou Deus o homem à sua imagem; à imagem de Deus o criou; homem e mulher os criou.",
   "file": "narrador/5ebd8ae7.mp3"
@@ -1048,6 +1192,12 @@
   "key": "dia 5: peixes e aves",
   "text": "Dia 5: Peixes e Aves",
   "file": "narrador/62364f31.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "gênesis 37:24",
+  "text": "Gênesis 37:24.",
+  "file": "narrador/625aef83.mp3"
  },
  {
   "voice": "narrador",
@@ -1093,9 +1243,27 @@
  },
  {
   "voice": "narrador",
+  "key": "gênesis 37:28",
+  "text": "Gênesis 37:28.",
+  "file": "narrador/6e5b0267.mp3"
+ },
+ {
+  "voice": "narrador",
   "key": "dia 4: sol, lua e estrelas",
   "text": "Dia 4: Sol, Lua e Estrelas",
   "file": "narrador/6e7de74a.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "e o senhor estava com josé",
+  "text": "E o Senhor estava com José.",
+  "file": "narrador/6fd3c5cb.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "e ele disse: procuro meus irmãos; dize-me, peço-te, onde eles apascentam",
+  "text": "E ele disse: Procuro meus irmãos; dize-me, peço-te, onde eles apascentam.",
+  "file": "narrador/73d0b90d.mp3"
  },
  {
   "voice": "narrador",
@@ -1195,9 +1363,21 @@
  },
  {
   "voice": "narrador",
+  "key": "pegue uma bíblia e leia, com a ajuda de um adulto, gênesis 37:28",
+  "text": "Pegue uma Bíblia e leia, com a ajuda de um adulto, Gênesis 37:28.",
+  "file": "narrador/887d999c.mp3"
+ },
+ {
+  "voice": "narrador",
   "key": "e o amor de um deus criador",
   "text": "E o amor de um Deus criador.",
   "file": "narrador/89f42a69.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "pegue uma bíblia e leia, com a ajuda de um adulto, gênesis 37:24",
+  "text": "Pegue uma Bíblia e leia, com a ajuda de um adulto, Gênesis 37:24.",
+  "file": "narrador/8c7d9fe8.mp3"
  },
  {
   "voice": "narrador",
@@ -1417,6 +1597,18 @@
  },
  {
   "voice": "narrador",
+  "key": "e achou-o um homem, porque eis que andava errante pelo campo, e perguntou-lhe o homem, dizendo: que procuras?",
+  "text": "E achou-o um homem, porque eis que andava errante pelo campo, e perguntou-lhe o homem, dizendo: Que procuras?",
+  "file": "narrador/bc30db5a.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "e o senhor estava com josé, e foi homem próspero; e estava na casa de seu senhor egípcio",
+  "text": "E o Senhor estava com José, e foi homem próspero; e estava na casa de seu senhor egípcio.",
+  "file": "narrador/bd736e78.mp3"
+ },
+ {
+  "voice": "narrador",
   "key": "pegue uma bíblia e leia, com a ajuda de um adulto, gênesis 1:31",
   "text": "Pegue uma Bíblia e leia, com a ajuda de um adulto, Gênesis 1:31.",
   "file": "narrador/be8e4e21.mp3"
@@ -1507,6 +1699,12 @@
  },
  {
   "voice": "narrador",
+  "key": "e tomaram-no, e lançaram-no na cova; porém a cova estava vazia, não havia água nela",
+  "text": "E tomaram-no, e lançaram-no na cova; porém a cova estava vazia, não havia água nela.",
+  "file": "narrador/c7b6f600.mp3"
+ },
+ {
+  "voice": "narrador",
   "key": "e viu deus tudo quanto tinha feito, e eis que era muito bom; e foi a tarde e a manhã, o dia sexto",
   "text": "E viu Deus tudo quanto tinha feito, e eis que era muito bom; e foi a tarde e a manhã, o dia sexto.",
   "file": "narrador/cb3a4992.mp3"
@@ -1570,6 +1768,12 @@
   "key": "e amando a cristo faremos",
   "text": "E amando a Cristo faremos",
   "file": "narrador/dc33a22b.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "passando, pois, os mercadores midianitas, tiraram e alçaram a josé da cova, e venderam josé por vinte moedas de prata, aos ismaelitas, os quais levaram josé ao egito",
+  "text": "Passando, pois, os mercadores midianitas, tiraram e alçaram a José da cova, e venderam José por vinte moedas de prata, aos ismaelitas, os quais levaram José ao Egito.",
+  "file": "narrador/dde8ddf6.mp3"
  },
  {
   "voice": "narrador",
@@ -1669,9 +1873,27 @@
  },
  {
   "voice": "narrador",
+  "key": "e ele respondeu: eis-me aqui",
+  "text": "E ele respondeu: Eis-me aqui.",
+  "file": "narrador/f508d34e.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "josé, pois, seguiu atrás de seus irmãos, e achou-os em dotã",
+  "text": "José, pois, seguiu atrás de seus irmãos, e achou-os em Dotã.",
+  "file": "narrador/f5301223.mp3"
+ },
+ {
+  "voice": "narrador",
   "key": "cerraram-se também as fontes do abismo e as janelas dos céus, e a chuva dos céus deteve-se",
   "text": "Cerraram-se também as fontes do abismo e as janelas dos céus, e a chuva dos céus deteve-se.",
   "file": "narrador/f82797d5.mp3"
+ },
+ {
+  "voice": "narrador",
+  "key": "mundo 3, missão 2: o poço e a caravana",
+  "text": "Mundo 3, Missão 2: o poço e a caravana",
+  "file": "narrador/fb28f3d3.mp3"
  },
  {
   "voice": "narrador",
@@ -2137,9 +2359,21 @@
  },
  {
   "voice": "pedrito",
+  "key": "mas josé não estava sozinho",
+  "text": "Mas José não estava sozinho.",
+  "file": "pedrito/1e68f6b0.mp3"
+ },
+ {
+  "voice": "pedrito",
   "key": "os bichos ficaram com medo!",
   "text": "Os bichos ficaram com medo!",
   "file": "pedrito/1f9b2f50.mp3"
+ },
+ {
+  "voice": "pedrito",
+  "key": "os camelos levam especiarias para o egito",
+  "text": "Os camelos levam especiarias para o Egito.",
+  "file": "pedrito/200e31d7.mp3"
  },
  {
   "voice": "pedrito",
@@ -2164,6 +2398,12 @@
   "key": "os montes apareceram!",
   "text": "Os montes apareceram!",
   "file": "pedrito/29b5f674.mp3"
+ },
+ {
+  "voice": "pedrito",
+  "key": "uma caravana de camelos!",
+  "text": "Uma caravana de camelos!",
+  "file": "pedrito/2acca1ee.mp3"
  },
  {
   "voice": "pedrito",
@@ -2410,6 +2650,12 @@
   "key": "duvido você achar todos os pares!",
   "text": "Duvido você achar todos os pares!",
   "file": "pedrito/739c4fdf.mp3"
+ },
+ {
+  "voice": "pedrito",
+  "key": "siga a caravana com o pedrito",
+  "text": "Siga a caravana com o Pedrito",
+  "file": "pedrito/75a08497.mp3"
  },
  {
   "voice": "pedrito",
@@ -2683,6 +2929,18 @@
  },
  {
   "voice": "pedrito",
+  "key": "vamos até o fim do caminho!",
+  "text": "Vamos até o fim do caminho!",
+  "file": "pedrito/bc282b42.mp3"
+ },
+ {
+  "voice": "pedrito",
+  "key": "olhe lá longe!",
+  "text": "Olhe lá longe!",
+  "file": "pedrito/be04d2c7.mp3"
+ },
+ {
+  "voice": "pedrito",
   "key": "eu sou o pedrito",
   "text": "Eu sou o Pedrito.",
   "file": "pedrito/c0018641.mp3"
@@ -2698,6 +2956,12 @@
   "key": "um tucano!",
   "text": "Um tucano!",
   "file": "pedrito/c5522df3.mp3"
+ },
+ {
+  "voice": "pedrito",
+  "key": "a caravana levou josé para o egito",
+  "text": "A caravana levou José para o Egito.",
+  "file": "pedrito/c5cf3d89.mp3"
  },
  {
   "voice": "pedrito",
@@ -3307,6 +3571,12 @@
  },
  {
   "voice": "tico",
+  "key": "os irmãos de josé foram cuidar das ovelhas, bem longe",
+  "text": "Os irmãos de José foram cuidar das ovelhas, bem longe.",
+  "file": "tico/0972ac3b.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "vi umas moedas brilhando lá no fundo do lago",
   "text": "Vi umas moedas brilhando lá no fundo do lago...",
   "file": "tico/098776e3.mp3"
@@ -3607,6 +3877,12 @@
  },
  {
   "voice": "tico",
+  "key": "vamos com ele procurar os irmãos",
+  "text": "Vamos com ele procurar os irmãos.",
+  "file": "tico/152cafea.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "onde estão os animais?",
   "text": "Onde estão os animais?",
   "file": "tico/155bfd73.mp3"
@@ -3637,9 +3913,21 @@
  },
  {
   "voice": "tico",
+  "key": "o que você fez hoje conta a história de josé em gênesis 37 e 39",
+  "text": "O que você fez hoje conta a história de José em Gênesis 37 e 39.",
+  "file": "tico/166e141a.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "deus disse: produzam as águas abundantemente répteis de alma vivente",
   "text": "Deus disse: Produzam as águas abundantemente répteis de alma vivente.",
   "file": "tico/169bcb48.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "espere parar de balançar",
+  "text": "Espere parar de balançar.",
+  "file": "tico/16be14a1.mp3"
  },
  {
   "voice": "tico",
@@ -3676,6 +3964,12 @@
   "key": "mais tarde, à noite, este telescópio vai mostrar as estrelas",
   "text": "Mais tarde, à noite, este telescópio vai mostrar as estrelas.",
   "file": "tico/17d5d52e.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "josé pegou o pão e a água!",
+  "text": "José pegou o pão e a água!",
+  "file": "tico/17f1d30d.mp3"
  },
  {
   "voice": "tico",
@@ -3751,6 +4045,12 @@
  },
  {
   "voice": "tico",
+  "key": "vazia, sem água",
+  "text": "Vazia, sem água",
+  "file": "tico/1a66d03c.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "primeiro pegue comida com a família, perto das tendas",
   "text": "Primeiro pegue comida com a família, perto das tendas.",
   "file": "tico/1b105b0c.mp3"
@@ -3799,9 +4099,21 @@
  },
  {
   "voice": "tico",
+  "key": "procure as moedas no versículo",
+  "text": "Procure as moedas no versículo.",
+  "file": "tico/1d93dd62.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "os animais vão gostar",
   "text": "Os animais vão gostar.",
   "file": "tico/1db832a4.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "bateu na pedra",
+  "text": "Bateu na pedra.",
+  "file": "tico/1dfaf726.mp3"
  },
  {
   "voice": "tico",
@@ -3991,6 +4303,12 @@
  },
  {
   "voice": "tico",
+  "key": "o odre está cheio de água!",
+  "text": "O odre está cheio de água!",
+  "file": "tico/24c3e11c.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "este botão mostra o joystick e os botões a e b, para pular e mergulhar",
   "text": "Este botão mostra o joystick e os botões A e B, para pular e mergulhar.",
   "file": "tico/250e228c.mp3"
@@ -4030,6 +4348,12 @@
   "key": "vamos descobrir o que deus fez?",
   "text": "Vamos descobrir o que Deus fez?",
   "file": "tico/26b37144.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "o senhor estava com josé",
+  "text": "O Senhor estava com José.",
+  "file": "tico/26b40a5a.mp3"
  },
  {
   "voice": "tico",
@@ -4213,6 +4537,12 @@
  },
  {
   "voice": "tico",
+  "key": "os irmãos estão em dotã!",
+  "text": "Os irmãos estão em Dotã!",
+  "file": "tico/2ed6e02e.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "o sétimo dia: o descanso",
   "text": "O sétimo dia: o descanso",
   "file": "tico/2edd22f3.mp3"
@@ -4240,6 +4570,12 @@
   "key": "fale com noé, no andar de cima",
   "text": "Fale com Noé, no andar de cima",
   "file": "tico/2f58b2fb.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "agora encha o odre de água no poço!",
+  "text": "Agora encha o odre de água no poço!",
+  "file": "tico/2f5ce344.mp3"
  },
  {
   "voice": "tico",
@@ -4306,6 +4642,12 @@
   "key": "qual luminar deus fez para governar a noite?",
   "text": "Qual luminar Deus fez para governar a noite?",
   "file": "tico/327ca642.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "confio em deus",
+  "text": "Confio em Deus",
+  "file": "tico/329bd3e7.mp3"
  },
  {
   "voice": "tico",
@@ -4459,6 +4801,12 @@
  },
  {
   "voice": "tico",
+  "key": "solte para o cesto parar de balançar",
+  "text": "Solte para o cesto parar de balançar.",
+  "file": "tico/380aedbf.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "primeiro pegue uma semente no cesto",
   "text": "Primeiro pegue uma semente no cesto.",
   "file": "tico/3838a808.mp3"
@@ -4507,6 +4855,12 @@
  },
  {
   "voice": "tico",
+  "key": "josé foi levado ao egito, mas deus estava com ele",
+  "text": "José foi levado ao Egito, mas Deus estava com ele.",
+  "file": "tico/3a57dd6f.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "o globo ficou completo",
   "text": "O Globo ficou completo",
   "file": "tico/3a7ed761.mp3"
@@ -4528,6 +4882,12 @@
   "key": "deus cuidou de noé e cuida de você também",
   "text": "Deus cuidou de Noé e cuida de você também.",
   "file": "tico/3b7db2f1.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "vá até o fim do caminho, no deserto!",
+  "text": "Vá até o fim do caminho, no deserto!",
+  "file": "tico/3b92dac4.mp3"
  },
  {
   "voice": "tico",
@@ -4585,6 +4945,12 @@
  },
  {
   "voice": "tico",
+  "key": "hoje, quando sentir medo ou ficar triste, faça uma oração curta e lembre: deus está comigo",
+  "text": "Hoje, quando sentir medo ou ficar triste, faça uma oração curta e lembre: Deus está comigo.",
+  "file": "tico/3da6d6ba.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "feio",
   "text": "Feio",
   "file": "tico/3dc59475.mp3"
@@ -4633,6 +4999,12 @@
  },
  {
   "voice": "tico",
+  "key": "fale com ele, em dotã!",
+  "text": "Fale com ele, em Dotã!",
+  "file": "tico/3f1d5622.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "uau!",
   "text": "Uau!",
   "file": "tico/3f3f9f00.mp3"
@@ -4672,6 +5044,12 @@
   "key": "toque ou segure para bater as asas",
   "text": "Toque ou segure para bater as asas.",
   "file": "tico/4004b88b.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "mas deus continuava cuidando dele, todos os dias!",
+  "text": "Mas Deus continuava cuidando dele, todos os dias!",
+  "file": "tico/404e1968.mp3"
  },
  {
   "voice": "tico",
@@ -4729,6 +5107,12 @@
  },
  {
   "voice": "tico",
+  "key": "olhe, jacó está chamando!",
+  "text": "Olhe, Jacó está chamando!",
+  "file": "tico/42d30820.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "ande atrás dos animais, na direção da porta",
   "text": "Ande atrás dos animais, na direção da porta.",
   "file": "tico/42d685a0.mp3"
@@ -4750,6 +5134,12 @@
   "key": "quando a terra produziu as plantas, o que deus viu?",
   "text": "Quando a terra produziu as plantas, o que Deus viu?",
   "file": "tico/4383dd48.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "o pedrito chama você no caminho, perto da cova!",
+  "text": "O Pedrito chama você no caminho, perto da cova!",
+  "file": "tico/43cbc18b.mp3"
  },
  {
   "voice": "tico",
@@ -4933,6 +5323,12 @@
  },
  {
   "voice": "tico",
+  "key": "a cova está vazia, sem água",
+  "text": "A cova está vazia, sem água.",
+  "file": "tico/4b7e85e5.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "antes, ainda não havia a expansão no meio das águas",
   "text": "Antes, ainda não havia a expansão no meio das águas.",
   "file": "tico/4bcf93bd.mp3"
@@ -5029,6 +5425,12 @@
  },
  {
   "voice": "tico",
+  "key": "a cova estava vazia, não havia água nela",
+  "text": "A cova estava vazia, não havia água nela.",
+  "file": "tico/4fd0a6bc.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "suas mãos já estão ocupadas!",
   "text": "Suas mãos já estão ocupadas!",
   "file": "tico/4fdd8f00.mp3"
@@ -5038,6 +5440,12 @@
   "key": "assim terminou o quarto dia",
   "text": "Assim terminou o quarto dia.",
   "file": "tico/4ffbd8bd.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "josé recebeu o pão e a água!",
+  "text": "José recebeu o pão e a água!",
+  "file": "tico/5069db56.mp3"
  },
  {
   "voice": "tico",
@@ -5095,6 +5503,12 @@
  },
  {
   "voice": "tico",
+  "key": "solte e espere ele parar",
+  "text": "Solte e espere ele parar.",
+  "file": "tico/53733b58.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "estrelas",
   "text": "Estrelas",
   "file": "tico/539a1347.mp3"
@@ -5134,6 +5548,12 @@
   "key": "de muitas espécies",
   "text": "De muitas espécies",
   "file": "tico/54f42f75.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "o cesto está balançando!",
+  "text": "O cesto está balançando!",
+  "file": "tico/5523bcc6.mp3"
  },
  {
   "voice": "tico",
@@ -5179,6 +5599,12 @@
  },
  {
   "voice": "tico",
+  "key": "jacó mandou josé ver como estavam os irmãos, e eles estavam em dotã",
+  "text": "Jacó mandou José ver como estavam os irmãos, e eles estavam em Dotã.",
+  "file": "tico/58421258.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "leve os panos até a túnica",
   "text": "Leve os panos até a túnica",
   "file": "tico/5847a139.mp3"
@@ -5188,6 +5614,12 @@
   "key": "deus deu chances a todos",
   "text": "Deus deu chances a todos.",
   "file": "tico/58c52cb2.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "eu também posso confiar em deus, sempre",
+  "text": "Eu também posso confiar em Deus, sempre.",
+  "file": "tico/58d91beb.mp3"
  },
  {
   "voice": "tico",
@@ -5254,6 +5686,12 @@
   "key": "construtor obediente",
   "text": "Construtor Obediente",
   "file": "tico/5b579120.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "você acendeu o caminho da caravana até o deserto!",
+  "text": "Você acendeu o caminho da caravana até o deserto!",
+  "file": "tico/5b6b40ad.mp3"
  },
  {
   "voice": "tico",
@@ -5557,6 +5995,12 @@
  },
  {
   "voice": "tico",
+  "key": "por isso levamos água para josé!",
+  "text": "Por isso levamos água para José!",
+  "file": "tico/67bdbdd4.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "faltam duas luzes!",
   "text": "Faltam duas luzes!",
   "file": "tico/67d776f4.mp3"
@@ -5596,6 +6040,12 @@
   "key": "ficou na janela",
   "text": "Ficou na janela",
   "file": "tico/68da3c5a.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "o caminho do egito",
+  "text": "O caminho do Egito.",
+  "file": "tico/69112acf.mp3"
  },
  {
   "voice": "tico",
@@ -5785,6 +6235,12 @@
  },
  {
   "voice": "tico",
+  "key": "segure o botão para descer o cesto devagar",
+  "text": "Segure o botão para descer o cesto devagar.",
+  "file": "tico/71284852.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "assim foi o segundo dia",
   "text": "Assim foi o segundo dia.",
   "file": "tico/728bb279.mp3"
@@ -5800,6 +6256,12 @@
   "key": "deus disse: faça uma janela em cima e a porta do lado da arca",
   "text": "Deus disse: faça uma janela em cima e a porta do lado da arca.",
   "file": "tico/733c6959.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "por quanto os irmãos venderam josé?",
+  "text": "Por quanto os irmãos venderam José?",
+  "file": "tico/73736bae.mp3"
  },
  {
   "voice": "tico",
@@ -5935,6 +6397,12 @@
  },
  {
   "voice": "tico",
+  "key": "ajude josé",
+  "text": "Ajude José",
+  "file": "tico/77c9bd04.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "a arca está fechada e a família, segura",
   "text": "A arca está fechada e a família, segura.",
   "file": "tico/781ea5e9.mp3"
@@ -5992,6 +6460,12 @@
   "key": "uma lamparina acesa!",
   "text": "Uma lamparina acesa!",
   "file": "tico/7990812a.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "josé foi levado para longe de casa",
+  "text": "José foi levado para longe de casa.",
+  "file": "tico/79a5bd0a.mp3"
  },
  {
   "voice": "tico",
@@ -6073,6 +6547,12 @@
  },
  {
   "voice": "tico",
+  "key": "os irmãos tiraram a túnica de josé e o colocaram numa cova",
+  "text": "Os irmãos tiraram a túnica de José e o colocaram numa cova.",
+  "file": "tico/7ce77a0e.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "a porta da arca",
   "text": "A porta da arca.",
   "file": "tico/7d013733.mp3"
@@ -6136,6 +6616,12 @@
   "key": "com betume",
   "text": "Com betume",
   "file": "tico/7f47a807.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "uma ovelha",
+  "text": "Uma ovelha",
+  "file": "tico/7f57bee4.mp3"
  },
  {
   "voice": "tico",
@@ -6535,6 +7021,12 @@
  },
  {
   "voice": "tico",
+  "key": "rúben deu o pão",
+  "text": "Rúben deu o pão.",
+  "file": "tico/8b55e99c.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "betume quentinho para a arca",
   "text": "Betume quentinho para a arca.",
   "file": "tico/8bb17289.mp3"
@@ -6601,6 +7093,12 @@
  },
  {
   "voice": "tico",
+  "key": "como estava a cova onde josé ficou?",
+  "text": "Como estava a cova onde José ficou?",
+  "file": "tico/8ee626be.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "fale com o tio zé bichos",
   "text": "Fale com o Tio Zé Bichos",
   "file": "tico/8f0407c1.mp3"
@@ -6655,6 +7153,12 @@
  },
  {
   "voice": "tico",
+  "key": "cheia de água",
+  "text": "Cheia de água",
+  "file": "tico/909e2def.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "o pedrito espera você na praia, perto da capitã marina!",
   "text": "O Pedrito espera você na praia, perto da Capitã Marina!",
   "file": "tico/90ac13ee.mp3"
@@ -6688,6 +7192,12 @@
   "key": "primeiro pegue a porta na oficina",
   "text": "Primeiro pegue a porta na oficina.",
   "file": "tico/91e45612.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "água fresquinha!",
+  "text": "Água fresquinha!",
+  "file": "tico/92170bd7.mp3"
  },
  {
   "voice": "tico",
@@ -6796,6 +7306,12 @@
   "key": "primeiro pegue água no barril",
   "text": "Primeiro pegue água no barril.",
   "file": "tico/96a886a6.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "a caravana andou",
+  "text": "A caravana andou.",
+  "file": "tico/9770ea11.mp3"
  },
  {
   "voice": "tico",
@@ -7081,6 +7597,12 @@
  },
  {
   "voice": "tico",
+  "key": "o que vai acontecer com josé no egito?",
+  "text": "O que vai acontecer com José no Egito?",
+  "file": "tico/a648e0f6.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "deus fez os animais da terra, cada um conforme a sua espécie",
   "text": "Deus fez os animais da terra, cada um conforme a sua espécie.",
   "file": "tico/a659ea3f.mp3"
@@ -7129,6 +7651,12 @@
  },
  {
   "voice": "tico",
+  "key": "isso, devagar!",
+  "text": "Isso, devagar!",
+  "file": "tico/a779ac39.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "acende no dia 3",
   "text": "Acende no Dia 3.",
   "file": "tico/a7b41660.mp3"
@@ -7156,6 +7684,12 @@
   "key": "numa praia",
   "text": "Numa praia",
   "file": "tico/a831f690.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "os irmãos colocaram josé numa cova vazia, sem água",
+  "text": "Os irmãos colocaram José numa cova vazia, sem água.",
+  "file": "tico/a8388c9b.mp3"
  },
  {
   "voice": "tico",
@@ -7309,9 +7843,21 @@
  },
  {
   "voice": "tico",
+  "key": "marco aceso!",
+  "text": "Marco aceso!",
+  "file": "tico/ad0d3bbe.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "o que será que vai acontecer?",
   "text": "O que será que vai acontecer?",
   "file": "tico/ad170749.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "desça o cesto até josé",
+  "text": "Desça o cesto até José",
+  "file": "tico/ad2a2b58.mp3"
  },
  {
   "voice": "tico",
@@ -7378,6 +7924,12 @@
   "key": "a água baixa e os montes aparecem",
   "text": "A água baixa e os montes aparecem.",
   "file": "tico/b02446f5.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "você foi com josé procurar os irmãos",
+  "text": "Você foi com José procurar os irmãos",
+  "file": "tico/b0d46193.mp3"
  },
  {
   "voice": "tico",
@@ -7729,6 +8281,12 @@
  },
  {
   "voice": "tico",
+  "key": "os irmãos venderam josé, e os mercadores o levaram ao egito",
+  "text": "Os irmãos venderam José, e os mercadores o levaram ao Egito.",
+  "file": "tico/be9af029.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "leia de novo o versículo 14",
   "text": "Leia de novo o versículo 14.",
   "file": "tico/beab4aaa.mp3"
@@ -7801,6 +8359,12 @@
  },
  {
   "voice": "tico",
+  "key": "josé vai junto com você",
+  "text": "José vai junto com você.",
+  "file": "tico/c1874850.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "deus cumpriu o que prometeu: cuidou de noé e da família, que obedeceram",
   "text": "Deus cumpriu o que prometeu: cuidou de Noé e da família, que obedeceram.",
   "file": "tico/c23bdd6a.mp3"
@@ -7822,6 +8386,12 @@
   "key": "agora vá até a mesa da família!",
   "text": "Agora vá até a mesa da família!",
   "file": "tico/c3cc2547.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "todos os marcos acesos!",
+  "text": "Todos os marcos acesos!",
+  "file": "tico/c3f5e43d.mp3"
  },
  {
   "voice": "tico",
@@ -7879,6 +8449,12 @@
  },
  {
   "voice": "tico",
+  "key": "os irmãos tiraram josé da cova e o venderam",
+  "text": "Os irmãos tiraram José da cova e o venderam.",
+  "file": "tico/c5a18afe.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "bem-vindo aos campos de canaã!",
   "text": "Bem-vindo aos Campos de Canaã!",
   "file": "tico/c5c8fe4f.mp3"
@@ -7894,6 +8470,12 @@
   "key": "costurar",
   "text": "Costurar",
   "file": "tico/c6ad4129.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "olhe a caravana",
+  "text": "Olhe a caravana.",
+  "file": "tico/c6ed5660.mp3"
  },
  {
   "voice": "tico",
@@ -7918,6 +8500,18 @@
   "key": "o que você fez hoje está em gênesis 8 e 9",
   "text": "O que você fez hoje está em Gênesis 8 e 9.",
   "file": "tico/c745f26b.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "siga a luz até lá",
+  "text": "Siga a luz até lá.",
+  "file": "tico/c7e9bfd7.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "ande até o curral",
+  "text": "Ande até o curral.",
+  "file": "tico/c8055db2.mp3"
  },
  {
   "voice": "tico",
@@ -8071,6 +8665,12 @@
  },
  {
   "voice": "tico",
+  "key": "agora desça o cesto na cova, na marca amarela!",
+  "text": "Agora desça o cesto na cova, na marca amarela!",
+  "file": "tico/cdb10a4e.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "chegamos!",
   "text": "Chegamos!",
   "file": "tico/cdcb2fe6.mp3"
@@ -8191,6 +8791,12 @@
  },
  {
   "voice": "tico",
+  "key": "você desceu o cesto na cova",
+  "text": "Você desceu o cesto na cova",
+  "file": "tico/d121ffb4.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "as bandeirinhas ficaram nas tendas!",
   "text": "As bandeirinhas ficaram nas tendas!",
   "file": "tico/d1287587.mp3"
@@ -8263,6 +8869,12 @@
  },
  {
   "voice": "tico",
+  "key": "vinte moedas de prata",
+  "text": "Vinte moedas de prata",
+  "file": "tico/d3734b10.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "bem-vindo ao vale da arca!",
   "text": "Bem-vindo ao Vale da Arca!",
   "file": "tico/d378774c.mp3"
@@ -8323,6 +8935,12 @@
  },
  {
   "voice": "tico",
+  "key": "descer",
+  "text": "Descer",
+  "file": "tico/d56b34de.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "tente outra!",
   "text": "Tente outra!",
   "file": "tico/d56ea630.mp3"
@@ -8371,6 +8989,12 @@
  },
  {
   "voice": "tico",
+  "key": "agora a caravana vai levar josé",
+  "text": "Agora a caravana vai levar José.",
+  "file": "tico/d8072e5f.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "você achou a quarta página do livro dos sete dias!",
   "text": "Você achou a quarta página do Livro dos Sete Dias!",
   "file": "tico/d8220fbd.mp3"
@@ -8416,6 +9040,12 @@
   "key": "por amor a jesus, farei sempre o meu melhor",
   "text": "Por amor a Jesus, farei sempre o meu melhor.",
   "file": "tico/d9419f5f.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "mas rúben queria ajudar o irmão",
+  "text": "Mas Rúben queria ajudar o irmão.",
+  "file": "tico/d98b4893.mp3"
  },
  {
   "voice": "tico",
@@ -8527,6 +9157,12 @@
  },
  {
   "voice": "tico",
+  "key": "cem moedas de ouro",
+  "text": "Cem moedas de ouro",
+  "file": "tico/dd3795a2.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "deus disse: produza a terra erva verde",
   "text": "Deus disse: Produza a terra erva verde.",
   "file": "tico/dd70f7b5.mp3"
@@ -8629,6 +9265,12 @@
  },
  {
   "voice": "tico",
+  "key": "sabe o que a bíblia diz sobre josé?",
+  "text": "Sabe o que a Bíblia diz sobre José?",
+  "file": "tico/e38768c5.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "três faíscas!",
   "text": "Três faíscas!",
   "file": "tico/e3af38be.mp3"
@@ -8638,6 +9280,12 @@
   "key": "você ajudou a montar o altar",
   "text": "Você ajudou a montar o altar",
   "file": "tico/e47b125d.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "josé disse: eis-me aqui!",
+  "text": "José disse: Eis-me aqui!",
+  "file": "tico/e57e9d1a.mp3"
  },
  {
   "voice": "tico",
@@ -8755,6 +9403,12 @@
  },
  {
   "voice": "tico",
+  "key": "rúben quer ajudar josé",
+  "text": "Rúben quer ajudar José.",
+  "file": "tico/e9dd0d46.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "depois encha o regador no poço e regue!",
   "text": "Depois encha o regador no poço e regue!",
   "file": "tico/e9ec482a.mp3"
@@ -8770,6 +9424,12 @@
   "key": "quer que eu leve você até lá?",
   "text": "Quer que eu leve você até lá?",
   "file": "tico/ea111f3a.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "o poço e a caravana",
+  "text": "O poço e a caravana",
+  "file": "tico/ea13c1a5.mp3"
  },
  {
   "voice": "tico",
@@ -8827,6 +9487,12 @@
  },
  {
   "voice": "tico",
+  "key": "opa!",
+  "text": "Opa!",
+  "file": "tico/ec25f10d.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "ele cumpre o que promete!",
   "text": "Ele cumpre o que promete!",
   "file": "tico/ec46a0d5.mp3"
@@ -8869,9 +9535,21 @@
  },
  {
   "voice": "tico",
+  "key": "cheia de comida",
+  "text": "Cheia de comida",
+  "file": "tico/edc59d2e.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "os animais apareceram no globo, e a luz ficou mais forte!",
   "text": "Os animais apareceram no Globo, e a luz ficou mais forte!",
   "file": "tico/ee0cf3e5.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "os irmãos venderam josé por vinte moedas de prata, e os mercadores o levaram ao egito",
+  "text": "Os irmãos venderam José por vinte moedas de prata, e os mercadores o levaram ao Egito.",
+  "file": "tico/eea5a984.mp3"
  },
  {
   "voice": "tico",
@@ -8938,6 +9616,12 @@
   "key": "as flores voltaram e a horta da dona flora está verde!",
   "text": "As flores voltaram e a horta da Dona Flora está verde!",
   "file": "tico/f1dc2372.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "pule em cima dos marcos de pedra para acender o caminho!",
+  "text": "Pule em cima dos marcos de pedra para acender o caminho!",
+  "file": "tico/f20ec70b.mp3"
  },
  {
   "voice": "tico",
@@ -9043,6 +9727,18 @@
  },
  {
   "voice": "tico",
+  "key": "segure o botão para descer",
+  "text": "Segure o botão para descer.",
+  "file": "tico/f51ea497.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "você acendeu o caminho da caravana",
+  "text": "Você acendeu o caminho da caravana",
+  "file": "tico/f53f2e95.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "com areia",
   "text": "Com areia",
   "file": "tico/f5ca1705.mp3"
@@ -9085,6 +9781,12 @@
  },
  {
   "voice": "tico",
+  "key": "ele não ficou sozinho na cova",
+  "text": "Ele não ficou sozinho na cova.",
+  "file": "tico/f6ce5970.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "escalar, pular alto, nadar e mergulhar!",
   "text": "Escalar, pular alto, nadar e mergulhar!",
   "file": "tico/f6ef01fa.mp3"
@@ -9109,9 +9811,21 @@
  },
  {
   "voice": "tico",
+  "key": "vá até o fim do caminho, no deserto",
+  "text": "Vá até o fim do caminho, no deserto",
+  "file": "tico/f776848d.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "no sábado, faça um passeio na natureza com sua família",
   "text": "No sábado, faça um passeio na natureza com sua família.",
   "file": "tico/f7bc459a.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "vamos seguir junto!",
+  "text": "Vamos seguir junto!",
+  "file": "tico/f7c89c94.mp3"
  },
  {
   "voice": "tico",
@@ -9268,6 +9982,12 @@
   "key": "use as setas para andar e espaço para pular",
   "text": "Use as setas para andar e Espaço para pular.",
   "file": "tico/ff1a0033.mp3"
+ },
+ {
+  "voice": "tico",
+  "key": "josé não estava sozinho",
+  "text": "José não estava sozinho",
+  "file": "tico/ff1a459d.mp3"
  },
  {
   "voice": "tico",

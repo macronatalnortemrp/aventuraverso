@@ -59,6 +59,8 @@ export const TENTS = { x: CANAA.x, z: CANAA.z + 8, r: 15 };
 export const WHEAT = { x: CANAA.x, z: CANAA.z - 26, hx: 22, hz: 10 };
 /** morro a oeste, com o pano dourado no alto */
 export const MOUND = { x: CANAA.x - 42, z: CANAA.z - 14, r: 7, h: 4.6 };
+/** a cova vazia de Dotã (Gn 37:24), a sudeste das tendas: buraco fundo e estreito, com anel de pedras */
+export const COVA = { x: CANAA.x + 42, z: CANAA.z + 32, r: 1.45, depth: 2.1 };
 /** os campos começam depois desta coordenada z */
 const CANAA_Z0 = 250;
 
@@ -98,6 +100,8 @@ function canaaH(x: number, z: number) {
   h *= sm(-1, 6, field);
   const dm = Math.hypot(x - MOUND.x, z - MOUND.z);
   if (dm < MOUND.r + 0.6) h = Math.max(h, MOUND.h * (1 - sm(MOUND.r - 0.6, MOUND.r + 0.6, dm)));
+  const dc = Math.hypot(x - COVA.x, z - COVA.z);
+  if (dc < COVA.r + 0.4) h -= COVA.depth * (1 - sm(COVA.r - 0.3, COVA.r + 0.4, dc));
   return h + sm(-3, 12, ellD(x, z, CANAA_E)) * 8;
 }
 

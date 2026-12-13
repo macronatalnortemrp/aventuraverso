@@ -6,7 +6,8 @@ import { plate } from './textures';
 import { CANAA, CANAA_E, H, MOUND, TENTS, WHEAT, ellD } from './terrain';
 import { Kit, WOOD_DARK, bush, fence, rock, tree } from './builders/props';
 import { makeAnimal } from './builders/animals';
-import { CANAA_PORTAL, CLOTHS, CLOTH_COLORS, MOUND_STEPS, PEN, SHEAF_CENTER, SHEAVES, STAND, WELL, ringSpot } from './canaaLayout';
+import { CANAA_PORTAL, CLOTHS, CLOTH_COLORS, COVA, DOTA, MAN_SPOT, MOUND_STEPS, PEN, SHEAF_CENTER, SHEAVES, STAND, WELL, ringSpot, roadD } from './canaaLayout';
+import { Dota, buildDota } from './canaaDota';
 import { MOBILE, uTime } from '../engine/gfx';
 import { lerp, rnd, rr, setSeed, sm } from '../engine/math';
 
@@ -36,6 +37,8 @@ export interface Canaa {
   glow(k: number): void;
   /** o sonho das estrelas (Gn 37:9): o sol, a lua e onze estrelas aparecem e se inclinam (0 a 1) */
   setDream(k: number): void;
+  /** Missão 2: Dotã, a cova e a caravana */
+  dota: Dota;
   update(dt: number, t: number): void;
 }
 
@@ -57,7 +60,8 @@ function buildTerrain(parent: THREE.Object3D) {
     G2 = new THREE.Color(GRASS[1]),
     DIRT = new THREE.Color(0xcfae78),
     STRAW = new THREE.Color(0xd9b65a),
-    ROCK = new THREE.Color(0xb3a58a);
+    ROCK = new THREE.Color(0xb3a58a),
+    SAND = new THREE.Color(0xe3cc94);
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i),
       z = p.getZ(i),
@@ -72,6 +76,13 @@ function buildTerrain(parent: THREE.Object3D) {
     // trilhas de terra: tendas ao portal, ao campo e ao poço
     const tr = Math.min(Math.abs(x - CANAA.x) + Math.max(0, z - CANAA.z - 44) + Math.max(0, CANAA.z + 18 - z) * 9, Math.abs(z - (TENTS.z + 2)) + Math.max(0, x - WELL.x) + Math.max(0, TENTS.x - x) * 9);
     if (tr < 1.6) c.lerp(DIRT, (1 - sm(0.8, 1.6, tr)) * 0.6);
+    // beira do deserto a sudoeste (rumo ao Egito) e o caminho da caravana
+    const desert = sm(8, 22, CANAA.x - x) * sm(12, 26, z - CANAA.z);
+    if (desert > 0) c.lerp(SAND, desert * 0.8);
+    const rd = roadD(x, z);
+    if (rd < 2.2) c.lerp(DIRT, (1 - sm(1.2, 2.2, rd)) * 0.7);
+    if (Math.hypot(x - DOTA.x, z - DOTA.z) < 6) c.lerp(DIRT, (1 - sm(3, 6, Math.hypot(x - DOTA.x, z - DOTA.z))) * 0.5);
+    if (Math.hypot(x - COVA.x, z - COVA.z) < COVA.r + 0.3) c.lerp(new THREE.Color(0x6a5238), 0.8);
     if (Math.hypot(x - MOUND.x, z - MOUND.z) < MOUND.r + 1 && y > 1) c.lerp(ROCK, 0.7);
     if (y > 3 && ellD(x, z, CANAA_E) > -2) c.lerp(new THREE.Color(0x76a052), 0.5);
     cl.set([c.r, c.g, c.b], i * 3);
@@ -357,7 +368,12 @@ export function buildCanaa(scene: THREE.Scene, fx: Fx, col: Colliders): Canaa {
     Math.hypot(x - WELL.x, z - WELL.z) < 6 ||
     (Math.abs(x - PEN.x - 2) < 16 && Math.abs(z - PEN.z) < 13) ||
     Math.abs(x - CANAA.x) < 4 ||
-    Math.hypot(x - CANAA_PORTAL.x, z - CANAA_PORTAL.z) < 8;
+    Math.hypot(x - CANAA_PORTAL.x, z - CANAA_PORTAL.z) < 8 ||
+    roadD(x, z) < 4.5 ||
+    Math.hypot(x - DOTA.x, z - DOTA.z) < 8 ||
+    Math.hypot(x - COVA.x, z - COVA.z) < 5 ||
+    Math.hypot(x - MAN_SPOT.x, z - MAN_SPOT.z) < 3 ||
+    (x < CANAA.x - 14 && z > CANAA.z + 18); // o deserto fica limpo (só palmeiras)
   for (let i = 0, n = 0; i < 400 && n < 46; i++) {
     const x = CANAA.x + rr(-66, 66),
       z = CANAA.z + rr(-52, 52);
@@ -398,6 +414,7 @@ export function buildCanaa(scene: THREE.Scene, fx: Fx, col: Colliders): Canaa {
     for (const s of sky) dream.add(s.o);
   }
 
+  const dota = buildDota(group, kit, col);
   const portal = buildPortal(B, col, fx, group);
   B.mesh(group, staticMaterial());
   GLOW.mesh(group, new THREE.MeshBasicMaterial({ vertexColors: true }), false);
@@ -418,6 +435,7 @@ export function buildCanaa(scene: THREE.Scene, fx: Fx, col: Colliders): Canaa {
     terrain,
     portal,
     carried,
+    dota,
     setCloth(i, on) {
       if (cloths[i]) cloths[i].visible = on;
     },
@@ -457,6 +475,7 @@ export function buildCanaa(scene: THREE.Scene, fx: Fx, col: Colliders): Canaa {
     },
     update(dt, t) {
       for (const f of animated) f(dt, t);
+      dota.update(dt, t);
       if (dream.visible) dream.children.forEach((o, i) => (o.rotation.y = t * (i > 1 ? 1.5 : 0.3)));
     },
   };

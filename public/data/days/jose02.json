@@ -1,0 +1,249 @@
+{
+  "id": "jose02",
+  "title": "Mundo 3, Missão 2: o poço e a caravana",
+  "_fontes": "Plano do Mundo 3 aprovado pelo responsável em 12/12/2026; cena da cova escolhida em 12/12/2026 (a criança desce um cesto com pão e água; quem tira José da cova são os irmãos, para vendê-lo). Leituras na ACF (Gn 37:24 e 37:28). Falas do homem no campo com trechos exatos de Gn 37:15-17; 'Eis-me aqui' de Gn 37:13. No fim, o narrador lê um trecho exato de Gn 39:2: Deus não fala nesta parte do texto, então não há a Voz. Princípio da missão: confiar em Deus. Falas são sugestões a revisar com a liderança.",
+  "start": {
+    "who": "Tico",
+    "lines": [
+      "Os irmãos de José foram cuidar das ovelhas, bem longe.",
+      "Olhe, Jacó está chamando!"
+    ],
+    "go": "Jacó está na frente das tendas. Vamos falar com ele!"
+  },
+  "npc": {
+    "who": "Jacó",
+    "name": "Jacó",
+    "_revisar": "Gn 37:13-14 contado para 6 a 9 anos: Jacó manda José ver como estão os irmãos e o rebanho.",
+    "hello": [
+      "Os meus filhos estão longe, cuidando das ovelhas.",
+      "José, vá ver como estão os seus irmãos e me traga notícias.",
+      "Você vai junto com ele? Procurem os irmãos perto do curral!"
+    ],
+    "again": [
+      "Os irmãos de José costumam ficar perto do curral, a leste."
+    ],
+    "after": [
+      "Que saudade do meu filho José!"
+    ],
+    "wait": [
+      "Olá! Logo, logo vamos conversar de novo."
+    ]
+  },
+  "goals": {
+    "start": "Fale com Jacó, nas tendas",
+    "skill": "Ajude José",
+    "pedrito": "Siga a caravana com o Pedrito",
+    "globe": "Vá até o fim do caminho, no deserto"
+  },
+  "skill": {
+    "intro": [
+      "José disse: Eis-me aqui!",
+      "Vamos com ele procurar os irmãos. Siga a luz!"
+    ],
+    "controls": "Ande até o curral. José vai junto com você.",
+    "toDota": "Os irmãos estão em Dotã! Siga a luz até lá.",
+    "gotBasket": "Rúben deu o pão. Agora encha o odre de água no poço!",
+    "filled": "O odre está cheio de água!",
+    "left": [
+      "Agora desça o cesto na cova, na marca amarela!",
+      "Rúben quer ajudar José. Fale com ele, em Dotã!"
+    ],
+    "done": [
+      "José recebeu o pão e a água!",
+      "Ele não ficou sozinho na cova."
+    ],
+    "hint": "Siga a luz!"
+  },
+  "man": [
+    {
+      "who": "Homem no campo",
+      "line": "Que procuras?"
+    },
+    {
+      "who": "José",
+      "line": "Procuro meus irmãos."
+    },
+    {
+      "who": "Homem no campo",
+      "line": "Foram-se daqui; porque ouvi-os dizer: Vamos a Dotã."
+    }
+  ],
+  "pit": {
+    "_revisar": "Gn 37:18-24 contado com cuidado: sem falar em matar; Rúben pede para não fazer mal (Gn 37:21-22). A tela escurece quando José é posto na cova.",
+    "lines": [
+      {
+        "who": "Simeão",
+        "line": "Olhem! Lá vem o José, o sonhador."
+      },
+      {
+        "who": "Rúben",
+        "line": "Não façam mal a ele!"
+      },
+      {
+        "who": "Rúben",
+        "line": "Coloquem o José nesta cova."
+      }
+    ],
+    "after": [
+      "Os irmãos tiraram a túnica de José e o colocaram numa cova.",
+      "Mas Rúben queria ajudar o irmão."
+    ]
+  },
+  "ruben": {
+    "who": "Rúben",
+    "lines": [
+      "Eu quero levar José de volta para o nosso pai.",
+      "Leve este pão para ele, no cesto.",
+      "E encha o odre de água no poço!"
+    ]
+  },
+  "rope": {
+    "title": "Desça o cesto até José",
+    "prompt": "Segure o botão para descer. Solte para o cesto parar de balançar.",
+    "start": "Segure o botão para descer o cesto devagar.",
+    "swing": "O cesto está balançando! Solte e espere ele parar.",
+    "bump": "Opa! Bateu na pedra. Espere parar de balançar.",
+    "calm": "Isso, devagar!",
+    "done": "José pegou o pão e a água!",
+    "button": "Descer"
+  },
+  "readings": {
+    "r1": {
+      "ref": "Gênesis 37:24",
+      "keys": [
+        "Gn 37:24"
+      ]
+    },
+    "r2": {
+      "ref": "Gênesis 37:28",
+      "keys": [
+        "Gn 37:28"
+      ],
+      "at": "pedrito"
+    }
+  },
+  "questions": {
+    "q1": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "Como estava a cova onde José ficou?",
+      "options": [
+        "Vazia, sem água",
+        "Cheia de água",
+        "Cheia de comida"
+      ],
+      "answer": 0,
+      "hint": "Leia de novo o fim do versículo.",
+      "explain": "A cova estava vazia, não havia água nela. Por isso levamos água para José!"
+    },
+    "q2": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "Por quanto os irmãos venderam José?",
+      "options": [
+        "Vinte moedas de prata",
+        "Uma ovelha",
+        "Cem moedas de ouro"
+      ],
+      "answer": 0,
+      "hint": "Procure as moedas no versículo.",
+      "explain": "Os irmãos venderam José por vinte moedas de prata, e os mercadores o levaram ao Egito."
+    }
+  },
+  "pedrito": {
+    "call": [
+      "Olhe lá longe! Uma caravana de camelos!",
+      "Os camelos levam especiarias para o Egito."
+    ],
+    "after": [
+      "A caravana levou José para o Egito.",
+      "Mas José não estava sozinho. Vamos até o fim do caminho!"
+    ],
+    "hint": "O Pedrito chama você no caminho, perto da cova!"
+  },
+  "marks": {
+    "sold": [
+      {
+        "who": "Judá",
+        "line": "Não vamos fazer mal ao nosso irmão."
+      },
+      {
+        "who": "Judá",
+        "line": "Vamos vendê-lo a estes mercadores."
+      }
+    ],
+    "took": [
+      "Os irmãos tiraram José da cova e o venderam.",
+      "Agora a caravana vai levar José. Vamos seguir junto!"
+    ],
+    "start": "Pule em cima dos marcos de pedra para acender o caminho!",
+    "got": "Marco aceso! A caravana andou.",
+    "all": "Todos os marcos acesos! Olhe a caravana."
+  },
+  "people": {
+    "ruben": {
+      "who": "Rúben",
+      "lines": [
+        "Eu sou Rúben, o irmão mais velho.",
+        "Eu queria levar José de volta para o nosso pai."
+      ]
+    },
+    "juda": {
+      "who": "Judá",
+      "lines": [
+        "Eu sou Judá.",
+        "Hum... que proveito haverá em fazer mal ao nosso irmão?"
+      ]
+    }
+  },
+  "globe": {
+    "go": "Vá até o fim do caminho, no deserto!",
+    "intro": "Sabe o que a Bíblia diz sobre José?",
+    "voice": "E o Senhor estava com José.",
+    "after": [
+      "José foi levado para longe de casa.",
+      "Mas Deus continuava cuidando dele, todos os dias!"
+    ]
+  },
+  "rewards": {
+    "badge": "Confio em Deus",
+    "badgeNote": "Distintivo do Acampamento (não é uma especialidade oficial).",
+    "lantern": "Você acendeu o caminho da caravana até o deserto!",
+    "stars": 3
+  },
+  "realMission": {
+    "text": "Hoje, quando sentir medo ou ficar triste, faça uma oração curta e lembre: Deus está comigo.",
+    "adult": "Um adulto confirma que a missão foi feita"
+  },
+  "creation": {
+    "_revisar": "Resumo do fim da missão, em linguagem infantil. Revisar com a liderança.",
+    "recap": {
+      "title": "O poço e a caravana",
+      "intro": "O que você fez hoje conta a história de José em Gênesis 37 e 39.",
+      "items": [
+        {
+          "icon": "heart",
+          "game": "Você foi com José procurar os irmãos",
+          "creation": "Jacó mandou José ver como estavam os irmãos, e eles estavam em Dotã."
+        },
+        {
+          "icon": "bible",
+          "game": "Você desceu o cesto na cova",
+          "creation": "Os irmãos colocaram José numa cova vazia, sem água."
+        },
+        {
+          "icon": "star",
+          "game": "Você acendeu o caminho da caravana",
+          "creation": "Os irmãos venderam José, e os mercadores o levaram ao Egito."
+        },
+        {
+          "icon": "check",
+          "game": "José não estava sozinho",
+          "creation": "O Senhor estava com José. Eu também posso confiar em Deus, sempre."
+        }
+      ],
+      "close": "O que vai acontecer com José no Egito? Até a próxima missão!"
+    }
+  },
+  "doneMsg": "Parabéns! José foi levado ao Egito, mas Deus estava com ele. O portal para o acampamento fica no sul dos campos."
+}

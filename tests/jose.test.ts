@@ -1,5 +1,37 @@
 import { describe, expect, test } from 'vitest';
-import { BENJAMIM_SPOT, BROTHER_SPOTS, CANAA_ARRIVE, CANAA_PORTAL, CLOTHS, JACO_SPOT, JOSE_SPOT, MOUND_STEPS, PED_SPOT, RING_R, SHEAF_CENTER, SHEAVES, STAND, WELL, ringSpot } from '../src/world/canaaLayout';
+import {
+  BENJAMIM_SPOT,
+  BROTHER_SPOTS,
+  CANAA_ARRIVE,
+  CANAA_PORTAL,
+  CARAVAN_STOP,
+  CLOTHS,
+  COVA,
+  COVA_EDGE,
+  DOTA,
+  DOTA_SPOTS,
+  JACO_SPOT,
+  JOSE_SPOT,
+  MAN_SPOT,
+  MARKS,
+  MARKS_S,
+  MARK_TOP,
+  MOUND_STEPS,
+  PED2_SPOT,
+  PED_SPOT,
+  RING_R,
+  ROAD,
+  ROAD_END,
+  ROAD_LEN,
+  SHEAF_CENTER,
+  SHEAVES,
+  STAND,
+  TUNIC_ROCK,
+  WELL,
+  ringSpot,
+  roadAt,
+  roadD,
+} from '../src/world/canaaLayout';
 import { CANAA_E, H, MOUND, VALE_E, WHEAT, WY, ellD, worldOut } from '../src/world/terrain';
 import { MOVE } from '../src/game/player';
 import { COUNTS, complete, foundPiece, newDay, pedPart } from '../src/game/days/state';
@@ -8,6 +40,7 @@ import { SPEAKERS } from '../src/engine/voiceText';
 import { IRMAOS_NOMES, PERSONAGENS_JOSE, RETRATOS_JOSE } from '../src/world/builders/jose';
 import voices from '../scripts/voices/voices.json';
 import j1 from '../public/data/days/jose01.json';
+import j2 from '../public/data/days/jose02.json';
 import bibleData from '../public/data/content/bible-acf2007.json';
 
 const bible: { verses: Record<string, string> } = bibleData;
@@ -92,6 +125,81 @@ describe('Mundo 3, Missão 1: a túnica e os sonhos', () => {
     for (const q of Object.values(j1.questions)) {
       expect(q.options[q.answer]).toBeTruthy();
       expect(q.options).toHaveLength(3);
+    }
+  });
+});
+
+describe('Mundo 3, Missão 2: o poço e a caravana', () => {
+  test('Dotã, a cova, o caminho e os marcos ficam dentro dos campos, em terra firme', () => {
+    for (const s of [MAN_SPOT, DOTA, ...DOTA_SPOTS, TUNIC_ROCK, COVA_EDGE, PED2_SPOT, ...ROAD, ...MARKS]) {
+      expect(ellD(s.x, s.z, CANAA_E)).toBeLessThan(-4);
+      expect(H(s.x, s.z)).toBeGreaterThan(WY);
+    }
+    // a cova é funda: José fica lá embaixo (só a cabeça aparece) e a beira fica no nível do chão
+    expect(H(COVA_EDGE.x, COVA_EDGE.z) - H(COVA.x, COVA.z)).toBeGreaterThan(1.8);
+    // a caravana passa ao lado da cova, sem entrar nela, e longe da roda dos irmãos
+    expect(roadD(COVA.x, COVA.z)).toBeGreaterThan(3);
+    expect(roadD(DOTA.x, DOTA.z)).toBeGreaterThan(5);
+    const stop = roadAt(CARAVAN_STOP);
+    expect(Math.hypot(stop.x - COVA.x, stop.z - COVA.z)).toBeLessThan(7);
+  });
+  test('os marcos ficam em ordem na beira do caminho, depois da cova, e um pulo alcança o alto deles', () => {
+    expect(MARKS).toHaveLength(6);
+    for (let i = 0; i < MARKS_S.length; i++) {
+      expect(MARKS_S[i]).toBeGreaterThan(i ? MARKS_S[i - 1] : CARAVAN_STOP);
+      expect(roadD(MARKS[i].x, MARKS[i].z)).toBeGreaterThan(2);
+      expect(roadD(MARKS[i].x, MARKS[i].z)).toBeLessThan(3);
+    }
+    expect(MARKS_S[MARKS_S.length - 1]).toBeLessThan(ROAD_LEN);
+    expect(MARK_TOP).toBeLessThan(reach(MOVE.jump) - 0.3);
+    expect(roadAt(ROAD_LEN)).toMatchObject({ x: ROAD_END.x, z: ROAD_END.z });
+  });
+  test('mesmo molde de etapas, com 3 partes e 6 marcos; o save guarda e migra', () => {
+    expect(COUNTS.jose02).toEqual({ pieces: 3, ped: MARKS.length });
+    expect(migrate({}).jose02).toBeNull();
+    expect(migrate({ v: 14, jose02: { step: 'done', got: [], ped: [] } }).jose02).toMatchObject({ step: 'done', got: [0, 1, 2] });
+  });
+  test('as leituras e as falas da Bíblia vêm da ACF conferida, com trechos exatos', () => {
+    for (const r of Object.values(j2.readings)) for (const k of r.keys) expect(bible.verses[k]).toBeTruthy();
+    expect(bible.verses['Gn 37:24']).toMatch(/a cova estava vazia, não havia água nela/);
+    expect(bible.verses['Gn 37:28']).toMatch(/vinte moedas de prata/);
+    const [q, a, b] = j2.man.map((m) => m.line.replace(/\.$/, ''));
+    expect(bible.verses['Gn 37:15']).toContain(q);
+    expect(bible.verses['Gn 37:16']).toContain(a);
+    expect(bible.verses['Gn 37:17']).toContain(b);
+    expect(bible.verses['Gn 37:13']).toContain('Eis-me aqui');
+    // Gn 39:2 é narração (Deus não fala): o texto é um trecho exato, lido pelo narrador
+    expect(bible.verses['Gn 39:2']).toContain(j2.globe.voice.replace(/\.$/, ''));
+  });
+  test('a criança não tira José da cova: os irmãos o vendem (Gn 37:28)', () => {
+    const all = JSON.stringify(j2, (k, v) => (k.startsWith('_') ? undefined : v));
+    expect(all).not.toMatch(/matar|sangue|fera/i);
+    expect(j2.marks.took.join(' ')).toMatch(/irmãos tiraram José da cova/);
+  });
+  test('cada pessoa que fala tem voz e retrato, e as falas são curtas', () => {
+    const who = [...j2.man.map((m) => m.who), ...j2.pit.lines.map((m) => m.who), ...j2.marks.sold.map((m) => m.who), j2.ruben.who, ...Object.values(j2.people).map((p) => p.who)];
+    for (const w of who) {
+      expect(SPEAKERS[w], w).toBeTruthy();
+      expect(RETRATOS_JOSE.some((r) => r.nome === w), w).toBe(true);
+    }
+    const lines = [...j2.start.lines, ...j2.npc.hello, ...j2.pedrito.call, ...j2.pedrito.after, ...j2.ruben.lines, ...j2.pit.after, ...j2.marks.took, ...j2.globe.after];
+    for (const l of lines) expect(l.length, l).toBeLessThan(110);
+    for (const q of Object.values(j2.questions)) {
+      expect(q.options[q.answer]).toBeTruthy();
+      expect(q.options).toHaveLength(3);
+    }
+  });
+});
+
+describe('Mundo 3, Missão 2: o caminho e o portal', () => {
+  test('nenhum marco fica perto do portal nem de onde a criança chega (pular no marco não pode levar ao acampamento)', () => {
+    for (const m of MARKS) {
+      expect(Math.hypot(m.x - CANAA_PORTAL.x, m.z - CANAA_PORTAL.z)).toBeGreaterThan(9);
+      expect(Math.hypot(m.x - CANAA_ARRIVE.x, m.z - CANAA_ARRIVE.z)).toBeGreaterThan(5);
+    }
+    for (let s = 0; s <= ROAD_LEN; s += 2) {
+      const p = roadAt(s);
+      expect(Math.hypot(p.x - CANAA_PORTAL.x, p.z - CANAA_PORTAL.z)).toBeGreaterThan(7);
     }
   });
 });
