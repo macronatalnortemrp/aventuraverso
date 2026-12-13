@@ -5,7 +5,7 @@
  * Cada fala é quebrada em frases; cada frase vira um áudio por voz. Assim, textos montados
  * em tempo de execução (pergunta + alternativas embaralhadas) ainda encontram seus áudios.
  */
-export type VoiceId = 'narrador' | 'sol' | 'pedrito' | 'tico' | 'acampante' | 'marina' | 'flora' | 'estrelino' | 'ze' | 'noe' | 'filhos' | 'esposas';
+export type VoiceId = 'narrador' | 'sol' | 'pedrito' | 'tico' | 'acampante' | 'marina' | 'flora' | 'estrelino' | 'ze' | 'noe' | 'filhos' | 'esposas' | 'jose' | 'jaco' | 'irmaos' | 'benjamim';
 
 /** quem fala (como aparece na interface) -> perfil de voz em scripts/voices/voices.json */
 export const SPEAKERS: Record<string, VoiceId> = {
@@ -26,6 +26,20 @@ export const SPEAKERS: Record<string, VoiceId> = {
   'Esposa de Sem': 'esposas',
   'Esposa de Cam': 'esposas',
   'Esposa de Jafé': 'esposas',
+  /* Mundo 3: José, o pai Jacó e os irmãos (nomes como na ACF) */
+  José: 'jose',
+  Jacó: 'jaco',
+  Rúben: 'irmaos',
+  Judá: 'irmaos',
+  Simeão: 'irmaos',
+  Levi: 'irmaos',
+  Issacar: 'irmaos',
+  Zebulom: 'irmaos',
+  Dã: 'irmaos',
+  Naftali: 'irmaos',
+  Gade: 'irmaos',
+  Aser: 'irmaos',
+  Benjamim: 'benjamim',
   'A Voz': 'narrador',
   'Clube de Aventureiros': 'narrador',
   'Pergaminho da Palavra': 'narrador',

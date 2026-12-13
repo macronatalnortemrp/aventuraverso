@@ -1,0 +1,218 @@
+{
+  "id": "jose01",
+  "title": "Mundo 3, Missão 1: a túnica e os sonhos",
+  "_fontes": "Plano do Mundo 3 aprovado pelo responsável em 12/12/2026. Leituras na ACF (Gn 37:3 e 37:7). Em Gn 37 Deus não fala: no lugar da Voz, José conta o segundo sonho com um trecho exato de Gn 37:9. A túnica é vermelha e azul com filetes dourados (escolha do responsável, 13/12/2026). Princípio da missão: sincero. Falas são sugestões a revisar com a liderança.",
+  "start": {
+    "who": "Tico",
+    "lines": [
+      "Que campo bonito! Estamos em Canaã.",
+      "Aqui mora uma família muito grande. Olhe aquele senhor de barba! É Jacó."
+    ],
+    "go": "Jacó está na frente das tendas. Vamos falar com ele!"
+  },
+  "npc": {
+    "who": "Jacó",
+    "name": "Jacó",
+    "_revisar": "Gn 37:3 contado para 6 a 9 anos: Jacó (Israel) ama José e faz para ele uma túnica de várias cores.",
+    "hello": [
+      "Olá! Eu sou Jacó. Tenho doze filhos!",
+      "O meu filho José é um rapaz muito bom.",
+      "Estou fazendo uma túnica especial para ele, de várias cores.",
+      "Você me ajuda a buscar os panos coloridos?"
+    ],
+    "again": [
+      "Os panos estão no varal das tendas, no poço e no alto do morro!"
+    ],
+    "after": [
+      "Obrigado! A túnica ficou linda. Deus cuida da nossa família."
+    ],
+    "wait": [
+      "Olá! Logo, logo vamos trabalhar juntos."
+    ]
+  },
+  "goals": {
+    "start": "Fale com Jacó, nas tendas",
+    "skill": "Leve os panos até a túnica",
+    "pedrito": "Ajude o Pedrito no campo de trigo",
+    "globe": "Volte até Jacó, nas tendas"
+  },
+  "skill": {
+    "intro": [
+      "Pegue um pano e leve até a túnica, do lado de Jacó!"
+    ],
+    "controls": "Chegue perto do pano e toque no botão de ação.",
+    "gotCloth": "Você pegou o pano! Leve até a túnica, na marca amarela.",
+    "needCloth": "Primeiro pegue um pano colorido.",
+    "hasCloth": "Você já está levando um pano!",
+    "sewn": "Jacó costurou o pano na túnica!",
+    "left": [
+      "Falta só um pano!",
+      "Muito bem! Agora busque mais 2 panos."
+    ],
+    "done": [
+      "José chegou! Olhe a túnica nova dele!"
+    ],
+    "hint": "Siga a luz até o próximo pano."
+  },
+  "tunic": {
+    "title": "Monte a túnica de José",
+    "prompt": "Arraste cada cor até a faixa da mesma cor.",
+    "start": "Arraste o vermelho e o azul até as faixas!",
+    "wrong": "Essa faixa não é {cor}. Tente a outra cor!",
+    "sewn": "Que lindo! O dourado aparece entre as cores.",
+    "done": "A túnica está pronta!",
+    "button": "Costurar"
+  },
+  "readings": {
+    "r1": {
+      "ref": "Gênesis 37:3",
+      "keys": [
+        "Gn 37:3"
+      ]
+    },
+    "r2": {
+      "ref": "Gênesis 37:7",
+      "keys": [
+        "Gn 37:7"
+      ],
+      "at": "pedrito"
+    }
+  },
+  "questions": {
+    "q1": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "Quem fez a túnica de várias cores para José?",
+      "options": [
+        "O pai dele, Jacó",
+        "Os irmãos dele",
+        "Um rei"
+      ],
+      "answer": 0,
+      "hint": "Lembre quem pediu a sua ajuda!",
+      "explain": "Jacó, que também se chama Israel, amava José e fez para ele uma túnica de várias cores."
+    },
+    "q2": {
+      "enabled": true,
+      "who": "Tico",
+      "prompt": "No sonho de José, o que os molhos dos irmãos faziam?",
+      "options": [
+        "Se inclinavam ao molho de José",
+        "Saíam voando",
+        "Caíam no rio"
+      ],
+      "answer": 0,
+      "hint": "Leia de novo o fim do versículo.",
+      "explain": "Os molhos dos irmãos rodeavam o molho de José e se inclinavam a ele."
+    }
+  },
+  "pedrito": {
+    "call": [
+      "José me contou um sonho muito diferente!",
+      "No sonho, eles estavam amarrando molhos de trigo no campo.",
+      "Vamos fazer igual ao sonho?"
+    ],
+    "after": [
+      "Igualzinho ao sonho! Os molhos se inclinaram ao molho de José.",
+      "José contou o sonho do jeito que foi, sem inventar nada."
+    ],
+    "hint": "O Pedrito chama você na beira do campo de trigo!"
+  },
+  "sheaves": {
+    "start": "Corra pelo campo e encoste nos molhos caídos!",
+    "got": "Um molho foi para a roda!",
+    "all": "Todos os molhos estão em roda. Olhe!"
+  },
+  "people": {
+    "jose": {
+      "who": "José",
+      "lines": [
+        "Oi! Eu sou José. Obrigado por ajudar o meu pai!",
+        "Eu tive uns sonhos tão diferentes..."
+      ]
+    },
+    "benjamim": {
+      "who": "Benjamim",
+      "lines": [
+        "Oi! Eu sou Benjamim, o irmão mais novo.",
+        "O José é o meu irmão favorito!"
+      ]
+    },
+    "ruben": {
+      "who": "Rúben",
+      "lines": [
+        "Eu sou Rúben, o irmão mais velho.",
+        "Cuidamos das ovelhas do nosso pai."
+      ]
+    },
+    "juda": {
+      "who": "Judá",
+      "lines": [
+        "Eu sou Judá.",
+        "Hum... por que só o José ganhou uma túnica tão bonita?"
+      ]
+    },
+    "irmao": {
+      "who": "Simeão",
+      "lines": [
+        "Nós somos doze irmãos! Muita gente, né?"
+      ]
+    }
+  },
+  "dream": {
+    "who": "José",
+    "lines": [
+      "Pai, eu tive outro sonho!",
+      "Eis que o sol, e a lua, e onze estrelas se inclinavam a mim."
+    ]
+  },
+  "globe": {
+    "go": "Volte até Jacó, nas tendas!",
+    "voice": "",
+    "after": [
+      "Os irmãos de José ficaram com inveja.",
+      "Mas Jacó guardou tudo isso no coração. Deus tinha um plano para José!"
+    ]
+  },
+  "rewards": {
+    "badge": "Coração Sincero",
+    "badgeNote": "Distintivo do Acampamento (não é uma especialidade oficial).",
+    "lantern": "José ganhou a túnica nova nos Campos de Canaã!",
+    "stars": 3
+  },
+  "realMission": {
+    "text": "Hoje, fale sempre a verdade, mesmo quando for difícil, como José contou os sonhos do jeito que foram.",
+    "adult": "Um adulto confirma que a missão foi feita"
+  },
+  "creation": {
+    "_revisar": "Resumo do fim da missão, em linguagem infantil. Revisar com a liderança.",
+    "recap": {
+      "title": "A túnica e os sonhos de José",
+      "intro": "O que você fez hoje conta o começo da história de José (Gênesis 37).",
+      "items": [
+        {
+          "icon": "heart",
+          "game": "Você ajudou Jacó com a túnica",
+          "creation": "Jacó amava José e fez para ele uma túnica de várias cores."
+        },
+        {
+          "icon": "bible",
+          "game": "Você juntou os molhos em roda",
+          "creation": "José sonhou que os molhos dos irmãos se inclinavam ao molho dele."
+        },
+        {
+          "icon": "star",
+          "game": "Você viu o sonho das estrelas",
+          "creation": "No outro sonho, o sol, a lua e onze estrelas se inclinavam a José."
+        },
+        {
+          "icon": "check",
+          "game": "José contou os sonhos com sinceridade",
+          "creation": "Jesus me ajuda a ser sincero e falar sempre a verdade."
+        }
+      ],
+      "close": "Os irmãos ficaram com inveja. O que será que vai acontecer? Até a próxima missão!"
+    }
+  },
+  "doneMsg": "Parabéns! José ganhou a túnica nova. O portal para o acampamento fica no sul dos campos."
+}

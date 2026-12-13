@@ -474,3 +474,192 @@ export function doveGame(mode: 'search' | 'leaf', tx: DoveText): CanvasGame {
     peek: () => ({ y, leafY: tree.top - 34, dist, hasLeaf }),
   };
 }
+
+/* ---------- Mundo 3, Missão 1: montar a túnica de José (Gn 37:3) ---------- */
+
+export interface TunicText {
+  start: string;
+  /** a cor arrastada não é a da faixa (texto com {cor}) */
+  wrong: string;
+  sewn: string;
+  done: string;
+  button: string;
+}
+
+const TUNIC_RED = '#c8322e',
+  TUNIC_BLUE = '#2f6fc0',
+  TUNIC_GOLD = '#e8b83a';
+
+/**
+ * A criança arrasta as cores (vermelho e azul) para as faixas da túnica, de cima a baixo; o filete dourado
+ * aparece sozinho entre duas cores costuradas (pedido do responsável, 13/12/2026). Também dá para tocar
+ * numa cor e depois na faixa, ou usar o botão, que costura a próxima faixa. Sem tempo e sem perder.
+ */
+export function tunicGame(tx: TunicText): CanvasGame {
+  const N = 6,
+    x0 = 165,
+    sw = 30,
+    top = 54,
+    bot = 236;
+  const slots = Array.from({ length: N }, (_, i) => ({ x: x0 + i * (sw + 4), color: i % 2 ? TUNIC_BLUE : TUNIC_RED, sewn: false, pop: 0 }));
+  const chips = [
+    { x: 52, y: 120, color: TUNIC_RED, name: 'vermelho' },
+    { x: 52, y: 190, color: TUNIC_BLUE, name: 'azul' },
+  ];
+  let held: (typeof chips)[number] | null = null,
+    hx = 0,
+    hy = 0,
+    moved = false,
+    msg = tx.start,
+    good = false,
+    t = 0,
+    endT = 0;
+  const count = () => slots.filter((s) => s.sewn).length;
+  const sew = (s: (typeof slots)[number]) => {
+    s.sewn = true;
+    s.pop = 1;
+    sfx('coin');
+    good = count() === N;
+    msg = good ? tx.done : tx.sewn;
+  };
+  const slotAt = (x: number, y: number) => slots.find((s) => x > s.x - 8 && x < s.x + sw + 8 && y > top - 10 && y < bot + 10 && !s.sewn) ?? null;
+  const tryDrop = (x: number, y: number) => {
+    const s = slotAt(x, y);
+    if (!s || !held) return false;
+    if (s.color === held.color) sew(s);
+    else {
+      sfx('ui');
+      msg = tx.wrong.replace('{cor}', held.name);
+    }
+    return true;
+  };
+  return {
+    size: [W, H],
+    button: tx.button,
+    press() {
+      const s = slots.find((x) => !x.sewn);
+      if (s) sew(s);
+    },
+    down(x, y) {
+      moved = false;
+      const c = chips.find((c) => Math.hypot(x - c.x, y - c.y) < 34);
+      if (c) {
+        held = c;
+        hx = x;
+        hy = y;
+        return;
+      }
+      // tocou numa cor antes e agora toca na faixa
+      if (held && tryDrop(x, y)) held = null;
+    },
+    move(x, y) {
+      if (!held) return;
+      moved = true;
+      hx = x;
+      hy = y;
+    },
+    up() {
+      if (held && moved) {
+        tryDrop(hx, hy);
+        held = null;
+      }
+    },
+    step(dt) {
+      t += dt;
+      for (const s of slots) s.pop = Math.max(0, s.pop - dt * 2.5);
+      if (good) endT += dt;
+    },
+    draw(g) {
+      g.fillStyle = '#f3e6c8';
+      g.fillRect(0, 0, W, H);
+      // a túnica: mangas e corpo brancos
+      g.fillStyle = '#fbf7ec';
+      g.strokeStyle = '#b89a6a';
+      g.lineWidth = 3;
+      g.beginPath();
+      g.moveTo(x0 - 70, top + 6);
+      g.lineTo(x0 - 6, top - 8);
+      g.lineTo(x0 + N * (sw + 4) + 2, top - 8);
+      g.lineTo(x0 + N * (sw + 4) + 66, top + 6);
+      g.lineTo(x0 + N * (sw + 4) + 60, top + 52);
+      g.lineTo(x0 + N * (sw + 4) + 6, top + 44);
+      g.lineTo(x0 + N * (sw + 4) + 16, bot + 6);
+      g.lineTo(x0 - 20, bot + 6);
+      g.lineTo(x0 - 10, top + 44);
+      g.lineTo(x0 - 64, top + 52);
+      g.closePath();
+      g.fill();
+      g.stroke();
+      // faixas: tracejadas até serem costuradas
+      for (const s of slots) {
+        const grow = 1 + s.pop * 0.12;
+        if (s.sewn) {
+          g.fillStyle = s.color;
+          g.fillRect(s.x - (sw * (grow - 1)) / 2, top - 4, sw * grow, bot - top + 8);
+        } else {
+          g.save();
+          g.globalAlpha = 0.35 + 0.15 * Math.sin(t * 4);
+          g.setLineDash([6, 5]);
+          g.strokeStyle = s.color;
+          g.lineWidth = 3;
+          g.strokeRect(s.x + 2, top, sw - 4, bot - top);
+          g.restore();
+        }
+      }
+      // filete dourado sempre entre duas cores costuradas, e nas bordas
+      for (let i = 0; i < N - 1; i++)
+        if (slots[i].sewn && slots[i + 1].sewn) {
+          g.fillStyle = TUNIC_GOLD;
+          g.fillRect(slots[i].x + sw - 1, top - 4, 6, bot - top + 8);
+        }
+      if (slots[0].sewn) {
+        g.fillStyle = TUNIC_GOLD;
+        g.fillRect(slots[0].x - 6, top - 4, 6, bot - top + 8);
+      }
+      if (slots[N - 1].sewn) {
+        g.fillStyle = TUNIC_GOLD;
+        g.fillRect(slots[N - 1].x + sw, top - 4, 6, bot - top + 8);
+      }
+      // mangas ganham as cores quando tudo fica pronto
+      if (good) {
+        for (const [x, c] of [[x0 - 54, TUNIC_RED], [x0 + N * (sw + 4) + 30, TUNIC_RED]] as const) {
+          g.fillStyle = c;
+          g.fillRect(x, top + 8, 24, 36);
+          g.fillStyle = TUNIC_GOLD;
+          g.fillRect(x, top + 40, 24, 6);
+        }
+        g.fillStyle = 'rgba(255,240,170,' + Math.max(0, 0.5 - endT * 0.4) + ')';
+        g.fillRect(0, 0, W, H);
+      }
+      // cores para arrastar
+      for (const c of chips) {
+        const lifted = held === c && moved;
+        g.fillStyle = 'rgba(0,0,0,.15)';
+        g.beginPath();
+        g.arc(c.x + 3, c.y + 4, 30, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = c.color;
+        g.beginPath();
+        g.arc(c.x, c.y, held === c ? 33 : 30, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = TUNIC_GOLD;
+        g.lineWidth = 4;
+        g.stroke();
+        if (lifted) {
+          g.globalAlpha = 0.85;
+          g.fillStyle = c.color;
+          g.fillRect(hx - sw / 2, hy - 40, sw, 80);
+          g.globalAlpha = 1;
+        }
+      }
+      g.fillStyle = '#5a4630';
+      g.font = 'bold 15px sans-serif';
+      g.textAlign = 'center';
+      g.fillText(`${count()} / ${N}`, x0 + (N * (sw + 4)) / 2, bot + 28);
+    },
+    msg: () => msg,
+    good: () => good,
+    done: () => good && endT > 0.9,
+    peek: () => ({ sewn: count(), total: N }),
+  };
+}

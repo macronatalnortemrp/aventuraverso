@@ -5,6 +5,7 @@ import { coinGeometry, coinMaterial } from '../world/coins';
 import { makeMarina } from '../world/builders/marina';
 import { makeEstrelino, makeFlora, makeZe } from '../world/builders/npcs';
 import { FAMILIA_NOE } from '../world/builders/arca';
+import { RETRATOS_JOSE } from '../world/builders/jose';
 import { AnimalId, makeAnimal } from '../world/builders/animals';
 
 /**
@@ -23,7 +24,7 @@ export interface Portraits {
   ze: string;
   /** Pedrito com a farda (depois do Dia 7) */
   pedritoUniform: string;
-  /** Noé e a família (Mundo 2), pelo nome que aparece no balão */
+  /** Noé e a família (Mundo 2) e as pessoas da história de José (Mundo 3), pelo nome que aparece no balão */
   family: Record<string, string>;
 }
 
@@ -82,7 +83,7 @@ export function renderPortraits(looks: { sol: Look; pedrito: Look; camper: Look 
     estrelino: headShot(r, s, makeEstrelino(), 0.15, 3.7),
     ze: headShot(r, s, makeZe(), 0.2, 3.8),
     pedritoUniform: headShot(r, s, makeKid(uniform(looks.pedrito)), 0.1, 3.0),
-    family: Object.fromEntries(FAMILIA_NOE.map((f) => [f.nome, headShot(r, s, f.make(), 0.15, 3.8)])),
+    family: Object.fromEntries([...FAMILIA_NOE, ...RETRATOS_JOSE].map((f) => [f.nome, headShot(r, s, f.make(), 0.15, 3.8)])),
   };
   room.dispose();
   pm.dispose();

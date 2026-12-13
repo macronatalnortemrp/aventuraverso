@@ -519,15 +519,7 @@ export abstract class DayMission {
       this.pieceMeshes.forEach((m, i) => m.position.set(lerp(from[i].x, G.x, e), lerp(from[i].y, gy, e) + Math.sin(e * Math.PI) * 2, lerp(from[i].z, G.z, e)));
     });
     this.pieceMeshes.forEach((m) => (m.visible = false));
-    const v = $('voice');
-    v.textContent = this.content.globe.voice;
-    v.classList.remove('show');
-    void v.offsetWidth;
-    v.classList.add('show');
-    speak(this.content.globe.voice, 'A Voz');
-    sfx('yay');
-    this.d.sting('vitoria');
-    await this.animate(2.6, (k) => this.restore(k));
+    await this.voiceScene();
     this.d.fx.puff(G.x, gy, G.z, { n: 40, tex: sparkTex, color: 0xfff1b0, add: true, sp: 6, up: 4, s: 0.7, life: 1.4 });
     await this.wait(1.2);
     await this.talk('Tico', this.content.globe.after);
@@ -556,6 +548,22 @@ export abstract class DayMission {
     this.busy = false;
     this.exit(fb?.wantsNext === true);
   }
+  /**
+   * O momento do Globo: a Voz diz o trecho exato e o cenário se completa. Uma missão em que Deus não fala
+   * (Mundo 3, Missão 1: o sonho de José) troca esta cena sem pôr palavras na boca da Voz.
+   */
+  protected async voiceScene() {
+    const v = $('voice');
+    v.textContent = this.content.globe.voice;
+    v.classList.remove('show');
+    void v.offsetWidth;
+    v.classList.add('show');
+    speak(this.content.globe.voice, 'A Voz');
+    sfx('yay');
+    this.d.sting('vitoria');
+    await this.animate(2.6, (k) => this.restore(k));
+  }
+
   /** cena extra depois da Voz (no Dia 7: o sábado e a cerimônia do lenço) */
   protected async afterGlobe() {}
 

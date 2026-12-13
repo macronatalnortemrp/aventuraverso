@@ -11,5 +11,9 @@
   "ze": { "voice": "pm_alex", "speed": 1.0, "pitch": 0.98, "quem": "Tio Zé Bichos: cuidador dos animais, voz masculina adulta e alegre (Dia 6)" },
   "noe": { "voice": "pm_santa", "speed": 0.9, "pitch": 0.94, "quem": "Noé: homem idoso, voz grave, calma e acolhedora (Mundo 2)" },
   "filhos": { "voice": "pm_alex", "speed": 1.0, "pitch": 1.02, "quem": "Sem, Cam e Jafé: homens adultos jovens, voz animada (Mundo 2)" },
-  "esposas": { "voice": "pf_dora", "speed": 0.98, "pitch": 1.06, "quem": "Esposa de Noé e esposas dos filhos: voz feminina adulta e carinhosa (Mundo 2)" }
+  "esposas": { "voice": "pf_dora", "speed": 0.98, "pitch": 1.06, "quem": "Esposa de Noé e esposas dos filhos: voz feminina adulta e carinhosa (Mundo 2)" },
+  "jose": { "voice": "pm_alex", "speed": 1.02, "pitch": 1.12, "quem": "José: rapaz de 17 anos, voz jovem, alegre e sincera (Mundo 3)" },
+  "jaco": { "voice": "pm_santa", "speed": 0.88, "pitch": 0.9, "quem": "Jacó: pai idoso, voz grave, calma e carinhosa (Mundo 3)" },
+  "irmaos": { "voice": "pm_alex", "speed": 0.98, "pitch": 0.96, "quem": "Os irmãos de José (Rúben, Judá e os outros): homens adultos, pastores (Mundo 3)" },
+  "benjamim": { "voice": "pm_alex", "speed": 1.04, "pitch": 1.45, "formant": 1.1, "quem": "Benjamim: o irmão caçula, voz de menino (Mundo 3)" }
 }

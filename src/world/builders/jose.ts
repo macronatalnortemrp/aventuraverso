@@ -186,3 +186,13 @@ export const PERSONAGENS_JOSE = [
   { id: 'farao', nome: 'Faraó', make: makeFarao },
   { id: 'joseGov', nome: 'José governador', make: makeJoseGovernador },
 ] as const;
+
+/** retratos dos balões de fala (pelo nome que aparece no balão) */
+export const RETRATOS_JOSE = [
+  { nome: 'José', make: makeJose },
+  { nome: 'Jacó', make: makeJaco },
+  { nome: 'Rúben', make: () => makeIrmao(0) },
+  { nome: 'Simeão', make: () => makeIrmao(1) },
+  { nome: 'Judá', make: () => makeIrmao(3) },
+  { nome: 'Benjamim', make: makeBenjamim },
+];
