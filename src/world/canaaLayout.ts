@@ -1,4 +1,4 @@
-import { CANAA, MOUND, TENTS, WHEAT } from './terrain';
+import { CANAA, COVA, MOUND, TENTS, WHEAT } from './terrain';
 
 /*
  * Lugares fixos dos Campos de Canaã (Mundo 3, José do Egito), dados puros testados em tests/jose.test.ts.
@@ -73,3 +73,80 @@ export const BROTHER_SPOTS: Spot[] = [
   { x: PEN.x + 12, z: PEN.z, ry: -1.6 },
   { x: PEN.x + 4, z: PEN.z - 11, ry: 0 },
 ];
+
+/* ---------- Missão 2: Dotã, a cova e a caravana (Gn 37:12-28) ---------- */
+
+/** o homem que acha José andando pelo campo (Gn 37:15), perto do curral vazio */
+export const MAN_SPOT: Spot = { x: PEN.x - 9, z: PEN.z + 9, ry: -2.4 };
+/** Dotã: onde os irmãos se assentam a comer pão (Gn 37:25), a sudeste das tendas */
+export const DOTA: Spot = { x: CANAA.x + 28, z: CANAA.z + 22 };
+/** os dez irmãos em roda, em Dotã; o primeiro é Rúben, virado para quem chega */
+export const DOTA_SPOTS: Spot[] = Array.from({ length: 10 }, (_, i) => {
+  const a = (i / 10) * Math.PI * 2 + Math.PI * 0.75,
+    r = i === 0 ? 4.6 : 4.2;
+  return { x: DOTA.x + Math.cos(a) * r, z: DOTA.z + Math.sin(a) * r, ry: Math.atan2(-Math.cos(a), -Math.sin(a)) };
+});
+/** a túnica tirada de José fica numa pedra perto dos irmãos (Gn 37:23) */
+export const TUNIC_ROCK: Spot = { x: DOTA.x + 4.2, z: DOTA.z - 3.6 };
+export { COVA };
+/** a beira da cova, do lado de Dotã: marca amarela de onde se desce o cesto */
+export const COVA_EDGE: Spot = { x: COVA.x - 2.5, z: COVA.z - 1.4, ry: 1.05 };
+/** Pedrito espera na beira do caminho, entre Dotã e a cova */
+export const PED2_SPOT: Spot = { x: CANAA.x + 30, z: CANAA.z + 32 };
+
+/**
+ * Caminho da caravana: vem de Gileade (nordeste) e vai para o Egito (sudoeste), passando por Dotã (Gn 37:25).
+ * Pontos do caminho, do começo ao fim.
+ */
+export const ROAD: Spot[] = [
+  { x: CANAA.x + 56, z: CANAA.z + 12 },
+  { x: CANAA.x + 46, z: CANAA.z + 22 },
+  { x: CANAA.x + 34, z: CANAA.z + 34 },
+  { x: CANAA.x + 18, z: CANAA.z + 38 },
+  { x: CANAA.x, z: CANAA.z + 37 },
+  { x: CANAA.x - 18, z: CANAA.z + 36 },
+  { x: CANAA.x - 34, z: CANAA.z + 33 },
+  { x: CANAA.x - 50, z: CANAA.z + 26 },
+];
+/** comprimento acumulado do caminho em cada ponto */
+export const ROAD_S: number[] = ROAD.reduce<number[]>((acc, p, i) => {
+  acc.push(i ? acc[i - 1] + Math.hypot(p.x - ROAD[i - 1].x, p.z - ROAD[i - 1].z) : 0);
+  return acc;
+}, []);
+export const ROAD_LEN = ROAD_S[ROAD_S.length - 1];
+/** ponto do caminho à distância s do começo, com a direção (ry) */
+export function roadAt(s: number): Spot {
+  const c = Math.max(0, Math.min(ROAD_LEN, s));
+  let i = 1;
+  while (i < ROAD.length - 1 && ROAD_S[i] < c) i++;
+  const a = ROAD[i - 1],
+    b = ROAD[i],
+    k = (c - ROAD_S[i - 1]) / (ROAD_S[i] - ROAD_S[i - 1] || 1);
+  return { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k, ry: Math.atan2(b.x - a.x, b.z - a.z) };
+}
+/** distância do ponto até o caminho */
+export function roadD(x: number, z: number) {
+  let d = Infinity;
+  for (let i = 1; i < ROAD.length; i++) {
+    const a = ROAD[i - 1],
+      b = ROAD[i],
+      dx = b.x - a.x,
+      dz = b.z - a.z,
+      t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz)));
+    d = Math.min(d, Math.hypot(x - a.x - dx * t, z - a.z - dz * t));
+  }
+  return d;
+}
+/** onde a caravana para, no caminho ao lado da cova (Gn 37:28) */
+export const CARAVAN_STOP = 26;
+/** os seis marcos de pedra do caminho (distância s), que a criança acende pulando em cima */
+export const MARKS_S = [40, 54, 74, 88, 100, 110];
+export const MARK_TOP = 1.15;
+/** cada marco fica na beira do caminho, à esquerda de quem vai para o Egito (o lado das tendas, longe do portal) */
+export const MARKS: Spot[] = MARKS_S.map((s) => {
+  const p = roadAt(s),
+    a = p.ry ?? 0;
+  return { x: p.x - Math.cos(a) * 2.6, z: p.z + Math.sin(a) * 2.6 };
+});
+/** fim do caminho, na beira do deserto: a caravana some rumo ao Egito */
+export const ROAD_END: Spot = ROAD[ROAD.length - 1];

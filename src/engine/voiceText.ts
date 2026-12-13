@@ -40,6 +40,7 @@ export const SPEAKERS: Record<string, VoiceId> = {
   Gade: 'irmaos',
   Aser: 'irmaos',
   Benjamim: 'benjamim',
+  'Homem no campo': 'estrelino',
   'A Voz': 'narrador',
   'Clube de Aventureiros': 'narrador',
   'Pergaminho da Palavra': 'narrador',

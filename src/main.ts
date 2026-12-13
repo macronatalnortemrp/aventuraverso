@@ -56,6 +56,7 @@ import { buildArkInside } from './world/arkInside';
 import { buildCanaa } from './world/canaa';
 import { CANAA_ARRIVE, JACO_SPOT } from './world/canaaLayout';
 import { JoseMission1 } from './game/jose/mission1';
+import { JoseMission2 } from './game/jose/mission2';
 
 /* aventuráVerso: Mundo 1, o Acampamento do Livro Aberto; Mundo 2, o Vale da Arca (docs/MUNDO_2.md); Mundo 3, os Campos de Canaã (docs/MUNDO_3.md). */
 
@@ -735,8 +736,12 @@ const missionReady = Promise.all([loadDay01(), loadDay02().catch(() => null)])
       })
       .catch((e) => console.error('arca', e)) // sem a missão, o vale continua aberto para passear
       .then(() => loadDay('jose01'))
-      .then((c) => {
-        if (c) joses.push(new JoseMission1(joseDeps(), c, r.bible, r.club, canaa));
+      .then(async (c) => {
+        if (!c) return;
+        const j1 = new JoseMission1(joseDeps(), c, r.bible, r.club, canaa);
+        joses.push(j1);
+        const c2 = await loadDay('jose02').catch(() => null);
+        if (c2) joses.push(new JoseMission2(joseDeps(), c2, r.bible, r.club, canaa, j1.jaco, j1));
       })
       .catch((e) => console.error('jose', e)); // sem a missão, os campos continuam abertos para passear
   })

@@ -8,7 +8,7 @@ um distintivo por missão, o portal novo no acampamento (que é o centro) e o mu
 | Missão | Jogo | Texto | Princípio |
 |---|---|---|---|
 | 1. Túnica e sonhos | montar a túnica arrastando as cores; correr pelo campo juntando os molhos que se inclinam | Gn 37:3-11 | sincero |
-| 2. Poço e caravana | resgate com corda e travessia do deserto | Gn 37:23-28 | confiar em Deus (Gn 39:2) |
+| 2. Poço e caravana | cesto na corda até José e caminho da caravana | Gn 37:23-28 | confiar em Deus (Gn 39:2) |
 | 3. Casa de Potifar | tarefas cronometradas e escolha rápida de fazer o certo (José recusa e sai, cena suave) | Gn 39 | puro e fiel |
 | 4. Prisão | quebra-cabeça ligando sonhos aos significados | Gn 40 | prestativo |
 | 5. Sonhos do Faraó | jogo da memória e de ordem com vacas e espigas | Gn 41:1-36 | reverente |
@@ -42,6 +42,24 @@ dos irmãos com ovelhas a nordeste; morro a oeste (sobe pulando nas pedras); por
 
 O que fica: José com a túnica nova perto de Jacó e os molhos em roda no campo de trigo.
 
+## Missão 2: o poço e a caravana (Gn 37:12-28 e 39:2) — pronta, aguardando a conferência dos versículos
+`src/game/jose/mission2.ts`, cenário em `src/world/canaaDota.ts`, textos em `public/data/days/jose02.json`.
+
+Decisão do responsável (12/12/2026): na cena da cova, a criança desce pela corda um cesto com pão e água até
+José, para consolá-lo. Ela nunca tira José da cova: quem o tira são os irmãos, para vendê-lo (Gn 37:28).
+
+| Etapa | O que a criança faz |
+|---|---|
+| Chegada | Jacó manda José ver como estão os irmãos (Gn 37:13-14); José responde "Eis-me aqui" e anda junto da criança |
+| Desafio (3 partes) | no curral vazio, um homem conta que os irmãos foram a Dotã (falas exatas de Gn 37:15-17). Em Dotã os irmãos tiram a túnica e põem José na cova vazia (a tela escurece; Rúben pede para não fazerem mal, Gn 37:21-22). Leitura Gn 37:24 e pergunta. Rúben dá pão; a criança enche o odre no poço e, na beira da cova, desce o cesto pela corda (minijogo `ropeGame`: segurar desce e faz o cesto balançar, soltar acalma; bater numa pedra só sobe um pouco) |
+| Pedrito | chega a caravana de Gileade com camelos (Gn 37:25). Leitura Gn 37:28 e pergunta. Judá propõe vender José (a tela escurece) e a caravana o leva. A criança segue o caminho e acende seis marcos de pedra pulando em cima deles; a cada marco a caravana anda; no fim ela some rumo ao Egito |
+| Fim | no fim do caminho, ao pôr do sol, o narrador lê "E o Senhor estava com José." (trecho exato de Gn 39:2). Deus não fala aqui, então não há a Voz. Resumo, distintivo "Confio em Deus" (não oficial), missão real e feedback |
+
+Dotã fica a sudeste das tendas (`DOTA`, `COVA` em `canaaLayout.ts` e `terrain.ts`); o caminho da caravana (`ROAD`)
+cruza o sul dos campos, de Gileade (nordeste) até a beira do deserto (sudoeste), longe do portal.
+O que fica: José e a túnica saem dos campos; o caminho fica com os marcos acesos; os irmãos voltam ao curral.
+O sangue na túnica e a tristeza de Jacó (Gn 37:31-35) ficam de fora; Jacó só diz que sente saudade.
+
 ## Pendências
-- Conferência de Gn 37:3, 37:7 e 37:9 pelo responsável antes do merge.
+- Conferência de Gn 37:13, 37:15, 37:16, 37:17, 37:24, 37:28 e 39:2 pelo responsável antes do merge da Missão 2.
 - As vozes das falas novas são geradas pelo workflow "Vozes" depois do merge em `main`.

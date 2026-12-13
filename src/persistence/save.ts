@@ -7,7 +7,7 @@ import { COUNTS, DayState, migrateDay } from '../game/days/state';
  * Se o armazenamento não existir (modo privado, iframe), o jogo segue sem salvar.
  */
 export const SAVE_KEY = 'aventuraverso.save';
-export const SAVE_VERSION = 14;
+export const SAVE_VERSION = 15;
 
 /** Respostas da criança na tela de feedback do piloto (docs/PILOT_FEEDBACK.md). */
 export interface DayFeedback {
@@ -48,6 +48,7 @@ export interface SaveData {
   arca07: DayState | null;
   /** Mundo 3 (José do Egito), Missão 1 */
   jose01: DayState | null;
+  jose02: DayState | null;
   /** Distintivos do Acampamento (não oficiais) */
   badges: string[];
   feedback: Record<string, DayFeedback>;
@@ -74,7 +75,7 @@ export function cleanNick(s: unknown): string {
     .trim();
 }
 
-export const defaults = (): SaveData => ({ v: SAVE_VERSION, avatar: 0, controls: false, sound: true, coins: [], day01: null, day02: null, day03: null, day04: null, day05: null, day06: null, day07: null, arca01: null, arca02: null, arca03: null, arca04: null, arca05: null, arca06: null, arca07: null, jose01: null, badges: [], feedback: {}, nick: '', introSeen: false, tutorialSeen: false, music: true });
+export const defaults = (): SaveData => ({ v: SAVE_VERSION, avatar: 0, controls: false, sound: true, coins: [], day01: null, day02: null, day03: null, day04: null, day05: null, day06: null, day07: null, arca01: null, arca02: null, arca03: null, arca04: null, arca05: null, arca06: null, arca07: null, jose01: null, jose02: null, badges: [], feedback: {}, nick: '', introSeen: false, tutorialSeen: false, music: true });
 
 type KV = Pick<Storage, 'getItem' | 'setItem'>;
 
@@ -125,6 +126,7 @@ export function migrate(raw: unknown): SaveData {
     arca06: migrateDay(r.arca06, COUNTS.arca06.pieces, COUNTS.arca06.ped),
     arca07: migrateDay(r.arca07, COUNTS.arca07.pieces, COUNTS.arca07.ped),
     jose01: migrateDay(r.jose01, COUNTS.jose01.pieces, COUNTS.jose01.ped),
+    jose02: migrateDay(r.jose02, COUNTS.jose02.pieces, COUNTS.jose02.ped),
     badges: Array.isArray(r.badges) ? [...new Set(r.badges.filter((b) => typeof b === 'string'))] : [],
     feedback,
     nick: cleanNick(r.nick),

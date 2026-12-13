@@ -663,3 +663,215 @@ export function tunicGame(tx: TunicText): CanvasGame {
     peek: () => ({ sewn: count(), total: N }),
   };
 }
+
+export interface RopeText {
+  start: string;
+  /** o cesto balança demais enquanto desce */
+  swing: string;
+  /** bateu numa pedra da parede */
+  bump: string;
+  /** voltou a descer com calma */
+  calm: string;
+  done: string;
+  button: string;
+}
+
+/**
+ * Mundo 3, Missão 2: a criança desce pela corda um cesto com pão e água até José, no fundo da cova vazia
+ * (Gn 37:24). Segurar o botão (ou o desenho) desce o cesto; descendo, ele balança; soltando, ele para de
+ * balançar. Pedras saem das paredes: se o cesto bate, ele sobe um pouco e balança, sem perder nada.
+ */
+export function ropeGame(tx: RopeText): CanvasGame {
+  const PX = 240,
+    PY = 26,
+    WL = 150,
+    WR = 330,
+    TOP = 44,
+    BOT = 250,
+    BW = 36,
+    BH = 24,
+    SWAY = 14,
+    CALM = 22,
+    END = 196; // comprimento da corda quando o cesto chega às mãos de José
+  // pedras: lado, altura (y) e até onde entram na cova (x)
+  const ledges = [
+    { side: -1, y: 98, x: 208 },
+    { side: 1, y: 150, x: 276 },
+    { side: -1, y: 200, x: 204 },
+  ];
+  let L = 26,
+    A = 4, // quanto o cesto balança (px)
+    ph = 0,
+    th = 0,
+    t = 0,
+    holding = false,
+    bumps = 0,
+    bumpT = 0,
+    msg = tx.start,
+    good = false,
+    endT = 0;
+  const bx = () => PX + L * Math.sin(th);
+  const by = () => PY + L * Math.cos(th);
+  const place = () => (th = Math.asin(Math.max(-0.9, Math.min(0.9, (A * Math.sin(ph)) / L))));
+  const hit = () => {
+    const x = bx(),
+      y = by() + BH / 2;
+    for (const l of ledges) {
+      if (Math.abs(y - l.y) > 5) continue;
+      if (l.side < 0 ? x - BW / 2 < l.x : x + BW / 2 > l.x) return l;
+    }
+    return null;
+  };
+  return {
+    size: [W, H],
+    button: tx.button,
+    press: () => (holding = true),
+    release: () => (holding = false),
+    down: () => (holding = true),
+    up: () => (holding = false),
+    step(dt) {
+      t += dt;
+      bumpT = Math.max(0, bumpT - dt);
+      ph += Math.sqrt(600 / Math.max(30, L)) * dt;
+      if (good) {
+        endT += dt;
+        A *= 0.9;
+        place();
+        return;
+      }
+      // descendo, o cesto balança cada vez mais; parado, ele se acalma
+      if (holding && bumpT <= 0) {
+        L = Math.min(END, L + 40 * dt);
+        A = Math.min(60, A + SWAY * dt);
+      } else A = Math.max(3, A - CALM * dt);
+      place();
+      const l = hit();
+      if (l) {
+        bumps++;
+        bumpT = 0.6;
+        sfx('ui');
+        L = Math.max(26, L - 16);
+        A = Math.min(60, A + 8);
+        msg = tx.bump;
+      } else if (holding && A > 16 && bumpT <= 0) msg = tx.swing;
+      else if (holding && bumpT <= 0 && msg !== tx.start) msg = tx.calm;
+      if (L >= END) {
+        good = true;
+        sfx('yay');
+        msg = tx.done;
+      }
+    },
+    draw(g) {
+      // chão de Canaã em volta da boca da cova
+      g.fillStyle = '#e8d6a8';
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = '#86b55c';
+      g.fillRect(0, 0, W, 14);
+      // paredes de terra e o fundo escuro da cova
+      g.fillStyle = '#9a7a52';
+      g.fillRect(WL - 40, TOP - 6, 40, BOT - TOP + 20);
+      g.fillRect(WR, TOP - 6, 40, BOT - TOP + 20);
+      const gr = g.createLinearGradient(0, TOP, 0, BOT);
+      gr.addColorStop(0, '#5a4632');
+      gr.addColorStop(1, '#2e2218');
+      g.fillStyle = gr;
+      g.fillRect(WL, TOP, WR - WL, BOT - TOP + 14);
+      g.fillStyle = '#a9a59a';
+      for (const x of [WL - 44, WR - 4]) for (let k = 0; k < 3; k++) g.fillRect(x + k * 16, TOP - 14, 14, 10);
+      // pedras que saem das paredes
+      for (const l of ledges) {
+        g.fillStyle = '#8a857a';
+        const x0 = l.side < 0 ? WL : l.x,
+          x1 = l.side < 0 ? l.x : WR;
+        g.fillRect(x0, l.y, x1 - x0, 14);
+        g.fillStyle = '#a9a59a';
+        g.fillRect(x0, l.y, x1 - x0, 4);
+      }
+      // José no fundo, com os braços para cima quando o cesto chega perto
+      const jx = PX,
+        jy = BOT - 2,
+        near = L > END - 40;
+      g.fillStyle = '#f6f1e4';
+      g.fillRect(jx - 13, jy - 42, 26, 42);
+      g.fillStyle = '#c8322e';
+      g.fillRect(jx - 13, jy - 26, 26, 5);
+      g.fillStyle = '#c68a62';
+      g.beginPath();
+      g.arc(jx, jy - 52, 10, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#3a2414';
+      g.fillRect(jx - 10, jy - 63, 20, 6);
+      g.fillStyle = '#f6f1e4';
+      for (const s of [-1, 1]) {
+        g.save();
+        g.translate(jx + s * 12, jy - 38);
+        g.rotate(s * (near ? -2.6 : -0.3));
+        g.fillRect(-3, 0, 6, 20);
+        g.restore();
+      }
+      // a corda e o cesto
+      const x = bx(),
+        y = by();
+      g.strokeStyle = '#d9c08a';
+      g.lineWidth = 3;
+      g.beginPath();
+      g.moveTo(PX, PY);
+      g.lineTo(x, y - BH / 2);
+      g.stroke();
+      g.save();
+      g.translate(x, y);
+      g.rotate(-th);
+      g.fillStyle = '#d9a35a';
+      g.fillRect(-10, -BH / 2 - 7, 11, 8);
+      g.fillRect(2, -BH / 2 - 6, 10, 7);
+      g.fillStyle = '#7a4a2a';
+      g.beginPath();
+      g.arc(10, -BH / 2 - 2, 6, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#b5894a';
+      g.beginPath();
+      g.moveTo(-BW / 2, -BH / 2);
+      g.lineTo(BW / 2, -BH / 2);
+      g.lineTo(BW / 2 - 5, BH / 2);
+      g.lineTo(-BW / 2 + 5, BH / 2);
+      g.closePath();
+      g.fill();
+      g.strokeStyle = '#8a6238';
+      g.lineWidth = 2;
+      for (let k = -1; k <= 1; k++) {
+        g.beginPath();
+        g.moveTo(-BW / 2 + 3, k * 6);
+        g.lineTo(BW / 2 - 3, k * 6);
+        g.stroke();
+      }
+      g.restore();
+      // as mãos da criança segurando a corda
+      g.fillStyle = '#e0a878';
+      for (const s of [-1, 1]) {
+        g.beginPath();
+        g.arc(PX + s * 7, PY - 2, 7, 0, Math.PI * 2);
+        g.fill();
+      }
+      if (bumpT > 0) {
+        g.fillStyle = 'rgba(255,240,170,' + bumpT + ')';
+        g.beginPath();
+        g.arc(x, y, 26, 0, Math.PI * 2);
+        g.fill();
+      }
+      if (good) {
+        g.fillStyle = 'rgba(255,240,170,' + Math.max(0, 0.5 - endT * 0.4) + ')';
+        g.fillRect(0, 0, W, H);
+      }
+      // quanto falta
+      const k = (L - 26) / (END - 26);
+      g.fillStyle = 'rgba(0,0,0,.18)';
+      g.fillRect(420, 50, 14, 180);
+      g.fillStyle = '#e8b83a';
+      g.fillRect(420, 50, 14, 180 * k);
+    },
+    msg: () => msg,
+    good: () => good,
+    done: () => good && endT > 1.1,
+    peek: () => ({ L: Math.round(L), swing: Math.round(L * Math.sin(th)), bumps, holding }),
+  };
+}

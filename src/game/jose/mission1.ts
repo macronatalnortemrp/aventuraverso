@@ -27,6 +27,7 @@ interface Person {
   spot: Spot;
   inter?: Interactable;
 }
+const BROTHER_IDS = new WeakSet<Person>();
 
 export class JoseMission1 extends DayMission {
   readonly pieces = 3;
@@ -70,7 +71,7 @@ export class JoseMission1 extends DayMission {
     };
     this.jose = person('jose', makeJose(), JOSE_SPOT, ppl.jose);
     person('benjamim', makeBenjamim(), BENJAMIM_SPOT, ppl.benjamim);
-    BROTHER_SPOTS.forEach((s, i) => person('irmao' + i, makeIrmao(i), s, i === 0 ? ppl.ruben : i === 3 ? ppl.juda : i === 1 ? ppl.irmao : undefined));
+    BROTHER_SPOTS.forEach((s, i) => BROTHER_IDS.add(person('irmao' + i, makeIrmao(i), s, i === 0 ? ppl.ruben : i === 3 ? ppl.juda : i === 1 ? ppl.irmao : undefined)));
 
     // panos e a túnica no cavalete (marca amarela)
     this.cloths = CLOTHS.map((s, i) => inter.add({ id: 'j1-cloth' + i, x: s.x, z: s.z, y: H(s.x, s.z), w: 2.4, h: 2.6, name: 'Pano colorido', label: 'Pegar o pano', who: 'Tico', text: 'Um pano para a túnica.', off: true }));
@@ -84,6 +85,27 @@ export class JoseMission1 extends DayMission {
     g.add(this.ring);
     this.init();
   }
+
+  /** Jacó é um só nos campos: as outras missões de José usam este */
+  get jaco() {
+    return { rig: this.npc, id: this.npcId, inter: this.npcInter };
+  }
+
+  /**
+   * Missão 2: José vai ver os irmãos e não volta (Gn 37:14, 28); os irmãos ficam em Dotã enquanto ela acontece.
+   * A Missão 2 chama isto a cada quadro (só quando esta missão não está acontecendo).
+   */
+  setAway(jose: boolean, brothers: boolean) {
+    if (this.active) return;
+    this.awayJose = jose;
+    this.showJose(this.tunicDone());
+    this.people.forEach((f) => {
+      if (f === this.jose || !BROTHER_IDS.has(f)) return;
+      f.rig.root.visible = !brothers;
+      if (f.inter) f.inter.off = brothers;
+    });
+  }
+  private awayJose = false;
 
   /** o Mundo 3 abre com o Mundo 2 concluído */
   protected get unlocked() {
@@ -125,11 +147,17 @@ export class JoseMission1 extends DayMission {
 
   /** José só aparece quando a túnica fica pronta (ele chega para vesti-la) */
   private showJose(on: boolean) {
-    this.jose.rig.root.visible = on;
-    if (this.jose.inter) this.jose.inter.off = !on;
+    const vis = on && (this.active || !this.awayJose);
+    this.jose.rig.root.visible = vis;
+    if (this.jose.inter) this.jose.inter.off = !vis;
   }
 
   protected enter() {
+    this.people.forEach((f) => {
+      if (!BROTHER_IDS.has(f)) return;
+      f.rig.root.visible = true;
+      if (f.inter) f.inter.off = false;
+    });
     this.hand = false;
     this.flying.clear();
     this.d.daylight.set(0, REDUCED_MOTION ? 0 : 1);
