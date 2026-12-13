@@ -8,20 +8,67 @@ import { beard, robed, veil } from './arca';
  * branco (Gn 41:42) e nenhum símbolo religioso egípcio (sem serpente na coroa, sem cajado e mangual).
  */
 
-/** Faixas de cor em volta da saia da túnica e do peito: a "túnica de várias cores" (Gn 37:3). */
-function stripes(r: Rig, colors: number[]) {
-  colors.forEach((c, i) => {
-    const y = 0.22 + i * 0.2,
-      robe = 0.74 - 0.2 * ((y - 0.1) / 1.0),
-      skirt = y > 0.74 ? 0.66 - ((y - 0.74) / 0.52) * 0.16 : 0,
-      rad = Math.max(robe, skirt) + 0.02;
-    const ring = new THREE.Mesh(new THREE.CylinderGeometry(rad - 0.03, rad, 0.12, 8, 1, true), mat(c));
-    ring.position.y = y;
-    ring.rotation.y = Math.PI / 8;
-    r.body.add(ring);
-  });
-  colors.slice(0, 3).forEach((c, i) => part(r.torso, 1.0, 0.12, 0.6, c, 0, 0.32 + i * 0.2, 0, 0.04));
-  for (const a of r.arms) part(a, 0.32, 0.1, 0.34, colors[colors.length - 1], 0, -0.28, 0, 0.04);
+const RED = 0xc8322e,
+  BLUE = 0x2f6fc0,
+  GOLD = 0xe8b83a;
+
+/**
+ * A túnica de várias cores (Gn 37:3), como na referência escolhida pelo responsável em 13/12/2026: manto
+ * aberto na frente, listrado só de vermelho e azul com bordas douradas, sobre a túnica branca.
+ * `dir` escolhe listras verticais ('v') ou horizontais ('h').
+ */
+function coat(r: Rig, dir: 'v' | 'h') {
+  // saia do manto: cilindro aberto na frente (theta 0 = +z), em fatias ou em anéis
+  const gap = 0.55,
+    len = Math.PI * 2 - gap * 2;
+  const skirtPiece = (c: number, y: number, h: number, rt: number, rb: number, t0: number, tl: number) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 16, 1, true, t0, tl), mat(c));
+    m.material.side = THREE.DoubleSide;
+    m.position.y = y;
+    m.castShadow = true;
+    r.body.add(m);
+  };
+  if (dir === 'v') {
+    const n = 10,
+      step = len / n;
+    for (let i = 0; i < n; i++) skirtPiece(i % 2 ? BLUE : RED, 0.7, 1.24, 0.6, 0.8, gap + i * step, step);
+  } else {
+    for (let i = 0; i < 7; i++) {
+      const y = 0.17 + i * 0.18,
+        rb = 0.8 - i * 0.028;
+      skirtPiece(i % 2 ? BLUE : RED, y, 0.19, rb - 0.028, rb, gap, len);
+    }
+  }
+  for (const s of [-1, 1]) {
+    // bordas douradas na abertura da frente
+    const e = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.24, 0.08), mat(GOLD, 0.4));
+    e.position.set(Math.sin(gap) * 0.71 * s, 0.7, Math.cos(gap) * 0.71);
+    e.rotation.x = -0.15;
+    r.body.add(e);
+  }
+  // corpo do manto: costas e lados por trás da túnica branca, painéis abertos na frente
+  part(r.torso, 1.06, 0.88, 0.5, RED, 0, 0.36, -0.07, 0.1);
+  for (const s of [-1, 1]) {
+    if (dir === 'v') {
+      part(r.torso, 0.14, 0.88, 0.06, RED, s * 0.42, 0.36, 0.3, 0.03);
+      part(r.torso, 0.12, 0.88, 0.06, BLUE, s * 0.29, 0.36, 0.3, 0.03);
+    } else {
+      for (let i = 0; i < 4; i++) part(r.torso, 0.26, 0.22, 0.06, i % 2 ? BLUE : RED, s * 0.36, 0.69 - i * 0.22, 0.3, 0.03);
+    }
+    part(r.torso, 0.07, 0.9, 0.08, GOLD, s * 0.2, 0.36, 0.32, 0.03, 0.4); // borda dourada
+  }
+  if (dir === 'v') for (const x of [-0.3, 0, 0.3]) part(r.torso, 0.14, 0.88, 0.06, BLUE, x, 0.36, -0.33, 0.03);
+  else for (const y of [0.14, 0.58]) part(r.torso, 1.08, 0.2, 0.52, BLUE, 0, y, -0.07, 0.05);
+  // mangas compridas listradas, com punho dourado
+  for (const a of r.arms) {
+    part(a, 0.34, 0.38, 0.36, RED, 0, -0.17, 0, 0.08);
+    part(a, 0.32, 0.12, 0.34, BLUE, 0, -0.32, 0, 0.04);
+    part(a, 0.3, 0.2, 0.32, RED, 0, -0.46, 0, 0.06);
+    part(a, 0.32, 0.08, 0.34, GOLD, 0, -0.58, 0, 0.03, 0.4);
+  }
+  // cinto vermelho com faixa dourada, por cima da túnica branca
+  part(r.torso, 1.04, 0.18, 0.62, RED, 0, 0.05, 0, 0.05);
+  part(r.torso, 1.06, 0.06, 0.64, GOLD, 0, 0.05, 0, 0.02, 0.4);
 }
 
 /** Gola larga de ouro e contas, no peito e nas costas. */
@@ -35,9 +82,10 @@ const FAMILY_SKIN = 0xc68a62;
 
 /** José jovem, 17 anos (Gn 37:2): sem barba, cabelo curto e a túnica de várias cores. */
 export const JOSE_LOOK: Look = { n: 'José', skin: FAMILY_SKIN, hair: 0x3a2414, style: 'short', eye: '#3a2a1a', scale: 1.12 };
-export function makeJose(): Rig {
-  const r = robed(JOSE_LOOK, 0xf1e6cc, 0x6a3fa0);
-  stripes(r, [0xd9534f, 0xf2b134, 0x5fa84a, 0x3f7fc0, 0x8a4fc0]);
+export function makeJose(dir: 'v' | 'h' = 'v'): Rig {
+  const r = robed(JOSE_LOOK, 0xf6f1e4, RED);
+  coat(r, dir);
+  part(r.torso, 0.4, 0.08, 0.04, GOLD, 0, 0.8, 0.31, 0.02, 0.4); // gola dourada da túnica branca
   return r;
 }
 
