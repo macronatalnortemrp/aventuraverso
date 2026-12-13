@@ -29,7 +29,7 @@ portal "José do Egito" do acampamento, que abre com a Arca de Noé concluída. 
 tendas de Jacó no meio, com fogueira, varal e o cavalete da túnica; campo de trigo ao norte; poço a leste; curral
 dos irmãos com ovelhas a nordeste; morro a oeste (sobe pulando nas pedras); portal de volta ao sul.
 
-## Missão 1: a túnica e os sonhos (Gn 37:3, 37:7, 37:9) — pronta, aguardando a conferência dos versículos
+## Missão 1: a túnica e os sonhos (Gn 37:3, 37:7, 37:9) — pronta, versículos conferidos
 `src/game/jose/mission1.ts`, textos em `public/data/days/jose01.json`.
 
 | Etapa | O que a criança faz |
