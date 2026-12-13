@@ -4615,6 +4615,12 @@
  },
  {
   "voice": "tico",
+  "key": "bem-vindo ao egito!",
+  "text": "Bem-vindo ao Egito!",
+  "file": "tico/31488ed8.mp3"
+ },
+ {
+  "voice": "tico",
   "key": "ajudante colaborador",
   "text": "Ajudante Colaborador",
   "file": "tico/3192748e.mp3"
